@@ -369,6 +369,12 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Sayım (kazanca bakılmadı, 2019-2025):** Doğru hâli 14 yerine 32 işlem ekler (yılda yaklaşık 5): 14'ü 10:00'da dışarıda ama yakın, 18'i içeride (sınırdan medyan 0,1σ içeride; 16'sı 10:01 girişinde de içeride).
 - **Açık nokta:** İçeride başlayan işlemi "geçilen sınır, 10 dakika" çıkışı, fiyat içeride kalırsa 10:06'da kapatır. Sınanıp sınanmayacağı ve nasıl sınanacağı kullanıcıyla konuşuluyor.
 
+### 2026-12-29 · Çıkışın 10 dakikası ve 5/3 ile çelişkisi (D032, 2019-2025)
+
+- **Çıkış tanımı (kullanıcının kastettiği):** İlk bakış girişten sonraki 10 kapanış dolunca yapılır; en erken çıkış 10:11. 2010-2018'de sınanan hâli "son 10'un en az 5'i" şartını 5 dakikada da sağlayabiliyordu (en erken 10:06). Fark 186 işlemde 2 işlem, Sharpe 1,16'ya karşı 1,15; kazanç için değil, kast edilen tanım olduğu için seçildi. 2026 ve canlı bu tanımla.
+- **5/3 ile çelişki sık:** 10:00'da içeride olan 18 işlemin 16'sı 10:11'e kadar kapanıyor (tam 10 dakika beklenince 13'ü), 15:30'a kalan yok. Dışarıda olan 14 işlemden 15:30'a 1'i kalıyor. İki kural da aynı sınırı kullandığı için bu çıkışla 5/3 fiilen sınanamaz.
+- **Öneri (kullanıcıya soruldu):** 5/3 işlemleri "öbür uç, 10 dakika" çıkışıyla, iki dönemde bir kez sınanır; iki dönem birlikte Sharpe yükselirse eklenir. 2010-2018 için ikinci bakış olur.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
