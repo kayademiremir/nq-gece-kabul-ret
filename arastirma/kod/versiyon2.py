@@ -20,7 +20,7 @@ PENCERELER = (10, 15, 20, 30, 45, 60)
 
 def uzaklik(d: pd.DataFrame, son: str = "p1000") -> pd.Series:
     """Karar anındaki fiyatın geçilen sınıra uzaklığı / son 20 günün ortanca pencere hareketi."""
-    tipik = np.log(d[son] / d["p0930"]).abs().rolling(20).median().shift(1)
+    tipik = d["tipik"]
     sinir = pd.Series(np.where(d["yon"] == 1, d["tepe"], d["dip"]), index=d.index)
     return (np.log(d[son] / sinir) * d["yon"] / tipik).where(d["yon"] != 0)
 
@@ -39,6 +39,7 @@ def ortak_esik(x: pd.Series, icinde: np.ndarray, n: int = 10000, seed: int = 1) 
 
 
 def pencere_tablosu(b, d, w: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+    # d: ısınma günleri dahil tam tablo; dönüşte eşiği oluşmuş günler
     """09:30 + w dakikalık pencere: en az w/2 dakika dışarıda ve sonunda dışarıda.
     Giriş pencere sonundan bir dakika sonra, çıkış 15:30. Oynaklık aynı giriş ve çıkışla."""
     gr = {k: z.sort_index() for k, z in b[["open", "close"]].groupby(b["kontrat"])}
@@ -51,14 +52,16 @@ def pencere_tablosu(b, d, w: int) -> tuple[pd.DataFrame, pd.DataFrame]:
         us, al = (p > r["tepe"]).sum() * 2 >= w, (p < r["dip"]).sum() * 2 >= w
         sat.append((p[-1], 1 if us and p[-1] > r["tepe"] else -1 if al and p[-1] < r["dip"] else 0))
         fi.append((z["open"].iat[ig], z["open"].iat[ic]))
-    y = d[["p0930", "tepe", "dip", "buyuk"]].join(pd.DataFrame(sat, index=d.index, columns=["p1000", "yon"]))
+    y = d[["p0930", "tepe", "dip", "buyuk", "esik"]].join(pd.DataFrame(sat, index=d.index, columns=["p1000", "yon"]))
     f = pd.DataFrame(fi, index=d.index, columns=["giris", "cikis"])
     r = np.log(f["cikis"] / f["giris"])
     f["sigma"] = np.sqrt((r ** 2).rolling(20).mean()).shift(1)
-    return y, f
+    y["tipik"] = np.log(y["p1000"] / y["p0930"]).abs().rolling(20).median().shift(1)
+    m = y["esik"].notna()
+    return y[m], f[m]
 
 
-def rapor(d, f, b, csv: str | None) -> None:
+def rapor(d, f, tam, b, csv: str | None) -> None:
     yil = len(d) / A.GUN_YIL
     bir = A.getiriler(d, f, d["yon"].where(d["buyuk"], 0))
     u = uzaklik(d)
@@ -85,7 +88,7 @@ def rapor(d, f, b, csv: str | None) -> None:
     print("\n=== PENCERE PLATOSU (rapor; kural 30 dakika kalır; 10:01 spread'i kullanıldı)")
     sat = []
     for w in PENCERELER:
-        y, h = pencere_tablosu(b, d, w)
+        y, h = pencere_tablosu(b, tam, w)
         h = h.join(f[["sp_gir", "sp_cik"]])
         t1 = A.getiriler(y, h, y["yon"].where(y["buyuk"], 0))
         t2 = A.getiriler(y, h, y["yon"].where(y["buyuk"] & (uzaklik(y) >= SINIR), 0))
@@ -105,7 +108,7 @@ def barlar(kim):
 
 if __name__ == "__main__":
     if sys.argv[1] == "sinir":
-        d = veri.turet_oku(A.GIR, sys.argv[2], "gunler_2019_2025")
+        d, _, _ = A.girdiler(sys.argv[2])
         u = uzaklik(d).dropna()
         print("bütün kırılımlar:", len(u), "| çeyrek, üçte bir, orta, üçte iki:", u.quantile([.25, 1 / 3, .5, 2 / 3]).round(3).tolist())
         yb = pd.Index([g.year for g in u.index])
@@ -114,5 +117,4 @@ if __name__ == "__main__":
         print("büyük gecede kalan pay:", round((bk >= u.quantile(1 / 3)).mean(), 2), "işlem", int((bk >= u.quantile(1 / 3)).sum()))
     else:
         t, m, csv = sys.argv[2:5]
-        rapor(veri.turet_oku(A.GIR, [t, m], "gunler_2019_2025"), veri.turet_oku(A.GIR, [t, m], "islem_girdisi_2019_2025"),
-              barlar(m), csv)
+        rapor(*A.girdiler([t, m]), barlar(m), csv)

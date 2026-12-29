@@ -43,16 +43,19 @@ def gun_spread(q: pd.DataFrame) -> pd.DataFrame:
 
 
 def main(no: str) -> None:
-    d = veri.turet_oku(GIR, no, "gunler_2019_2025")
     ham, tan = yukle(no)
-    b, _ = G.duz_barlar(ham, tan)
+    b, vt = G.duz_barlar(ham, tan)
+    # Tam tablo: ilk 20 gün (eşik oluşmadan) dahil. Önceden kesilmiş tablo okunuyordu ve
+    # oynaklık 20 gün daha geç başlıyordu (denetim N001, bulgu 1).
+    d = G.tablo(b, G.aktif_kontrat(b, vt), G.gun_durumu("2019-01-02", "2025-12-31"))
+    d["tipik"] = np.log(d["p1000"] / d["p0930"]).abs().rolling(SIGMA_N).median().shift(1)
     f = giris_cikis(b, d)
     r = np.log(f["cikis"] / f["giris"])
     f["sigma"] = np.sqrt((r ** 2).rolling(SIGMA_N).mean()).shift(1)
     q = veri.yukle(GIR, no, "nq_tbbo_2018_2026", columns=["bid_px_00", "ask_px_00", "instrument_id"])
     s = gun_spread(q)
     s.index = [t.date() for t in pd.DatetimeIndex(s.index)]
-    # Kotasyonun vadesi bizimkinden farklıysa (roll) o yılın ortalaması kullanılır
+    # Kotasyonun vadesi bizimkinden farklıysa (roll) önceki 60 günün ortalaması kullanılır
     kim = ham[~ham["symbol"].str.contains("-", regex=False)][["instrument_id", "symbol"]].drop_duplicates("instrument_id")
     ad = kim.set_index("instrument_id")["symbol"]
     y = q.index.tz_convert(G.NY).tz_localize(None).normalize()
@@ -62,13 +65,18 @@ def main(no: str) -> None:
     ayni = vd.values == d["kontrat"].str.split("_").str[0].values
     f.loc[~ayni, ["sp_gir", "sp_cik"]] = np.nan
     yil = pd.Index([g.year for g in f.index])
-    print("spread'i yıl ortalamasıyla doldurulan gün:", int(f["sp_gir"].isna().sum()))
-    f["sp_gir"] = f["sp_gir"].fillna(f.groupby(yil)["sp_gir"].transform("mean"))
-    f["sp_cik"] = f["sp_cik"].fillna(f.groupby(yil)["sp_cik"].transform("mean"))
+    print("spread'i önceki 60 günün ortalamasıyla doldurulan gün:", int(f["sp_gir"].isna().sum()))
+    for s in ("sp_gir", "sp_cik"):      # yalnızca geçmiş (denetim N001, bulgu 2)
+        f[s] = f[s].fillna(f[s].rolling(60, min_periods=1).mean().shift(1))
     print(f.assign(sigma_bp=f["sigma"] * 1e4).groupby(yil)[["sp_gir", "sp_cik", "sigma_bp"]].mean().round(2).to_string())
     print("sigma'sı olmayan gün:", int(f["sigma"].isna().sum()), "| bunlardan işlem günü:",
           int((f["sigma"].isna() & d["buyuk"] & (d["yon"] != 0)).sum()))
-    veri.turet_yaz(GIR, no, "islem_girdisi_2019_2025", f)
+    eski = veri.turet_oku(GIR, no, "gunler_2019_2025")
+    s = ["yon", "buyuk", "tip", "p1000", "tepe", "dip"]
+    k = d[d["esik"].notna()]
+    print("kesilmiş hâli eski tabloyla aynı:", len(k) == len(eski) and bool((k[s].to_numpy() == eski[s].to_numpy()).all()))
+    veri.turet_yaz(GIR, no, "gunler_tam_2019_2025", d.assign(onceki=d["onceki"].astype(str)))
+    veri.turet_yaz(GIR, no, "islem_girdisi_tam_2019_2025", f)
 
 
 if __name__ == "__main__":

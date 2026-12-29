@@ -22,7 +22,7 @@ def getiriler(d: pd.DataFrame, f: pd.DataFrame, yon: pd.Series, ucret: float = U
     m = (yon != 0) & f["sigma"].notna()
     f, y = f[m], yon[m]
     brut = y * np.log(f["cikis"] / f["giris"])
-    mal = ((f["sp_gir"] + f["sp_cik"]) / 2 + ucret) * TICK / f["giris"]
+    mal = (f["sp_gir"] / 2 + ucret) * TICK / f["giris"] + f["sp_cik"] / 2 * TICK / f["cikis"]
     return pd.DataFrame({"yon": y, "brut": brut, "maliyet": mal, "net": brut - mal,
                          "sigma": f["sigma"], "olcekli": (brut - mal) / f["sigma"], "olcekli_brut": brut / f["sigma"]})
 
@@ -55,9 +55,16 @@ def ozet(ad: str, t: pd.DataFrame) -> dict:
             "isabet": (t["net"] > 0).mean()}
 
 
+def girdiler(kim) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Eşiği oluşmuş günler, onların fiyatları ve ısınma dahil tam tablo."""
+    tam = veri.turet_oku(GIR, kim, "gunler_tam_2019_2025")
+    f = veri.turet_oku(GIR, kim, "islem_girdisi_tam_2019_2025")
+    m = tam["esik"].notna()
+    return tam[m], f[m], tam
+
+
 def main(test: str, mek: str) -> None:
-    d = veri.turet_oku(GIR, [test, mek], "gunler_2019_2025")
-    f = veri.turet_oku(GIR, [test, mek], "islem_girdisi_2019_2025")
+    d, f, tam = girdiler([test, mek])
     yil = len(d) / GUN_YIL
     y0 = pd.Series(0, index=d.index)
     ana = getiriler(d, f, d["yon"].where(d["buyuk"], 0))
@@ -93,7 +100,7 @@ def main(test: str, mek: str) -> None:
     g = pd.qcut(oran, 3, labels=["küçük", "orta", "büyük"])
     print(pd.DataFrame([ozet(str(a), tum[g == a]) for a in g.cat.categories]).round(3).to_string(index=False))
     # Uzaklık, son 20 günün tipik ilk yarım saat hareketine oranla
-    tipik = np.log(d["p1000"] / d["p0930"]).abs().rolling(20).median().shift(1)
+    tipik = d["tipik"]
     sinir = pd.Series(np.where(d["yon"] == 1, d["tepe"], d["dip"]), index=d.index)
     print("\n=== DOZ 2: uzaklık (ana işlemler; ret ve kabul ayrı)")
     for ad, fy in (("10:00 fiyatı", d["p1000"]), ("30 dk ortalaması", d["p_ort"])):
@@ -106,7 +113,7 @@ def main(test: str, mek: str) -> None:
     pl = {}
     for n in (10, 20, 40, 60):
         for q in (0.4, 0.5, 0.6, 0.7):
-            e = d["gece"].abs().rolling(n).quantile(q).shift(1)
+            e = tam["gece"].abs().rolling(n).quantile(q).shift(1).reindex(d.index)
             t = getiriler(d, f, d["yon"].where(d["gece"].abs() > e, 0))
             pl[(n, q)] = karar(t["olcekli"], yil)["sharpe_yil"]
     print(pd.Series(pl).unstack().round(2).to_string())
