@@ -487,6 +487,23 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - Düzeltme denemesi D050 (D030'in düzeltmesi, karar D045) açılmış dilim verisini okudu (2026-12-29T17:35:23Z); deneme sayılmaz (Metodoloji §4.1).
 - Düzeltme denemesi D050 (D030'in düzeltmesi, karar D045) açılmış dilim verisini okudu (2026-12-29T17:35:23Z); deneme sayılmaz (Metodoloji §4.1).
 
+### 2026-12-29 · Düzeltilmiş sonuçlar ve bağımsız yeniden hesabın hükmü (D045-D050)
+
+- **Hüküm: yeniden hesap tuttu.** Düzeltmeden sonra 580 işlemin 580'inin günü, yönü ve net getirisi Neon'unkiyle aynı (en büyük fark 0,002 bp). Hata yön ve seçimi değiştirmedi.
+
+| | Hatalı | Düzeltilmiş | Neon (N002) |
+|---|---|---|---|
+| 2010-2018 net Sharpe (etkin n) | 0,95 (D037) | **0,98** (D047) | 0,98 |
+| 2019-2025 | 1,60 (D035) | **1,61** (D046) | 1,61 |
+| 2026 | 2,49 (D043) | 2,49 (etkilenmedi) | 2,49 |
+
+- **Çıkış seçimi değişmedi:** D022 yine "stop yok" (D048); düşüşü en çok küçülten yine geçilen sınır 10 dakika (D049); ilk 2010-2018 sınavında üç şart yine sağlanıyor, Sharpe 0,955 → 0,975 (D050).
+- **Kalan küçük fark:** 2014'teki veri boşluklarından sonraki 8 işlemde oynaklık böleni farklı. Bizim hesap, önceki kapanışı olmayan ama gün içi verisi tam olan üç günü oynaklığa katıyor; görev metni atla diyordu. Net getiri aynı, Sharpe farkı yok sayılır.
+- **Son rakamlar:** 2010-2018 + 2026 (seçim dışı): 339 işlem, 9,38 yıl, net Sharpe 1,15, z 3,52, 0,5 kayması 6,4 bp. 2010-2026: 580 işlem, Sharpe 1,36, 0,5 kayması 9,1 bp. Canlı kayma sınırı: 6,4 bp.
+- **Neon'un notları:** Erken çıkış spread'i için 15:30 ölçümünü kullanmak küçük bir ileri bilgi (yalnız maliyette, aleyhte); MNQ'nun kendi spread'i ölçülmedi, NQ'nunki kullanıldı; 2010-2018'de medyan işlem ekside; 2026'da en iyi 5 işlem çıkınca Sharpe 0,82.
+- **5/3 (kullanıcı, son karar):** Modele girmez, büyüklük ayarında da kullanılmaz.
+- **Kapsam (kullanıcı):** Canlı kurulum, risk ve hesap bu sohbetin işi değil. GO konseyi, büyütme ve bırakma sayıları orada, canlıdan önce yapılır (Metodoloji §5.7).
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
