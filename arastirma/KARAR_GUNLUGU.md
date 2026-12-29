@@ -474,6 +474,8 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Seçim dışı dönemler birlikte (2010-2018 + 2026):** 339 işlem, 9,38 yıl, net Sharpe 1,13, z 3,45, 0,5 kayması 6,2 bp. 2010-2026: 580 işlem, Sharpe 1,34, 0,5 kayması 9,0 bp. Canlı kayma sınırı küçüğü: 6,2 bp.
 - **5/3 onayı (kullanıcının teorisi):** Onaylı 13 işlem +66,9 bp, onaysız 21 işlem +5,5 bp; fark +0,909 ± 0,401σ. Beklenti hem 2010-2018 ayrımı hem 2026 görülmeden yazılmıştı (ek 7); iki seçim dışı dönemde fark +0,286 ± 0,124, 2019-2025 dahil +0,148 ± 0,092. Teori lehine gerçek bir işaret. Onaylıya 1,5 kat girmenin etkisi üç dönemde Sharpe 1,33 → 1,37 (kaba hesap). Kullanılıp kullanılmayacağı risk ve büyüklük konusunda konuşulur; model değişmez.
 - **Sırada:** GO'dan önce üç dönemin ham veriden bağımsız yeniden hesabı (Metodoloji §4.1), sonra risk, hesap, büyütme ve bırakma kuralları, GO konseyi.
+- Denetim denemesi D045 açılmış 'oos_2019_oncesi' dilimi verisini okudu (2026-12-29T17:23:36Z); açılmış dönem kilitli değildir, deneme ve yeni bakış sayılmaz (Metodoloji §2, §4.1).
+- Denetim denemesi D045 açılmış holdout verisini okudu (2026-12-29T17:23:47Z); açılmış dönem kilitli değildir, deneme ve yeni bakış sayılmaz (Metodoloji §2, §4.1).
 
 ## Konsey
 
