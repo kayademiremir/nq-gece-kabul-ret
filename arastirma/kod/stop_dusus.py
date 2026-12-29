@@ -25,9 +25,9 @@ def dusus(n, m):
 
 
 if __name__ == "__main__":
-    # el hesabı: tepe 10; ikinci işlemden sonra 5, üçüncüde içeride 5-6=-1 (düşüş 11), kapanışta 1 (düşüş 9)
+    # el hesabı: kapanışlar 10, 5, 1, 21 (düşüş 9); işlem içi dipler -1, 2, -1, -2; tepe 10, düşüş 12
     q = dusus(np.array([[10.], [-5.], [-4.], [20.]]), np.array([[-1.], [-8.], [-6.], [-3.]]))
-    assert q[0][0] == 11 and q[1][0] == 9, q
+    assert q[0][0] == 12 and q[1][0] == 9, q
     no = sys.argv[1]
     d, f, _ = A.girdiler(no)
     b = V.barlar(no)
