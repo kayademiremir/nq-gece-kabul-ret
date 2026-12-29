@@ -301,6 +301,23 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Felaket stopunun sınırı:** Yazıldığı gibi canlıya 2,5σ konur. Geliştirmede 7 işlemde vurdu ve Sharpe'ı 1,06'ya indirdi. En kötü yüzde günü küçültmedi (18 Mart 2020: stopsuz −%4,5, stoplu −%5,1), çünkü oynak günde 2,5σ zaten %5 uzakta. Hesap riski ayrıca pozisyon ve hesap büyüklüğüyle çözülmeli.
 - **Kâğıt üzerinde izlenecek:** 5/3 ve öbür uç 10 dakika çıkışı (en kötü günü −%2,8'e, en derin düşüşü −%6,4'ten −%5,1'e indirdi; bu, sonuç görüldükten sonra fark edildi). OOS hükmüne girmez.
 
+### 2026-12-29 · Aynı çıkışlar düşüş ölçüsüyle (D023, rapor; ölçüt "sonradan")
+
+- **Neden:** Kullanıcı stopun katkısının Sharpe yerine en derin düşüşle de değerlendirilmesini istedi. Ölçüt D022 sonucu görüldükten sonra eklendi. Yeni aday yok.
+- **Ölçü:** 1 MNQ, bugünkü fiyatla (45.600 $), işlem açıkken görülen en kötü fiyat dahil. Tek gerçekleşen düşüş şansa bağlı olduğu için 186 işlemden 4.000 yeniden çekiliş; bütün çıkışlar aynı çekilişle.
+
+| Çıkış | Yıllık net | 7 yılda tipik düşüş | 1 yılda 2.500 $'ı aşma | Yıllık net / tipik düşüş |
+|---|---|---|---|---|
+| Stopsuz | 2.467 $ | 3.950 $ | %30 | 0,62 |
+| 1σ | 1.925 $ | 3.394 $ | %16 | 0,57 |
+| 1,25-3σ | 1.710-2.352 $ | 3.911-4.357 $ | %23-32 | 0,41-0,57 |
+| Geçilen sınır 10 dk | 2.185 $ | 2.964 $ | %11 | 0,74 |
+| Öbür uç 10 dk | 2.541 $ | 3.514 $ | %21 | 0,72 |
+
+- **Okuma:** Oynaklık stopları düşüşte de iyi değil. Dokuz teori çıkışının yedisi tipik düşüşü küçültüyor, ama çoğu kazancı da azaltıyor: dokuzunun ortalama kazanç/düşüş oranı 0,62, stopsuzla aynı. 1 MNQ'nun altına inilemediği için düşüşü küçültmenin yine de değeri var.
+- **Belirsizlik:** Düşüş farkının %90 aralığı sıfırı içeriyor: geçilen sınır 10 dakika −3.212 ile +783 $, öbür uç 10 dakika −1.784 ile +369 $. İkisi de 16 aday içinden sonradan öne çıktı.
+- **Öneri (kullanıcı onayı bekliyor):** Karar kuralı stopsuz kalır. 2010-2018'de tek bir risk çıkışı, geçilen sınır 10 dakika, düşüş ölçüsüyle sınanır. Tipik düşüşü en az %10 küçültür ve net Sharpe'ı en çok 0,10 düşürürse canlı kurala eklenir. Komşularıyla ortalandığında da düşüşü en çok küçülten nokta budur.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
