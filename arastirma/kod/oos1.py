@@ -88,15 +88,16 @@ def girdi(ham, tan, kot, bas: str, bit: str, ucret, sabit_once=None):
         f = f.join(s)
         f.loc[vd.values != d["kontrat"].str.split("_").str[0].values, ["sp_gir", "sp_cik"]] = np.nan
         olcum = yil >= (sabit_once or 0)
-        yok = {k: int((f[k].isna() & olcum).sum()) for k in ("sp_gir", "sp_cik")}
+        kapsam = olcum & np.array([g <= kot.index.max().date() for g in f.index])      # kotasyon dosyasının bittiği güne kadar
+        yok = {k: int((f[k].isna() & kapsam).sum()) for k in ("sp_gir", "sp_cik")}
         for k in ("sp_gir", "sp_cik"):
             son = f[k].dropna().rolling(60, min_periods=1).mean().reindex(f.index).ffill().shift(1)
             f[k] = f[k].fillna(f[k].rolling(60, min_periods=1).mean().shift(1)).fillna(son)   # 60 günden uzun boşlukta son ölçülen 60 gün
             f.loc[~olcum, k] = 2.0
         kalan = int(f[["sp_gir", "sp_cik"]].isna().any(axis=1).sum())
         f[["sp_gir", "sp_cik"]] = f[["sp_gir", "sp_cik"]].fillna(2.0)     # öncesinde hiç ölçüm yoksa varsayım
-        f.attrs.update(kotasyonsuz=max(yok.values()), olculen=int(olcum.sum()))
-        print("kotasyonu olmayan ya da başka vadeden gün (giriş, çıkış):", list(yok.values()), "/", int(olcum.sum()), "| öncesinde ölçüm olmadığı için 2 tick sayılan:", kalan)
+        f.attrs.update(kotasyonsuz=max(yok.values()), olculen=int(kapsam.sum()))
+        print("kotasyonu olmayan ya da başka vadeden gün (giriş, çıkış):", list(yok.values()), "/", int(kapsam.sum()), "| öncesinde ölçüm olmadığı için 2 tick sayılan:", kalan)
         print(f.assign(sigma_bp=f["sigma"] * 1e4).groupby(yil)[["sp_gir", "sp_cik", "sigma_bp"]].mean().round(2).to_string())
     f["ucret"] = yil.map(ucret)
     return b, d, f
@@ -205,11 +206,13 @@ def birlesik(iki, yil: float) -> None:
 
 def kalite(no: str, donem: str) -> None:
     """Getiri hesaplamaz. Durma ölçütleri ön kayıt eki 5'te; biri tutmazsa sınav çalıştırılmaz."""
+    kalite_hesap(*yukle(no, donem), *((BAS, BIT, 2016, 2010) if donem == "oos1" else ("2019-01-02", "2025-12-31", 2019, 2020)))
+
+
+def kalite_hesap(ham, tan, kot, bas: str, bit: str, ilk: int, resmi_yil: int) -> None:
     import veri_kalitesi as K
-    ham, tan, kot = yukle(no, donem)
-    bas, bit, ilk = (BAS, BIT, 2016) if donem == "oos1" else ("2019-01-02", "2025-12-31", 2019)
     print("bar", ham.index.min(), "->", ham.index.max(), "| kotasyon", kot.index.min(), "->", kot.index.max(), len(kot))
-    K.denetle(ham, tan, bas, bit, 2010 if donem == "oos1" else 2020)
+    K.denetle(ham, tan, bas, bit, resmi_yil)
     b, d, f = girdi(ham, tan, kot, bas, bit, lambda y: 1.0, sabit_once=ilk)
     akt = G.aktif_kontrat(b, roll.vadeler(tan))
     dur, res = K.veriden_gun_durumu(b, akt), G.gun_durumu(bas, bit)

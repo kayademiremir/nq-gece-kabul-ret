@@ -9,6 +9,7 @@ model.py bes <deneme>              5/3 2019-2025'te eklenir mi?
 model.py onay <deneme>             2019-2025: sınav raporunun provası ve 5/3 onaylı işlemlerin karşılaştırması
 model.py sinav <test> <mek> <parquet>          2010-2018, ikinci bakış (ön kayıt eki 7)
 model.py prova26 <deneme>          2026 kodu 2025'te; kotasyonsuz son dönem ne kadar fark ettirir?
+model.py prova26|sinav26 <deneme> kalite       veri denetimi ve durma ölçütleri; getiriye bakmaz
 model.py sinav26 <test> <mek> <parquet>        2026 sınavı (holdout; yalnızca onayla açılır)
 model.py gelistirme <deneme> <0|1> <parquet>   son modelin 2019-2025 serisi (1: 5/3 dahil)
 """
@@ -127,8 +128,12 @@ if __name__ == "__main__":
     pd.set_option("display.width", 250)
     if kip in ("prova26", "sinav26"):
         import datetime as dt
-        ham, tan, kot, y = yukle26(no if kip == "prova26" else [no, sys.argv[3]], kip == "prova26")
+        ham, tan, kot, y = yukle26(no if kip == "prova26" or sys.argv[-1] == "kalite" else [no, sys.argv[3]], kip == "prova26")
         ilk, son = dt.date(y, 1, 1), min(dt.date(y, 12, 31), ham.index.max().tz_convert(G.NY).date())
+        if kip == "prova26" and sys.argv[-1] == "kalite":
+            kot = kot[kot.index < pd.Timestamp(f"{y}-09-22", tz="UTC")]
+        if sys.argv[-1] == "kalite":
+            O.kalite_hesap(ham, tan, kot, f"{y - 1}-08-04", str(son), y - 1, y - 1); sys.exit()
         al = lambda k: O.girdi(ham, tan, k, f"{y - 1}-08-02", str(son), lambda q: A.UCRET_TICK)
         if kip == "sinav26":
             rapor(*al(kot), dosya=sys.argv[4], ilk=ilk, taban=-0.50); sys.exit()
