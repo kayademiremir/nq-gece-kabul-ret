@@ -234,6 +234,13 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Lehte:** Atılan yakın 82 işlem zararda (−17,3 bp). Yedi yılın yedisinde net ortalama pozitif (2019 yalnızca 0,7 bp). Alış ve satış ikisi de pozitif. Kesim komşuları geniş bir düzlük: atılan pay %25-%67 arasında net Sharpe 0,97-1,13.
 - **Ek 2'ye göre sonuç:** Plato "sağlam" (20 ve 45 dakika sıfırın üstünde), 1. madde geçerli: OOS'a versiyon 2 gider. 5/3 fikri OOS'tan önce konuşulacak. OOS açılmadı.
 
+### 2026-12-29 · Pencere platosu, her pencerenin kendi sınırıyla (D016, rapor)
+
+- **Neden:** Kullanıcı, uzaklığın öteki pencerelere kendi versiyonlarıyla girip girmediğini sordu. D015'te uzaklık pencerenin kendi fiyatı ve tipik hareketiyle ölçülmüştü, ama 0,70 sınırı 30 dakikadan geliyordu.
+- **Sonuç:** Kendi sınırları 0,63-0,74, 0,70'e yakın. Net Sharpe 10, 15, 20, 30, 45, 60 dakikada 0,40, 0,33, 0,50, 1,07, 0,35, 0,24. Tepe duruyor; ortak sınır 30 dakikayı kayırmamış.
+- **Yeni uyarı:** Atılan yakın grup yalnızca 30 dakikada zararda (ölçekli −0,16 ± 0,13). 10-20 dakikada sıfır civarında, 45-60 dakikada atılanlar kalanlardan daha çok kazandırmış (net bp). "Uzaklaştıkça güçlenir" iddiası öteki pencerelerde doğrulanmıyor. Uzaklık şartının 30 dakikadaki katkısının bir kısmı şans olabilir.
+- **Kural değişmedi:** Ek 2 geçerli, OOS'a versiyon 2 gider.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
