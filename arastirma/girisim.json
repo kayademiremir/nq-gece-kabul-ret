@@ -59,6 +59,22 @@
       },
       "yalniz_holdout": false,
       "zaman": "2026-12-29T08:24:31Z"
+    },
+    {
+      "kaynak": "1_Endeks_Vadelileri/NQ/raw/GLBX-20261014-CAEAN6FA8A.zip",
+      "hedef_ad": "nq_tanim_2020",
+      "zaman_sutunu": null,
+      "sembol_filtre": null,
+      "bas": null,
+      "naive_utc": false,
+      "is_cikti": {
+        "definition": {
+          "dosya": "nq_tanim_2020.definition.parquet",
+          "satir": 54947
+        }
+      },
+      "yalniz_holdout": false,
+      "zaman": "2026-12-29T08:25:02Z"
     }
   ],
   "dilimler": {
