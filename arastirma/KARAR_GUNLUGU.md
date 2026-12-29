@@ -391,6 +391,13 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Karar:** 2019-2025'te 5/3 eklenince net Sharpe yükselirse modele girer, yükselmezse girmez. Kazanç şansa bağlı olabilir; sınavı 2010-2018 yapar.
 - **Kod:** `kod/model.py`. Denetim satırı: ortanca ve 5/3'süz hâli D033'teki 186 işlem ve 1,15'i vermeli.
 
+### 2026-12-29 · Son model: 5/3 eklenmedi, gece filtresi alt üçte bir (D034, D035)
+
+- **5/3 eklenmez:** Kullanıcının anlattığı hâliyle ve öbür uç çıkışıyla 46 işlem, ortalama +0,3 bp (ölçekli −0,01 ± 0,15). Net Sharpe 1,60'tan 1,45'e iner. 10:00'da dışarıda olanlar −7,6 bp, içeride olanlar +8,2 bp; ikisi de sıfırdan ayırt edilemez. Yararsız olduğu kanıtlanmadı, ama yazılı kurala göre girmez.
+- **Son model:** Gece oranı > 0,60; 30 dakikanın çoğu ve 10:00 fiyatı dışarıda; uzaklık ≥ 0,70; giriş 10:01; çıkış geçilen sınırın içinde tam 10 dakika tutunma ya da 15:30; canlıda 2,5σ felaket stopu.
+- **2019-2025:** 241 işlem (yılda 35), net Sharpe 1,60, z 4,20 (100 aday bağımsız sayılsa eşik 3,29), net 20,9 bp, medyan 9,0, en iyi 5 çıkınca 14,1, tipik düşüş %5,9. Yedi yılın yedisi artıda. Ayarlar bu dönemde seçildiği için iyimser.
+- **Sırada:** 2010-2018'e ikinci bakış, yalnızca bu modelle ve seçim yapmadan. Kullanıcı onayı bekliyor.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
