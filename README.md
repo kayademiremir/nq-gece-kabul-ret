@@ -107,3 +107,7 @@ Denemeler çalıştırılmadan önce deftere yazıldı: [`arastirma/DENEME_DEFTE
 Aktarırken çıkarılanlar: giriş ve çıkış fiyatlarını içeren iki dosya (veri lisansı), başka projelerimizin adını içeren ham konsey dosyası (metinleri karar günlüğünde duruyor), veri erişim kaydı ve kişisel hesap tutarı.
 
 Araştırmayı insan yönetti; kodu ve testleri Claude yazdı, bağımsız denetimi Gemini Neon yaptı.
+
+## Lisans
+
+[MIT](LICENSE): herkes kullanabilir, değiştirebilir ve paylaşabilir; garanti verilmez. Piyasa verisi bu lisansa dahil değildir, onu kendi sağlayıcından alırsın.
