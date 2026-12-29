@@ -213,6 +213,16 @@ Açılış: 2026-12-29T07:42:47Z · Tür: teori · Evrendeki sıra: 1
 - **Güç (düzeltilmiş):** net 1,0'da 0,789; etkisizde 0,057 (simülasyon hatası ±0,006).
 - **Karşılaştırma ve sınavlar:** D008'deki tablo ile aynı resim; büyük değişen satır yok.
 
+### 2026-12-29 · Ön kayıt eki 2: OOS'a hangi kural gider (versiyon 2 çalıştırılmadan önce)
+
+Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiyon 2 ve pencere platosu çalıştırılır (ek 1). 2010-2018 bir kez ve tek kuralla açılır:
+
+1. Versiyon 2 ortak eşiği geçer ve platosu sağlamsa versiyon 2 gider.
+2. Versiyon 2 geçemez ama ana kuralın platosu sağlamsa ana kural gider.
+3. 30 dakika çalışıp 20 ve 45 çalışmıyorsa ikisi de gitmez, durulup konuşulur.
+
+"Sağlam": gidecek kuralın net Sharpe'ı 20 ve 45 dakikada da sıfırın üstünde. İkisinden yalnızca biri sıfırın altındaysa hüküm verilmez, konuşulur. 5/3 fikri (son versiyon hakkı) bu sonuçtan sonra, OOS'tan önce konuşulur.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
