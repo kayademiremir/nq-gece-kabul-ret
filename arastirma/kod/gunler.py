@@ -38,18 +38,13 @@ def aktif_kontrat(b: pd.DataFrame, vt: pd.DataFrame) -> pd.Series:
     return a.set_index("seans")["kontrat"]
 
 
-def gun_durumu(b: pd.DataFrame, aktif: pd.Series) -> pd.Series:
-    """Veriden: 'acik' (15:30'dan sonra bar var), 'yarim' (13:00-13:15'te bar var, sonra
-    yok ve 09:30-13:00 hacmi normal) ya da 'kapali'. NYSE kapalıyken Globex öğlene kadar
-    çalışır; yarım günden 13:00-13:15 barlarıyla ayrılır."""
-    x = b[b["kontrat"].values == aktif.reindex(b["seans"]).values]
-    y = x.index.tz_convert(NY)
-    dk = y.hour * 60 + y.minute
-    ayni = np.asarray(y.date) == x["seans"].values
-    t = pd.DataFrame({"seans": x["seans"].values,
-                      "gec": ayni & (dk >= 930) & (dk < 960),
-                      "ogle": ayni & (dk >= 780) & (dk < 795)}).groupby("seans").sum()
-    return pd.Series(np.select([t["gec"] >= 15, t["ogle"] >= 8], ["acik", "yarim"], "kapali"), index=t.index)
+def gun_durumu(bas, bit) -> pd.Series:
+    """Resmî NYSE takviminden: hafta içi günler -> acik | yarim | kapali. Gün, kendi
+    öğleden sonraki verisine bakılarak seçilmez (konsey K001, Neon: ileriye bakma)."""
+    res = takvim.resmi_takvim_oku("NYSE").set_index("tarih")["durum"]
+    ad = {"kapali": "kapali", "erken_kapanis": "yarim"}
+    g = pd.bdate_range(bas, bit).date
+    return pd.Series([ad[res[x]] if x in res.index else "acik" for x in g], index=g)
 
 
 def tablo(b: pd.DataFrame, aktif: pd.Series, durum: pd.Series) -> pd.DataFrame:

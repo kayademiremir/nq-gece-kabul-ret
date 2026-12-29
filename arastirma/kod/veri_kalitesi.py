@@ -12,6 +12,20 @@ import gunler as G
 GIR = "ABD_Endeks/01_GeceKabulRet"
 
 
+def veriden_gun_durumu(b: pd.DataFrame, aktif: pd.Series) -> pd.Series:
+    """Veriden: 'acik' (15:30'dan sonra bar var), 'yarim' (13:00-13:15'te bar var, sonra
+    yok ve 09:30-13:00 hacmi normal) ya da 'kapali'. NYSE kapalıyken Globex öğlene kadar
+    çalışır; yarım günden 13:00-13:15 barlarıyla ayrılır."""
+    x = b[b["kontrat"].values == aktif.reindex(b["seans"]).values]
+    y = x.index.tz_convert(G.NY)
+    dk = y.hour * 60 + y.minute
+    ayni = np.asarray(y.date) == x["seans"].values
+    t = pd.DataFrame({"seans": x["seans"].values,
+                      "gec": ayni & (dk >= 930) & (dk < 960),
+                      "ogle": ayni & (dk >= 780) & (dk < 795)}).groupby("seans").sum()
+    return pd.Series(np.select([t["gec"] >= 15, t["ogle"] >= 8], ["acik", "yarim"], "kapali"), index=t.index)
+
+
 def yukle(deneme: str):
     s = ["open", "high", "low", "close", "volume", "symbol", "instrument_id"]
     ham = pd.concat([veri.yukle(GIR, deneme, f, columns=s) for f in ("nq_1m_2019.ohlcv-1m", "nq_1m_2020_2025.ohlcv-1m")])
@@ -28,7 +42,7 @@ def main(deneme: str) -> None:
     akt = G.aktif_kontrat(b, vt)
     d = akt[akt != akt.shift()]
     print("roll günleri:", [(str(i), k) for i, k in d.items()][:40])
-    dur = G.gun_durumu(b, akt)
+    dur = veriden_gun_durumu(b, akt)
 
     # Veriden çıkan gün durumu, resmî NYSE listesiyle (2020-2025)
     res = takvim.resmi_takvim_oku("NYSE").set_index("tarih")

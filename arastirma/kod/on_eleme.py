@@ -16,8 +16,7 @@ def main(deneme: str) -> None:
     ham, tan = yukle(deneme)
     b, vt = G.duz_barlar(ham, tan)
     akt = G.aktif_kontrat(b, vt)
-    dur = G.gun_durumu(b, akt)
-    dur = dur[[pd.Timestamp(g).weekday() < 5 for g in dur.index]]
+    dur = G.gun_durumu("2019-01-02", "2025-12-31")
     d = G.tablo(b, akt, dur)
     print("açık gün", len(d), "| eksik", int(d["eksik"].sum()), [str(x) for x in d.index[d["eksik"]]][:5],
           "| eşik öncesi (ilk 20)", int(d["esik"].isna().sum()))
