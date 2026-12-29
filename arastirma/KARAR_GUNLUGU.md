@@ -153,6 +153,44 @@ Açılış: 2026-12-29T07:42:47Z · Tür: teori · Evrendeki sıra: 1
 - **Vekil:** MNQ'nun kendi kotasyonu elimizde yok, NQ'nunki kullanıldı. MNQ daha genişse maliyet biraz artar; canlıda ölçülür.
 - **Eksik:** 2010-2015 için TBBO yok. O dönemin spread varsayımı eşiklerle birlikte, OOS açılmadan yazılacak.
 
+### 2026-12-29 · Konsey K001 ve kontrolleri (D004; getiri hesaplanmadı)
+
+- **Kayıt:** `KONSEY.jsonl` K001, iki tur. Claude `Claude Opus 5.6`, Neon `gemini-4-neon-high`. İki görüş de tek ana denemeyle teste girilmesini öneriyor, ikisinin de beklentisi düşük. En zayıf halkada (10:00'dan sonra devam) birleşiyorlar; bu anlaşma kanıt değildir.
+- **Düzeltilen kod hatası (Neon buldu):** `gun_durumu` günün açık olup olmadığını o günün öğleden sonraki barlarından belirliyordu (ileriye bakma). Artık resmî NYSE takviminden okuyor. 2019-2025 tablosunda değişen satır 0.
+- **Açık kural (ön kayıtta yoktu, sonuçtan önce):** 10:01 ya da 15:30 barı yoksa o günün sonraki ilk barının açılışı kullanılır; 15:30'dan sonra bar da yoksa son bar. Gün dışlanmaz. 2019-2025'te böyle bir gün yok. 16:01 = 16:00 barının kapanışı; önceki gün yarım günse 13:00 barının kapanışı.
+- **Devre kesici:** 9, 12 ve 16 Mart 2020'de pencerede 13-14 dakika işlem yok. İşlem gören 16-17 dakikanın hepsi sınırın dışında; doldurma hiçbir sinyali değiştirmiyor.
+- **Ret günlerinin yapısı:** 53 ret gününün 34'ünde Avrupa (Londra 08:00 → 09:30) zaten gece yönünün tersine gidiyordu; kabulde 215'te 18. Ret çoğunlukla Avrupa'nın dönüşünün devamı. İşlem yönü kırılımın yönü olduğu için kural değişmiyor; "NY geceyi reddeder" yorumu zayıflıyor.
+- **Alış ve satış:** 156 alış, 112 satış. Sonuç yönlere göre ayrı raporlanacak (yükselen piyasa etkisi).
+- **Sıradan açılış momentumu karşılaştırması (yeni, kurala girmez):** İşlem günlerinde ilk yarım saatin yönü bizim yönümüzle tanım gereği aynı (%100); aynı günlerde kıyas bilgi vermez. Kıyas, büyük geceden sonra sınırın geçilmediği günlerde ilk yarım saatin yönünde girişle yapılır.
+- **10:01-15:30 oynaklığı (bp, 2019 → 2025):** 59, 124, 77, 138, 85, 77, 104.
+- **Ek süzgeç denemesi (sentetik):** "En iyi 5 işlem çıkarılınca ortalama pozitif" şartı ne gücü ne sahte geçişi değiştiriyor; yalnızca rapor.
+
+### 2026-12-29 · Ana test ve karşılaştırmalar (D007, D008)
+
+- **Hüküm: eşik geçilmedi.** z = 1,573 (eşik 1,645; tek yönlü p yaklaşık 0,058), yıllık net Sharpe 0,60, 266 işlem, 6,87 yıl. Ön kayıttaki etiket: **"güç yetmedi"** (0,37-0,63 arası). Kod ve güç denetimi yapılmadan No-Go yazılmaz (Metodoloji §4.1). OOS dönemlerinin ikisi de açılmadı.
+- **Zayıflıklar:** Kazanç az sayıda işleme yığılı: ortalama net 8,2 bp, en iyi 5 işlem çıkınca 1,4 bp (medyan 11,9). Ham yüzdeyle z 1,27. Yedi yılın üçünde (2019, 2022, 2025) ölçekli ortalama sıfır civarında. 0,5 kayması yalnızca 1,4 bp.
+- **Karşılaştırmalar (ölçekli ortalama ± standart hata):** ana 0,113 ± 0,072; sakin gece 0,040 ± 0,068; sınır geçilmeyen günlerde ilk yarım saat yönü −0,008 ± 0,073. İkisi de ana gruptan düşük, ama farklar gürültü içinde.
+- **Teorinin sınavları:**
+  - Gece büyüklüğü (küçük, orta, büyük): −0,092, 0,171, 0,155. Büyük grup küçükten iyi; düzgün artış yok.
+  - Uzaklık, kabul: 10:00 fiyatıyla −0,258, 0,079, 0,342; 30 dakika ortalamasıyla −0,093, −0,055, 0,311. İki ölçüde de düzgün artıyor. Ret (grup başına 17-18 işlem): iki ölçüde de düzgün değil.
+  - Ret 0,349 ± 0,167 (53 işlem), kabul 0,054 ± 0,079. Beklenen yönde, farkın gücü zayıf.
+  - 10:00'da içeri dönenler −0,107 ± 0,199 (41 gün). Hüküm çıkmaz.
+  - Alış 0,028 ± 0,086, satış 0,231 ± 0,123: sonuç yükselen piyasadan gelmiyor.
+- **Plato:** 16 hücrenin hepsi pozitif (net Sharpe 0,33-1,09). 20 gece ve ortanca bir tepe değil. En yüksek hücrelere geçmek yeni versiyondur.
+- **Dairesel permütasyon (brüt, rapor):** p = 0,036. Karar testi değildir, hükmü değiştirmez.
+
+### 2026-12-29 · Ön kayıt eki 1: ikinci versiyon ve pencere platosu (çalıştırılmadan önce)
+
+- **Durum:** Kullanıcıyla birlikte, ana test ve uzaklık tablosu görüldükten **sonra** kararlaştırıldı ("sonradan"). Neon'un denetimi temiz çıkarsa çalıştırılır. Bütçedeki 3 versiyondan ikincisi.
+- **Değişen tek şey:** Ana kurala ek şart: 10:00 fiyatının geçilen sınıra uzaklığı ≥ 0,70 × tipik ilk yarım saat hareketi (09:30 → 10:00 mutlak hareketinin önceki 20 gündeki ortancası). Kabul ve ret için aynı. Giriş, çıkış, maliyet, oynaklık aynı.
+- **0,70 nereden:** 2019-2025'teki bütün kırılımların (515; büyük ve sakin gece) uzaklık dağılımında alt üçte bir sınırı 0,694 (D010, kazanca bakılmadan). Yıllara göre 0,54-0,80. "Yakın üçte biri at" kararı kullanıcının; ortanca önerisi işlemi gereksiz azalttığı için bırakıldı.
+- **Neden:** Kabulde yakın grup zarar etti (−0,258), iki ölçüde de düzgün artış vardı. Hipotezin ilk cümlesi de "belirgin dışına" diyordu.
+- **Karar:** Ölçekli net getiride z ≥ ortak eşik. Ortak eşik: 266 ana işlemin işareti rastgele çevrilir (10.000 kez, tohum 1), iki versiyonun büyük z'sinin %95'lik değeri; beklenen yaklaşık 1,85. Beklenen işlem 186 (yılda 27).
+- **Kanıt değeri:** Şart tablo görüldükten sonra seçildiği için geliştirme sonucu iyimserdir. Asıl hüküm 2010-2018'indir; taban ve sıra değişmez.
+- **Rapor:** atılan yakınlar, sakin gecede aynı şart, ret ve kabul, alış ve satış, yıllar, komşu kesimler (atılan pay 0 ile 2/3 arası). En iyi komşuya geçilmez.
+- **Pencere platosu (rapor):** 10, 15, 20, 30, 45, 60 dakika. Her birinde en az yarısı dışarıda ve pencere sonunda dışarıda; giriş pencere sonundan bir dakika sonra, çıkış 15:30. Ana kural ve ikinci versiyon ayrı ayrı. 30 dakika tek başına çalışıp komşuları (20 ve 45) sıfır ya da altındaysa OOS açılmadan durulup konuşulur. Kural 30 dakika kalır. Sınır: spread yalnızca 10:01'de ölçüldü, öteki girişlerde o kullanılıyor; erken girişte gerçek maliyet daha yüksektir.
+- **5/3 penceresi (kullanıcının fikri):** İlk 5 dakikanın 3'ünü dışarıda geçirme, ek doğrulama olarak. Üçüncü ve son versiyon hakkı; kullanılıp kullanılmayacağına bu sonuçtan sonra, OOS'tan önce karar verilir.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
@@ -481,29 +519,3 @@ Açılış: 2026-12-29T07:42:47Z · Tür: teori · Evrendeki sıra: 1
 >   - [TARAMA_GUNLUGU.md](file:///home/kaya/Desktop/Trade/Kaynaklar/TARAMA_GUNLUGU.md) (T015 ve T016 bölümleri)
 
 _Görüşler birleştirilmez: iki Tur 1 önerisi kullanıcıya yan yana, ayrılıklar seçenek olarak gelir. Bulunan hatalar düzeltilir; tercih ve karar kullanıcınındır. İki modelin anlaşması kanıt sayılmaz._
-
-### 2026-12-29 · Konsey K001 ve kontrolleri (D004; getiri hesaplanmadı)
-
-- **Kayıt:** `KONSEY.jsonl` K001, iki tur. Claude `Claude Opus 5.6`, Neon `gemini-4-neon-high`. İki görüş de tek ana denemeyle teste girilmesini öneriyor, ikisinin de beklentisi düşük. En zayıf halkada (10:00'dan sonra devam) birleşiyorlar; bu anlaşma kanıt değildir.
-- **Düzeltilen kod hatası (Neon buldu):** `gun_durumu` günün açık olup olmadığını o günün öğleden sonraki barlarından belirliyordu (ileriye bakma). Artık resmî NYSE takviminden okuyor. 2019-2025 tablosunda değişen satır 0.
-- **Açık kural (ön kayıtta yoktu, sonuçtan önce):** 10:01 ya da 15:30 barı yoksa o günün sonraki ilk barının açılışı kullanılır; 15:30'dan sonra bar da yoksa son bar. Gün dışlanmaz. 2019-2025'te böyle bir gün yok. 16:01 = 16:00 barının kapanışı; önceki gün yarım günse 13:00 barının kapanışı.
-- **Devre kesici:** 9, 12 ve 16 Mart 2020'de pencerede 13-14 dakika işlem yok. İşlem gören 16-17 dakikanın hepsi sınırın dışında; doldurma hiçbir sinyali değiştirmiyor.
-- **Ret günlerinin yapısı:** 53 ret gününün 34'ünde Avrupa (Londra 08:00 → 09:30) zaten gece yönünün tersine gidiyordu; kabulde 215'te 18. Ret çoğunlukla Avrupa'nın dönüşünün devamı. İşlem yönü kırılımın yönü olduğu için kural değişmiyor; "NY geceyi reddeder" yorumu zayıflıyor.
-- **Alış ve satış:** 156 alış, 112 satış. Sonuç yönlere göre ayrı raporlanacak (yükselen piyasa etkisi).
-- **Sıradan açılış momentumu karşılaştırması (yeni, kurala girmez):** İşlem günlerinde ilk yarım saatin yönü bizim yönümüzle tanım gereği aynı (%100); aynı günlerde kıyas bilgi vermez. Kıyas, büyük geceden sonra sınırın geçilmediği günlerde ilk yarım saatin yönünde girişle yapılır.
-- **10:01-15:30 oynaklığı (bp, 2019 → 2025):** 59, 124, 77, 138, 85, 77, 104.
-- **Ek süzgeç denemesi (sentetik):** "En iyi 5 işlem çıkarılınca ortalama pozitif" şartı ne gücü ne sahte geçişi değiştiriyor; yalnızca rapor.
-
-### 2026-12-29 · Ana test ve karşılaştırmalar (D007, D008)
-
-- **Hüküm: eşik geçilmedi.** z = 1,573 (eşik 1,645; tek yönlü p yaklaşık 0,058), yıllık net Sharpe 0,60, 266 işlem, 6,87 yıl. Ön kayıttaki etiket: **"güç yetmedi"** (0,37-0,63 arası). Kod ve güç denetimi yapılmadan No-Go yazılmaz (Metodoloji §4.1). OOS dönemlerinin ikisi de açılmadı.
-- **Zayıflıklar:** Kazanç az sayıda işleme yığılı: ortalama net 8,2 bp, en iyi 5 işlem çıkınca 1,4 bp (medyan 11,9). Ham yüzdeyle z 1,27. Yedi yılın üçünde (2019, 2022, 2025) ölçekli ortalama sıfır civarında. 0,5 kayması yalnızca 1,4 bp.
-- **Karşılaştırmalar (ölçekli ortalama ± standart hata):** ana 0,113 ± 0,072; sakin gece 0,040 ± 0,068; sınır geçilmeyen günlerde ilk yarım saat yönü −0,008 ± 0,073. İkisi de ana gruptan düşük, ama farklar gürültü içinde.
-- **Teorinin sınavları:**
-  - Gece büyüklüğü (küçük, orta, büyük): −0,092, 0,171, 0,155. Büyük grup küçükten iyi; düzgün artış yok.
-  - Uzaklık, kabul: 10:00 fiyatıyla −0,258, 0,079, 0,342; 30 dakika ortalamasıyla −0,093, −0,055, 0,311. İki ölçüde de düzgün artıyor. Ret (grup başına 17-18 işlem): iki ölçüde de düzgün değil.
-  - Ret 0,349 ± 0,167 (53 işlem), kabul 0,054 ± 0,079. Beklenen yönde, farkın gücü zayıf.
-  - 10:00'da içeri dönenler −0,107 ± 0,199 (41 gün). Hüküm çıkmaz.
-  - Alış 0,028 ± 0,086, satış 0,231 ± 0,123: sonuç yükselen piyasadan gelmiyor.
-- **Plato:** 16 hücrenin hepsi pozitif (net Sharpe 0,33-1,09). 20 gece ve ortanca bir tepe değil. En yüksek hücrelere geçmek yeni versiyondur.
-- **Dairesel permütasyon (brüt, rapor):** p = 0,036. Karar testi değildir, hükmü değiştirmez.
