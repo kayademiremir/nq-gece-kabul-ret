@@ -353,6 +353,16 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Öteki ölçütler geçti:** Yinelenen ya da tutarsız bar 0; eksik gün ya da bar %0,42 (en çok %1); 2016-2018'de kotasyonsuz gün 1/748; bozuk kotasyon 0; 09:30 hacim sıçraması kışın 5,5, yazın 6,4 kat; roll günleri düzgün.
 - **Karar (kullanıcı, sonuç görülmeden):** Küçük bir teknik veri eksiği; sınav çalıştırılır, başka hiçbir şey değişmez.
 
+### 2026-12-29 · 2010-2018 sınavı (D029, D030)
+
+- **Hüküm: taban geçildi, kıl payı.** Stopsuz Versiyon 2 net Sharpe 0,539 (taban 0,50); 234 işlem, 8,40 yıl, etkin n 234, z 1,56. Net ortalama 8,8 bp, medyan 7,8. Edge'i olmayan bir strateji bu tabanı yaklaşık %7 olasılıkla geçer.
+- **Risk çıkışı eklenir:** "Geçilen sınır, 10 dakika" üç şartı da sağladı. Tipik düşüş %43 küçüldü (7,9 → 4,5), Sharpe 0,54 → 0,95. Çıkışın işlem başına farkı +0,060 ± 0,040σ: düşüş kazancı net, Sharpe kazancı kesin değil (2019-2025'te −0,022 ± 0,045).
+- **Zayıflıklar:** Stopsuz kural 2019-2025'in (1,13) yarısından az; en iyi 5 işlem çıkınca 4,3 bp. Toplam 5,1 tick maliyetle Sharpe 0,42 (rapor). Bu dönemde 0,5 kayması yalnızca 0,5 bp. 2013 ekside (−12 bp). Çıkışlı kuralda medyan işlem sıfır civarında (−0,9 bp), kazanç büyük günlerden geliyor.
+- **Teori:** Konsey işareti yanmadı: versiyon 2 0,130, sakin gece −0,029, sınır geçilmemiş gecede ilk yarım saat 0,064 (ölçekli). Uzaklık şartının attığı işlemler yine ekside (−0,069). Ret (0,227; 57 işlem) kabulden (0,099) yine iyi. Dokuz yılın sekizi artıda.
+- **5/3 (kâğıt üzerinde):** 16 işlem. Stopsuz +29,9 bp, çıkışlı kuralla −2,3 bp. Canlı kural artık çıkışlı: eklenince Sharpe 0,95 → 0,93 (2019-2025'te 1,16 → 1,05). İki dönemde 30 işlem, çıkışlı ortalama yaklaşık −11 bp.
+- **İki dönem birlikte, çıkışlı kural (canlı eşik için):** 420 işlem, 15,27 yıl, Sharpe 1,05, 0,5 kayması 6,7 bp, başabaş 12,9 bp. 2019-2025 kısmı seçimle iyimser; en temiz tahmin 2010-2018'in kendisi.
+- **Sırada:** 5/3 kararı; sonra 2026 için konsey ve kullanıcı onayı (veto: net Sharpe < −0,50, çıkışlı kuralla).
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
