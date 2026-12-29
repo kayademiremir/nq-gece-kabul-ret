@@ -342,6 +342,7 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Veri denetiminde durma ölçütleri:** yinelenen bar, tutarsız ya da sıfır fiyat, resmî takvimden farklı gün: 0'dan çok; eksik gün ya da eksik 10:01 / 15:30 barı: günlerin %1'inden çok; bozuk kotasyon: %0,1'den çok; kotasyonsuz gün (2016-2018): %5'ten çok; 09:30 hacim sıçraması kışın ya da yazın 2 kattan az. Biri aşılırsa sınav çalıştırılmaz.
 - **Varsayım etiketi:** 2010-2015 spread'i (2 tick) ve 2010-2018 ücreti (gidiş dönüş 5 $, 1 tick) resmî tarifeyle belgelenmedi.
 - **Ayrılık:** Neon tek bir eksik barda durulmasını önerdi. Eksik barda ne yapılacağı kuralda zaten yazılı olduğu için %1 seçildi.
+- **Dilim bakışı #1 ('oos_2019_oncesi')** (2026-12-29T14:37:30Z). Denemeler: D028, D029, D030. Gerekçe: Kullanici 29.12.2026'da onayladi: on kayit eki 4 ve 5'teki kurallarla 2010-2018 sinavi, bir kez; once veri kalitesi, sonra sinav. O ana kadarki deneme sayısı: 11.
 
 ## Konsey
 

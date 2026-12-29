@@ -211,7 +211,18 @@
       "baslangic": "2010-06-06T00:00:00Z",
       "bitis": "2019-01-01T00:00:00Z",
       "tanim": "2026-12-29T08:24:06Z",
-      "acilislar": []
+      "acilislar": [
+        {
+          "zaman": "2026-12-29T14:37:30Z",
+          "gerekce": "Kullanici 29.12.2026'da onayladi: on kayit eki 4 ve 5'teki kurallarla 2010-2018 sinavi, bir kez; once veri kalitesi, sonra sinav",
+          "denemeler": [
+            "D028",
+            "D029",
+            "D030"
+          ],
+          "git": "3da349b"
+        }
+      ]
     }
   }
 }
