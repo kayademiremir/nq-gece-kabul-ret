@@ -969,6 +969,206 @@ _Görüşler birleştirilmez: iki Tur 1 önerisi kullanıcıya yan yana, ayrıl�
 
 _Görüşler birleştirilmez: iki Tur 1 önerisi kullanıcıya yan yana, ayrılıklar seçenek olarak gelir. Bulunan hatalar düzeltilir; tercih ve karar kullanıcınındır. İki modelin anlaşması kanıt sayılmaz._
 
+### K003 · Tur 1 · 2026-12-29T14:28:24Z
+
+- **Asıl kayıt:** `KONSEY.jsonl` no 9 (istek) ve 10 (sonuç); bu blok türetilmiş görünümdür
+- **Sorulma:** bu kayıttaki 3. Tur 1; aynı soru (`sha256:c9a66b88be091325`) 1. kez · önceki Tur 1'ler: K001 (2026-12-29, “Girişim: 'Girisimler/ABD_Endeks/01_GeceKabulRet'. …”), K002 (2026-12-29, “NQ'da gün içi bir kuralımız var. Teori: belirgin b…”)
+- **Kullanıcı onayı:** kanca · §5.5 (holdout'a bakmak)
+- **Claude'un görüşü mühürlendi:** `Claude Opus 5.6` · `sha256:1685449370ffd1b5578b1730ac29c4f5f896ed4afde0846d0acb20b98e370c2a` (Trade dışında; Neon'a gösterilmedi, izin ayarında yasak; metni Tur 2'de yazılır)
+- **Neon:** Gemini `gemini-4-neon-high` (agy'nin bildirdiği model: `gemini-4-neon-high`) · agy 1.6.5 · plan modu, sandbox, izin kipi `request-review` · conversation_id `96202405-331a-4388-93f7-dbdefa4744f7` · 402 sn
+- **Token kullanımı:** `{"input_tokens": 261938, "output_tokens": 57562, "thinking_tokens": 45208, "cache_read_tokens": 1534720, "total_tokens": 319500}`
+- **agy durumu:** `SUCCESS`
+- **Reddedilen eylemler:** yok
+- **Web (6):** `search_web: query="CME" "E-mini Nasdaq-100" "Rulebook" Chapter 359 termination of trading 8:30 a.m. third Friday (DONE)`, `search_web: query="CME Globex" equity index futures trading hours 2010 2015 2018 maintenance halt 3:15 4:15 ET (DONE)`, `search_web: query=NYSE early closings holidays 2010 2011 2012 2013 2014 2015 2016 2017 2018 "1:00 p.m." (DONE)`, `search_web: query="November 18, 2012" CME Globex "equity index" trading hours "3:15" "4:30" "5:00" CT (DONE)`, `search_web: query="CME Globex" "E-mini" trading hours 2011 2012 "3:30 p.m." "4:30 p.m." "5:00 p.m." Central Time (DONE)`, `search_web: query="CME Globex" outage halt "Nasdaq-100" futures 2013 "August 22" OR 2014 "April 8" OR 2015 "August 24" (DONE)`
+- **Okuduğu yollar (26):** `read_file:Metodoloji.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/KARAR_GUNLUGU.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/DENEME_DEFTERI.jsonl`, `read_file:Girisimler/ABD_Endeks/GIRISIM_LISTESI.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/oos1.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/KARAR_GUNLUGU.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/ana_test.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/gunler.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/maliyet.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/stop_dusus.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/stop_platosu.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/versiyon2.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/veri_kalitesi.py`, `read_file:cekirdek/roll.py`, `read_file:cekirdek/takvim.py`, `read_file:cekirdek/takvimler/NYSE.csv`, `read_file:cekirdek/zaman.py`, `read_file:cekirdek/istatistik.py`, `read_file:cekirdek/veri.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/KARAR_GUNLUGU.md`, `read_file:cekirdek/defter.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/DENETIM.jsonl`, `read_file:Kaynaklar/ContextNotları/R3_ROLL_Kural_Belgeleri.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/girisim.json`, `read_file:cekirdek/takvimler/README.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/spread.py`
+- **İzin:** okuma kökü `.`; okuma yasağı: `Data's`, `.git`, `/home/kaya/.local/share/trade_konsey/muhur/abd_endeks_01_k003_claude.md`, 13 girişim `veri/` klasörü; her zaman yasak: write_file(*), command(*), mcp(*), execute_url(*); web: read_url(*) izinli, search_web kurala tabi değil; ikisi de kayıtlı
+
+**Soru metni:**
+
+> Girişim `Girisimler/ABD_Endeks/01_GeceKabulRet`. 2010-06 → 2018-12 dilimini bir kez açacağız. Kural, ölçütler ve maliyet `KARAR_GUNLUGU.md` "Ön kayıt eki 4"te, kod `kod/oos1.py`'de.
+>
+> 1) `oos1.py` ve çağırdığı kod ekte yazanı yapıyor mu? İleriye bakma, yanlış vade, yanlış maliyet ya da 2010–2018'e özgü bir hata (seans saatleri, eksik bar, tatil) var mı?
+> 2) Ölçütlerde sonuç görüldükten sonra yoruma açık kalan bir yer var mı? Varsa açılmadan önce ne yazılmalı?
+> 3) Dilim şimdi açılmalı mı, yoksa önce yapılması gereken bir şey var mı?
+>
+> Kural sabittir, yeni varyant önerme. Kilitli dönemlerin sonucunu ya da o dönemde benzer bir kuralı sınayan çalışmaları arama ve yazma.
+
+**Neon'un görüşü (Tur 1, Claude'un görüşünü görmeden; ham):**
+
+> **Özet görüş:** 2010-06 → 2018-12 dilimi **şimdi açılmamalıdır**. `oos1.py` ve çağırdığı modüllerde çekirdek sinyal/maliyet/vade mantığı genel olarak Ön kayıt eki 4 ile uyumlu olsa da, 2010–2018'e özgü eksik bar ve 2016 başı TBBO kenar durumlarında sessiz `NaN` sızıntısı, 20 günlük silinme ya da çökme üreten somut kod kusurları vardır; ayrıca risk çıkışı, 2026 holdout'una hangi kuralın gireceği, `etkin_n` ile Sharpe hesabı ve kalite durağı konularında sonuçtan sonra yoruma açık boşluklar kalmıştır. Önce bu kod kusurları giderilip 2019–2025 ve sentetik eksik-bar testleriyle doğrulanmalı, Ön kayıt eki 4'teki açık noktalar kilitlenmeli, dilim ancak ondan sonra açılmalıdır.
+>
+> ---
+>
+> ## 1) `oos1.py` ve çağırdığı kod Ön kayıt eki 4'te yazanı yapıyor mu?
+>
+> ### A. Doğru yapılan ve ekle uyumlu olan kısımlar (kanıt)
+>
+> - **İleriye bakma (lookahead):** Ana hatta ileriye bakma bulunmadı.
+>   - Gün durumu resmî takvimden alınıyor ([gunler.py](kod/gunler.py#L41-L46), [NYSE.csv](file:///home/kaya/Desktop/Trade/cekirdek/takvimler/NYSE.csv#L1-L94)).
+>   - Aktif kontrat yalnızca önceki seansın hacmiyle seçiliyor ([roll.py](file:///home/kaya/Desktop/Trade/cekirdek/roll.py#L139-L174), [gunler.py](kod/gunler.py#L35-L38)).
+>   - `esik`, `tipik` ve `sigma` `.shift(1)` ile yalnızca geçmiş 20 günden hesaplanıyor ([gunler.py](kod/gunler.py#L85-L86), [oos1.py](kod/oos1.py#L64-L67)).
+>   - 2016–2018 spread doldurma yalnızca geçmiş 60 günün ortalamasını alıyor (`.shift(1)`, [oos1.py](kod/oos1.py#L82)); `kot` 2019-01-01 UTC'den önce kesiliyor ([oos1.py](kod/oos1.py#L53)).
+>   - `BAS = "2010-06-07"` (Pazartesi) ve [gunler.py](kod/gunler.py#L60) döngüsü ilk gün olarak `2010-06-08`'i aldığı için veri başlangıcı (`2010-06-06T00:00:00Z`, [girisim.json](girisim.json#L208)) ve bitişi (`2018-12-31`, Pazartesi tam gün; `2019-01-01T00:00:00Z`) temiz hizalı.
+> - **Vade üretimi (`vade_uret`) ve 10 yıllık sembol çakışması:**
+>   - CME E-mini Nasdaq-100 (Kural 359) vadeleri üçüncü cuma 09:30 ET'de biter (web doğrulaması aşağıda); [oos1.py](kod/oos1.py#L31-L41)'deki `periods=21` üçüncü cumanın en geç 21'ine düşebilmesiyle uyumludur.
+>   - [NYSE.csv](file:///home/kaya/Desktop/Trade/cekirdek/takvimler/NYSE.csv#L1-L94) kontrolünde 2010–2019 Mar/Haz/Eyl/Ara üçüncü cumalarının hiçbiri tatil değildir.
+>   - `vade_uret(2010, 2019)` önce, `nq_tanim_2016_2019.definition` sonra birleştiriliyor ([oos1.py](kod/oos1.py#L51)): [roll.py](file:///home/kaya/Desktop/Trade/cekirdek/roll.py#L59-L66) `keep="last"` ile 2016–2019'da gerçek tanımı korur, 2010 ve 2020 gibi 10 yıl aralıklı aynı sembolleri (`NQM0_2010-06` / `NQM0_2020-06`) ayırır. İlk gün (`2010-06-07`) vadesi `NQM0` (`2010-06-18` vadeli) olarak doğru başlar ([roll.py](file:///home/kaya/Desktop/Trade/cekirdek/roll.py#L168-L169)).
+> - **Seans saatleri, yaz saati ve tatil takvimi (2010–2018):**
+>   - Web doğrulamasına göre CME Globex hisse endeksi vadelileri 18 Kasım 2012 öncesinde de sonrasında da yeni işlem gününü **17:00 CT = 18:00 ET**'de açmıştır (16:15–16:30 ET kısa ara ve 17:30–18:00 / 17:15–18:00 ET bakım araları bizim `16:00`, `08:00 Londra`, `09:30`, `10:00`, `10:01`, `15:30` anlarımıza dokunmaz). `seans_tarihi(..., "NEW_YORK", "18:00")` ([gunler.py](kod/gunler.py#L31)) tüm 2010–2018 dönemiyle uyumludur.
+>   - ABD ve Birleşik Krallık yaz saati kuralları 2010–2018 boyunca değişmemiştir; [zaman.py](file:///home/kaya/Desktop/Trade/cekirdek/zaman.py#L64-L78) her günü ayrı dönüştürür.
+>   - [NYSE.csv](file:///home/kaya/Desktop/Trade/cekirdek/takvimler/NYSE.csv#L1-L94) Sandy Kasırgası (`2012-10-29`, `2012-10-30`) ve Başkan Bush yas günü (`2018-12-05`) dahil 2010–2018 tatil ve 13:00 erken kapanışlarını resmî kaynaklarıyla içeriyor.
+> - **Temel maliyet aritmetiği:** Normal şartlarda 2010–2015'te `sp_gir = sp_cik = 2.0`, `ucret = 1.0` → gidiş-dönüş ~3,0 tick; 2016–2018'de ölçülen `%90` spread'in yarısı + 1,0 tick ücret ([oos1.py](kod/oos1.py#L81-L85), [ana_test.py](kod/ana_test.py#L24)); duyarlılık için 5,1 tick satırı da var ([oos1.py](kod/oos1.py#L125)).
+>
+> ---
+>
+> ### B. Somut kod hataları ve 2010–2018'e özgü ciddi kırılma noktaları (kanıt)
+>
+> Aşağıdaki 6 nokta 2019–2025 provasında (`D024`) tetiklenmediği için gizli kalmış, ancak 2010–2018'de çökme ya da sessiz yanlış hesap riski taşıyan kusurlardır:
+>
+> 1. **Tek bir `eksik=True` gününün hem `oos1.py`'yi çökertmesi hem de sonraki 20 işlem gününü silmesi (Yüksek risk):**
+>    - **Kanıt:** [gunler.py](kod/gunler.py#L70-L73), önceki gün `16:00` (veya `13:00`) barının 5 dakika içinde bulunamaması ya da gece/pencere barı olmaması hâlinde `r["eksik"] = True` yazıp `p1601`, `p0930`, `p1000` alanlarını `NaN` bırakır.
+>    - **Etki 1 (20 gün silinir):** [gunler.py](kod/gunler.py#L86)'deki `rolling(20).median().shift(1)` ve [oos1.py](kod/oos1.py#L64)'teki `tipik` varsayılan `min_periods=20` kullanır. 2010–2015'in daha sığ roll günlerinde ya da tek bir kesintide **tek bir `eksik=True` günü** çıkarsa, izleyen **20 açık günün (~1 ayın)** tamamında `esik` ve `tipik` `NaN` olur ve [oos1.py](kod/oos1.py#L114) (`m = tam["esik"].notna()`) bu 20 sağlam günü sessizce atar.
+>    - **Etki 2 (Garantili çökme):** Isınmadan sonraki bir `eksik=True` gününün *kendi* `esik` değeri önceki 20 günden geldiği için `notna()`'dır; yani o bozuk gün `d`'de kalır. Ardından [oos1.py](kod/oos1.py#L129) `np.sign(d["p1000"] - d["p0930"]).astype(int)` satırında `NaN` yüzünden **`IntCastingNaNError`** ile çöker.
+>    - Ayrıca herhangi bir NYSE açık gününde OHLCV verisinde hiç bar yoksa [gunler.py](kod/gunler.py#L63) `gr[aktif[g]]` satırında `KeyError` verir.
+>
+> 2. **2016 başı TBBO `NaN` spread sızıntısı ve 2016–2018 TBBO denetimsizliği (Yüksek risk):**
+>    - **Kanıt:** [oos1.py](kod/oos1.py#L79-L83):
+>      ```python
+>      for k in ("sp_gir", "sp_cik"):
+>          f[k] = f[k].fillna(f[k].rolling(60, min_periods=1).mean().shift(1))
+>          f.loc[~olcum, k] = 2.0
+>      ```
+>      Döngü çalıştığında 2010–2015 (`~olcum`) satırları henüz `NaN`'dır. Eğer 2016'nın ilk işlem günü (`2016-01-04`, veya ilk birkaç günü) TBBO'da 10:01:00–10:01:09 ya da 15:30:00–15:30:09 aralığında işlem görmemişse veya vadesi uyuşmamışsa, önceki 60 günün tamamı `NaN` olduğu için `f[k]` **`NaN` kalır** (line 83 yalnızca `~olcum`'u 2,0 yapar). Böyle bir günde işlem açılırsa `mal`/`net`/`olcekli` `NaN` olur; [ana_test.py](kod/ana_test.py#L30-L33)'te `len(x)` `NaN` satırı sayarken `sharpe(x)` düşürür ve [stop_dusus.py](kod/stop_dusus.py#L21)'teki `cumsum` tüm düşüş hesabını `NaN`'a çevirir.
+>    - **Eksik kalite kontrolü (`kalite` kipi):** `nq_tbbo_2016.tbbo` ve `nq_tbbo_2017.tbbo` farklı kaynak biçimindedir (`NQ_v0_tbbo_2016/2017.dbn.zst`, [girisim.json](girisim.json#L163-L204)). Buna rağmen [oos1.py](kod/oos1.py#L229-L236)'deki `kalite` kipi — D003'teki [spread.py](kod/spread.py#L27-L39)'nin aksine — `kot` üzerinde **hiçbir kalite denetimi yapmaz**: `bid_px_00 <= 0`, `ask_px_00 <= bid_px_00` (sıfır/ters spread ya da bozuk uç değer), `sp_cik` eksik gün sayısı (satır 80 yalnız `sp_gir`'i yazdırıyor), 2016–2018 içinde aynı `instrument_id`'nin birden çok sembolde yeniden kullanılıp kullanılmadığı ([oos1.py](kod/oos1.py#L75) `drop_duplicates("instrument_id")` körce ilkini tutuyor; [roll.py](file:///home/kaya/Desktop/Trade/cekirdek/roll.py#L29) uyarısı!) ve aynı gün içinde TBBO'da `instrument_id` değişimi kontrol edilmiyor. [maliyet.py](kod/maliyet.py#L30-L39)'deki `gun_spread` de bozuk kotasyon süzmeden doğrudan `quantile(0.9)` alıyor.
+>
+> 3. **`giris_cikis` ve `pencere_tablosu`'nda eksik `10:01` / `15:30` barı sınır denetimsizliği (Orta–Yüksek risk):**
+>    - **Kanıt:** [maliyet.py](kod/maliyet.py#L23-L26):
+>      ```python
+>      i, j, m = z.index.searchsorted([t1, t2, son])
+>      cik = z["open"].iat[j] if j < m else z["close"].iat[m - 1]
+>      sat.append((z["open"].iat[i], cik))
+>      ```
+>      - `i` (`10:01`) hiçbir üst sınıra (`j`, `m`, `len(z)`) karşı denetlenmiyor: `10:01` sonrası kesinti varsa `giris` `15:30`'dan sonraki bir barı (hatta ertesi günü) okuyabilir ya da `IndexError` verir.
+>      - `m == 0` olursa `m - 1 = -1` ile kontratın **aylar sonraki son kapanış barı** sessizce `cikis` olur.
+>    - **Kanıt:** [versiyon2.py](kod/versiyon2.py#L48-L51) (`pencere_tablosu`, [oos1.py](kod/oos1.py#L152)'de 5/3 raporu için çağrılır): `z["open"].iat[ig], z["open"].iat[ic]` satırında `17:00` sınırı hiç yok. `15:30` barının eksik olduğu tek bir gün (işlem günü olmasa bile!) `ic`'yi ertesi güne taşır ya da kontrat sonundaysa `IndexError` ile çöker — üstelik [oos1.py](kod/oos1.py#L159)'da parquet kaydı 5/3 bölümünden **sonra** yapıldığı için hüküm ekrana basıldıktan sonra dosya yazılmadan çökme riski yaratır.
+>    - Ayrıca `kalite` kipi eksik `10:01` ve `15:30` barı sayısını yazdırmıyor.
+>
+> 4. **`cikis_ekle` içinde geç erken çıkışta `ic` ve `10:01` eksikliğinde `ffill`/`nan_to_num` kenar durumu (Düşük–Orta risk):**
+>    - **Kanıt:** [stop_platosu.py](kod/stop_platosu.py#L24-L29) (`izgara`) ve [oos1.py](kod/oos1.py#L96-L99):
+>      - `15:30` barı eksikse ve `cikis_tutunma` son barlardan sonra tetiklenirse `sonraki[i] = NaN` döner; [stop_platosu.py](kod/stop_platosu.py#L80-L81) `fi.notna()` ile bunu erken çıkış saymayıp `f["cikis"]`'ten kapatır, ancak [oos1.py](kod/oos1.py#L97) `i >= 0` olduğu için gün içi en kötü fiyatı (`ic`) `kt[-1]` yerine `kt[i]`'de keser.
+>      - 2010–2018'de (ör. 24 Ağustos 2015 açılış kilitlenmesi benzeri) `10:01–15:29` arasında uzun işlem durması varsa `ffill` durma dakikalarını "sınırın ötesinde tutunma" sayıp `sınır: 10 dk` çıkışını yapay tetikleyebilir; `kalite` kipi `09:30–10:00` dışındaki gün içi bar eksiklerini ayrıntılı denetlemiyor.
+>
+> 5. **`sharpe_yil` hesabında `etkin_n` uyumsuzluğu (Orta risk — 2. soruda da geçerli):**
+>    - **Kanıt:** [ana_test.py](kod/ana_test.py#L32-L33)'te `z` için `etkin_n` kullanılırken `sharpe_yil` ham `len(x)` ile hesaplanıyor (`s * np.sqrt(len(x) / yil)`). Oysa [istatistik.py](file:///home/kaya/Desktop/Trade/cekirdek/istatistik.py#L185) (`ozet`) ve [Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md#L125) yıllık Sharpe'ı `etkin_n` ile düzeltir (`s * np.sqrt(etkin_n / yil)`). 2019–2025'te `etkin_n = n` olduğu için fark 0 idi (N001'de not edilmişti); 2010–2018'de pozitif otokorelasyon çıkarsa iki formül ayrışır.
+>
+> 6. **Küçük eksikler / hijyen noktaları:**
+>    - **Erken çıkış +2 tick kayma raporu eksik:** Ön kayıt eki 3 *"erken çıkışa 2 tick eklenmiş Sharpe raporlanır"* diyordu; [oos1.py](kod/oos1.py#L140-L150) bunu `sınır: 10 dk` için yazdırmıyor.
+>    - **`birlesik()` içinde `sigma` çıkarımı:** [oos1.py](kod/oos1.py#L167) `D014.parquet`'ten `sigma = net / olcekli` üretiyor (`olcekli == 0` olursa `NaN` verir; doğrudan `islem_girdisi_tam_2019_2025`'ten okumak daha güvenli). Ayrıca `birlesik()` yalnızca stopsuz Versiyon 2'nin `0,5 kayması`'nı yazdırıyor; `sınır: 10 dk` seçilirse onun birleşik `0,5 kayması` basılmıyor.
+>    - **Standart NQ 1,0 tick ücretinin resmî tarife kaynağı:** [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L146)'da MNQ ücreti belgeli, ama 2010–2018'de kullanılan `1,0 tick` ($5,00) standart NQ ücretinin resmî tarife atfı hâlâ yazılı değil ([Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md#L118)). *(Varsayım olarak makul/ihtiyatlıdır, ama kaynak ya da "varsayım" etiketi net olmalı.)*
+>
+> ---
+>
+> ## 2) Ölçütlerde sonuç görüldükten sonra yoruma açık kalan yerler ve açılmadan önce yazılması gerekenler
+>
+> Ön kayıt eki 4'te ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L334-L343)) ve §6–§7'de sonuç görüldükten sonra doğrudan yorum çatışması çıkarabilecek **6 açık nokta** var:
+>
+> 1. **Risk çıkışı (`sınır: 10 dk`) eklendiğinde tabanın altına düşme ve 2026 holdout'una hangi kuralın gideceği:**
+>    - **Açık nokta A:** Stopsuz Versiyon 2 örneğin `0,55` Sharpe ile tabanı geçer, `sınır: 10 dk` düşüşü `%12` küçültüp Sharpe'ı `0,09` azaltarak **`0,46`'ya** indirirse, mevcut kod ([oos1.py](kod/oos1.py#L148-L149)) ve Ek 4 metni bunu **`EKLENİR`** diyor — yani canlı kural OOS-1'de `0,50` tabanının altında kalmış oluyor.
+>    - **Açık nokta B:** `sınır: 10 dk` eklenirse, **2026 holdout (`≥ −0,50`)** ve **canlı ilk 15 işlemdeki `0,5 kayması` durdurma eşiği** stopsuz Versiyon 2 üzerinden mi, yoksa `sınır: 10 dk` eklenmiş canlı kural üzerinden mi ölçülecek? Ek 4 bunu söylemiyor.
+>    - **Açılmadan önce yazılacak:**
+>      - `sınır: 10 dk`'nın eklenmesi için üçüncü şart olarak **`sr[CIKIS] >= 0,50`** (ya da açıkça `0,50` altına inse de kabul edildiği) yazılmalı.
+>      - 2026 `−0,50` vetosunun ve canlı `0,5 kayması` eşiğinin **seçilen canlı kurala** (eklendiyse `sınır: 10 dk`'lı hâline, eklenmediyse stopsuz hâline) uygulanacağı, ötekinin yalnızca raporlanacağı açıkça yazılmalı. `2,5σ` felaket stopunun yalnızca canlı katmanda durduğu (2026 testine girmediği) de tek cümleyle teyit edilmeli.
+>
+> 2. **`0,50` tabanında `etkin_n` düzeltmeli Sharpe mı, ham `len(x)` yıllık Sharpe mı?**
+>    - **Açık nokta:** [ana_test.py](kod/ana_test.py#L33) ham `len(x)` ile `0,52`, [istatistik.py](file:///home/kaya/Desktop/Trade/cekirdek/istatistik.py#L185) `etkin_n` ile `0,47` verebilir.
+>    - **Açılmadan önce yazılacak:** Karar istatistiğinin hangi formül olduğu (`s * sqrt(n / yil)` mi `s * sqrt(etkin_n / yil)` mi) netçe seçilip Ek 4'e yazılmalı (örtüşmesiz gün içi işlemlerde `ana_test.karar` ile 2019–2025'e birebir uyum için `s * sqrt(n / yil)` seçilebilir ya da `Metodoloji.md` §4.3'e sıkı bağlılık için `etkin_n` formülü koda alınabilir; önemli olan açılmadan sabitlenmesi).
+>
+> 3. **Konsey işaretinin zamanlaması (2026 açılmadan önce mi, GO'dan hemen önce mi?):**
+>    - **Açık nokta:** Ek 4 *"ikisinden biri versiyon 2 kadar iyiyse GO'dan önce konsey"* diyor; 2010–2018'de işaret yanarsa 2026'yı açmadan mı konsey toplanacak, yoksa 2026 açıldıktan sonra mı?
+>    - **Açılmadan önce yazılacak:** Konsey işareti 2010–2018'de yanarsa **2026 holdout'u açılmadan önce** konsey toplanır (böylece teori reddedilirse 2026 dilimi temiz kalır). Ek 4'teki *"kötü değil olmalı; ikisinden biri versiyon 2 kadar iyiyse"* cümlesi de kodla (`max(sakin, mom) >= v2`) birebir uyumlu olacak biçimde *"versiyon 2'den büyük olmalı"* diye düzeltilmeli.
+>
+> 4. **`5,1 tick` duyarlılık satırı ve alt-dönem (`2010–2015` vs `2016–2018`) ayrışmasının statüsü:**
+>    - **Açık nokta:** 3 tick ile Sharpe `0,54`, 5,1 tick ile `0,42` gelirse veya 2010–2015 (TBBO'suz, varsayım) güçlü artı iken 2016–2018 (ölçülen TBBO) eksi gelirse hüküm geçer mi, konseye mi gider?
+>    - **Açılmadan önce yazılacak:** `5,1 tick`, `ham yüzde`, `en iyi 5 çıkınca` ve yıllık dökümün **yalnızca rapor** olduğu (tabanı veto etmediği) — ya da isteniyorsa hangisinin 2026 öncesi konsey tetikleyicisi olacağı — önceden yazılmalı.
+>
+> 5. **2010–2018 başarısız olursa `No-Go` etiketi sınırı ve "kâğıt üzerinde" satırların yasağı:**
+>    - **Açık nokta:** [Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md#L101) No-Go'nun `"etki yok"` ya da `"güç yetmedi"` diye etiketlenmesini şart koşuyor; `0,37` sınırı yalnızca 6,87 yıllık geliştirme için yazılmıştı ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L108)). Ayrıca `oos1.py`, stopsuz V2 tabanı geçemese bile `sınır: 10 dk`, `öbür uç: 10 dk` ve `5/3` sonuçlarını ekrana basıyor; stopsuz `0,47` iken bunlardan biri `0,55` çıkarsa sonradan yorum baskısı yaratır.
+>    - **Açılmadan önce yazılacak:**
+>      - 2010–2018 (~8,5 yıl) için No-Go etiket sınırı: gerçekleşen `T` ile `SR < 1,0 − 1,645 / √T` (8,5 yılda ≈ **0,44**) ise `"etki yok"`, `[0,44; 0,50)` arasında ise `"güç yetmedi"` (80% güçle dışlanan büyüklük `mde_sr(T) ≈ 0,85` net Sharpe, Ek 4 maliyetiyle).
+>      - Stopsuz Versiyon 2 `< 0,50` ise `sınır: 10 dk`, `öbür uç: 10 dk` ve `5/3`'ün hiçbir koşulda 2010–2018 hükmünü değiştiremeyeceği yazılmalı (ve tercihen `oos1.py`, taban geçilmezse bu iki bölümü hiç yazdırmamalı).
+>
+> 6. **`kalite` denetiminin durma ölçütleri:**
+>    - **Açık nokta:** Ek 4'teki *"sinyali ya da fiyatı bozan bir sorun"* ifadesi somut eşik içermiyor. Dilim `kalite` için açıldığında ne görülürse durulacağı belirsiz.
+>    - **Açılmadan önce yazılacak:** Somut durma tetikleri: (i) yinelenen `(an, kontrat) > 0`, `tutarsiz_ohlc > 0`, `fiyat <= 0`, (ii) `NYSE.csv` ile açıklanamayan gün durumu farkı, (iii) `eksik > 0` veya eksik `10:01`/`15:30` barı > 0, (iv) 2016–2018 TBBO'da bozuk/ters kotasyon, çoklu sembollü `instrument_id` ya da doldurma sonrası kalan `NaN` spread > 0.
+>
+> ---
+>
+> ## 3) Dilim şimdi açılmalı mı, yoksa önce yapılması gereken bir şey var mı?
+>
+> **Hayır, şimdi açılmamalı.** Dilimi açmadan önce şu kısa, temiz ve kilitli veriye hiç dokunmayan hazırlık adımları tamamlanmalıdır:
+>
+> 1. **Kod düzeltmeleri (`oos1.py`, `maliyet.py`, `versiyon2.py`):**
+>    - [oos1.py](kod/oos1.py#L79-L83): 2016 başı `NaN` spread sızıntısını kapat (geçmiş 60 gün ortalamasından sonra hâlâ `NaN` kalırsa `2.0` ile doldur, `sp_cik` eksik sayısını da yazdır ve `assert` ile `NaN` kalmadığını doğrula).
+>    - [oos1.py](kod/oos1.py#L229-L236) (`kalite`): TBBO kalite denetimi ekle (`bid <= 0`, `ask <= bid`, `NaN`, çoklu sembollü `instrument_id`, gün içi `>1 instrument_id`, aşırı spread özeti), eksik `10:01`/`15:30` bar sayısını ve `eksik=True` tarihlerini yazdır.
+>    - [maliyet.py](kod/maliyet.py#L23-L26) ve [versiyon2.py](kod/versiyon2.py#L48-L51): `i`, `j`, `m`, `ig`, `ic` için gün sınırı (`m == 0`, `i >= m`) koruması koy.
+>    - [oos1.py](kod/oos1.py#L114-L160): `eksik=True` gününde `IntCastingNaNError` çökmesini ve 20 günlük silinmeyi önle (ya `eksik > 0` ise `kalite`'de durma kuralı + açık `assert`, ya da `eksik` günleri dışlayarak gerçek son 20 geçerli gece üzerinden hesaplama — hangisi seçilirse 2019–2025'te 0 satır değiştiği doğrulanmalı); `cikis_ekle` satır 97'deki `a is NaN` durumunda `kt[-1]` kullan; parquet dosyasını 5/3 bölümünden önce yaz; taban geçilmezse risk çıkışı ve 5/3 sonuçlarını gizle (ve geçilirse `sınır: 10 dk` için +2 tick kayma ile birleşik `0,5 kayması` satırlarını da yazdır).
+>    - `oos1.py kuru` (2019–2025) ve küçük bir sentetik eksik-bar / 2016-başı-eksik-TBBO testiyle düzeltmeleri doğrula.
+> 2. **Ön kayıt eki 4 güncellemesi:** Yukarıdaki 2. bölümde listelenen 6 açık noktayı (`sr[CIKIS] >= 0,50`, 2026 ve canlı `0,5 kayması`'na hangi kuralın girdiği, `sharpe_yil` formülü, konsey işaretinin 2026 öncesi zamanlaması, `5,1 tick` statüsü, No-Go etiket sınırı ve `kalite` durma eşikleri) **dilim açılmadan** `KARAR_GUNLUGU.md`'ye ekle ve commit'le.
+> 3. **Sonra açılış:** Bunlar bittiğinde dilim tek seferde açılıp sırayla önce `kalite`, sorun yoksa `sinav` çalıştırılabilir.
+>
+> ---
+>
+> ### Varsayımlar ve Bilinmeyenler
+>
+> - **Varsayımlar:**
+>   - 2010–2015'te standart NQ gidiş-dönüş toplam maliyetinin 3,0 tick (2,0 tick spread + 1,0 tick ücret) olduğu (2010–2015 TBBO yok; 1,0 tick ücret resmî tarifeyle belgelenmemiş).
+>   - 2010–2018 OHLCV verisindeki zaman damgalarının (Databento MDP 2.0/3.0) 2019–2025 ile aynı UTC bar başlangıcı sözleşmesini izlediği (`kalite` denetimiyle teyit edilecek).
+>   - 2010–2018'de işlem sıklığının ve oynaklık yapısının 8,5 yıl üzerinden `0,44` / `0,85` normal yaklaşım sınırlarına yakın olacağı.
+> - **Bilinmeyenler (kilitli veri kapalı olduğu için görülemeyenler):**
+>   - 2010–2018 OHLCV verisinde gerçekten `eksik=True` günü, eksik `10:01`/`15:30` barı, 2015–2016 dosya sınırında yinelenen bar, ya da 2013/2014/2015 piyasa durmalarından doğan uzun gün içi boşluklar olup olmadığı.
+>   - `nq_tbbo_2016.tbbo` ve `nq_tbbo_2017.tbbo` dosyalarında 2016 başı eksik gün, bozuk/sıfır kotasyon, ya da 2016–2018 arası yeniden kullanılan `instrument_id` olup olmadığı.
+>   - 2010–2018 işlem getirilerinin otokorelasyonu (`etkin_n < n` olup olmayacağı) ve kilitli dönemin herhangi bir getiri sonucu.
+>
+> ---
+>
+> ### Kullanılan Web Kaynakları
+>
+> Yalnızca borsa spesifikasyonu, tarihsel işlem saatleri, kesinti ve tatil takvimi doğrulaması için arama yapıldı (strateji veya kilitli dönem sonuçları aranmadı):
+> 1. CME Group E-mini Nasdaq-100 Kural 359 vade sonu (3. cuma 09:30 ET): `cmegroup.com` arama özeti (`"CME" "E-mini Nasdaq-100" "Rulebook" Chapter 359 termination of trading 8:30 a.m. third Friday`).
+> 2. CME Globex hisse endeksi vadelileri 2010–2018 işlem ve bakım saatleri (18 Kasım 2012 değişikliği; her iki dönemde de 17:00 CT / 18:00 ET yeni seans açılışı): `cmegroup.com` ve `gocharting.com` arama özetleri (`"November 18, 2012" CME Globex "equity index" trading hours`, `"CME Globex" "E-mini" trading hours 2011 2012`).
+> 3. NYSE 2010–2018 erken kapanış ve tatil doğrulaması: `nasdaqtrader.com`, `theice.com`, `q4cdn.com`, `streetinsider.com`, `slopeofhope.com`, `fascore.com` arama özetleri (`NYSE early closings holidays 2010..2018`).
+> 4. 2010–2018 CME Globex kesintisi kontrolü (24 Ağustos 2014 Pazar akşamı Globex kesintisi): `tradersmagazine.com` ve `businessupturn.com` arama özetleri.
+>
+> ---
+>
+> ### Okunan Dosyalar
+>
+> - [Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md)
+> - [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md)
+> - [DENEME_DEFTERI.jsonl](DENEME_DEFTERI.jsonl)
+> - [GIRISIM_LISTESI.md](file:///home/kaya/Desktop/Trade/Girisimler/ABD_Endeks/GIRISIM_LISTESI.md)
+> - [girisim.json](girisim.json)
+> - [DENETIM.jsonl](DENETIM.jsonl)
+> - [oos1.py](kod/oos1.py)
+> - [ana_test.py](kod/ana_test.py)
+> - [gunler.py](kod/gunler.py)
+> - [maliyet.py](kod/maliyet.py)
+> - [stop_dusus.py](kod/stop_dusus.py)
+> - [stop_platosu.py](kod/stop_platosu.py)
+> - [versiyon2.py](kod/versiyon2.py)
+> - [veri_kalitesi.py](kod/veri_kalitesi.py)
+> - [spread.py](kod/spread.py)
+> - [roll.py](file:///home/kaya/Desktop/Trade/cekirdek/roll.py)
+> - [takvim.py](file:///home/kaya/Desktop/Trade/cekirdek/takvim.py)
+> - [NYSE.csv](file:///home/kaya/Desktop/Trade/cekirdek/takvimler/NYSE.csv)
+> - [README.md](file:///home/kaya/Desktop/Trade/cekirdek/takvimler/README.md)
+> - [zaman.py](file:///home/kaya/Desktop/Trade/cekirdek/zaman.py)
+> - [istatistik.py](file:///home/kaya/Desktop/Trade/cekirdek/istatistik.py)
+> - [veri.py](file:///home/kaya/Desktop/Trade/cekirdek/veri.py)
+> - [defter.py](file:///home/kaya/Desktop/Trade/cekirdek/defter.py)
+> - [R3_ROLL_Kural_Belgeleri.md](file:///home/kaya/Desktop/Trade/Kaynaklar/ContextNotları/R3_ROLL_Kural_Belgeleri.md)
+
+
 
 
 ## Denetim
