@@ -32,13 +32,17 @@ yer = {"geçilen sınır": sinir, "09:30 fiyatı": d["p0930"], "ilk yarım saati
        "gecenin ortası": np.sqrt(sinir * obur), "gecenin öbür ucu": obur}
 u = pd.DataFrame({k: np.log(f["giris"] / v) * y / f["sigma"] for k, v in yer.items()})
 u["1,5 sigma"] = 1.5
+u["öbür uç, en çok 1,5 sigma"] = u["gecenin öbür ucu"].clip(upper=1.5)      # D020
+for k in (2.0, 2.5, 3.0):
+    u[f"{k} sigma"] = k
 print("işlem", len(u)); print(u.describe(percentiles=[.1, .25, .5, .75, .9]).T.round(2).to_string())
 print("girişte zaten aşılmış:", (u <= 0).sum().to_dict(), "| 1,5 sigmadan uzak pay:", (u > 1.5).mean().round(2).to_dict())
 
 rng = np.random.default_rng(7)
+GUR = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0   # gürültünün std'si; gerçek işlemlerde 1,17 (N001)
 R, T = 200, 329                                      # işlem başına 200 yol
 def yollar(mu):
-    x = rng.standard_t(4, (len(u) * R, T)).astype("f4") / np.sqrt(2) / np.sqrt(T)
+    x = rng.standard_t(4, (len(u) * R, T)).astype("f4") / np.sqrt(2) / np.sqrt(T) * np.float32(GUR)
     return (x + (mu / T)[:, None].astype("f4")).cumsum(1)
 def satir(ad, r, vur):
     return ad, vur.mean(), r.mean(), r.mean() / r.std() * np.sqrt(27), np.quantile(r, .01)
