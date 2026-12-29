@@ -445,6 +445,19 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Kod ve prova:** `model.py sinav26`; 2025'te D035'i birebir verdi, veri denetimi provası temiz (D039, D040).
 - **Sonradan — holdout sınırı değişti** (2026-12-29T16:31:19Z): 2026-01-01T00:00:00Z → 2026-10-17T00:00:00Z iken 2026-01-01T00:00:00Z → 2026-12-29T00:00:00Z. Gerekçe: Kullanici karari (29.12.2026), 2026'ya bakilmadan: daha cok islem icin donem 28 Aralik seansina kadar uzatildi (on kayit eki 8)
 
+### 2026-12-29 · Ön kayıt eki 9: konsey K004 sonrası (2026 açılmadan önce; ek 8'i tamamlar)
+
+- **Düzeltilen kod hataları (Neon buldu, Claude'un hatası):** (1) 21 Eylül'den sonra spread penceresi boş günleri de sayıp daralıyordu; artık son ölçülen 60 günün ortalaması. (2) Veri denetiminin oranları 2025 ısınma günleriyle seyreliyordu; artık yalnızca 2026 günleri. (3) 15 dakika üstte ve 15 dakika altta kalan günde yön ters yazılabiliyordu. (4) Hareketi tam sıfır olan gece karşılaştırmadan düşüyordu.
+- **Doğrulama (D041):** D014 ve D035 birebir aynı; 2025 provası ve veri denetimi temiz. D037 yeniden çalıştırılmadı (2010-2018 kapalı); (3) orada bir günü etkilediyse GO öncesi bağımsız yeniden hesap gösterir.
+- **Vade riski yok:** Yeni dosyada yalnızca NQZ6, NQH7, NQM7, NQU7, NQZ7 var (fiyata bakılmadan denetlendi); hepsi 14 Ekim'deki tanım dosyasından önce listeli.
+- **Veri denetiminde hiç verisi olmayan gün** (sağlayıcı eksiği, 2014'teki gibi) takvim farkı değil eksik gün sayılır; %1'in altındaysa yazılıp devam edilir. Verisi olup takvime uymayan tek gün bile sınavı durdurur.
+- **Karşılaştırma işareti:** Seçim dışı dönemlerde, 2010-2018 ile 2026 birlikte, işlem sayısıyla ağırlıklı ölçekli ortalama. Model, atılan en küçük gecelerden ve sınırın geçilmediği gecelerde ilk yarım saat yönünden büyük değilse GO'dan önce konsey. 2010-2018'in değerleri: model 305 işlem 0,166; en küçük geceler 100 işlem −0,089; yarım saat yönü 371 işlem 0,054. (2019-2025: 241 işlem 0,273; 102 işlem −0,053; 312 işlem −0,027.)
+- **No-Go etiketi:** Net Sharpe < 1 − 1,645/√yıl (yaklaşık −0,66) ise "etki yok (yakın dönem)", −0,66 ile −0,50 arası "güç yetmedi"; %80 güçle dışlanan net Sharpe yaklaşık 0,35 (2026 maliyetiyle, güne yayılmış ve oynaklıkla orantılı etki).
+- **Yalnızca rapor, hükmü değiştirmez:** eski filtre, çıkışsız hâl, 2 tick ek kayma, en iyi 5 çıkınca, eklenen geceler, 5/3 onayı.
+- **Canlı kayma sınırı (0,5 kayması):** 2010-2018 + 2026 ile 2010-2026'dan küçük olanı. Giriş ve 15:30 çıkışı o anki kotasyonla, erken çıkış tetikleyen dakikadan sonraki açılış anının kotasyonuyla karşılaştırılır. 2,5σ felaket stopu yalnızca canlıdadır.
+- **Büyütme (kullanıcı):** Canlı sonuçlar her durumda sayılır, olasılık dışı bir sonuçta model durdurulur; büyütme yalnızca canlı sonuçlara dayanır (Neon'un "şartlı GO" önerisiyle aynı).
+- **GO raporunda:** Ön kayıttaki %0,22'lik sahte GO olasılığı geçersizdir (üç sonradan seçim ve 2010-2018'e ikinci bakış); yeniden hesaplanıp yazılır.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
