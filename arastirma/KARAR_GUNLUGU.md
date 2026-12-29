@@ -2071,3 +2071,212 @@ _Görüşler birleştirilmez: iki Tur 1 önerisi kullanıcıya yan yana, ayrıl�
 > 8. `ls -la /home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N001/calisma`
 
 _Karar (yeniden hesap tuttu mu, hata mı yeni seçim mi) Neon'un yazılı hükmüne dayanarak yürütücü ve kullanıcınındır; aşağıya ya da günlüğün ilgili yerine yazılır._
+
+### N002 · yeniden-hesap · 2026-12-29T17:33:50Z
+
+- **Asıl kayıt:** `DENETIM.jsonl` no 3 (istek) ve 4 (sonuç); bu blok türetilmiş görünümdür
+- **Deneme:** D045 (`denetim`, deneme sayılmaz) · **Kullanıcı onayı:** kanca
+- **Neon:** Gemini `gemini-4-neon-high` (agy'nin bildirdiği: `gemini-4-neon-high`) · agy 1.6.5 · bubblewrap kafesi · 602 sn · conversation_id `d6ae55f4-49a0-4f4b-9447-96ddc252888c`
+- **Token:** `{"input_tokens": 168386, "output_tokens": 71454, "thinking_tokens": 21637, "cache_read_tokens": 2035427, "total_tokens": 239840}` · **agy durumu:** `SUCCESS`
+- **Verilenler:** `veri/orneklem_ici/nq_1m_2019.ohlcv-1m.parquet` (462799 satır), `veri/orneklem_ici/nq_1m_2020_2025.ohlcv-1m.parquet` (3065330 satır), `veri/orneklem_ici/nq_tanim_2016_2019.definition.parquet` (33977 satır), `veri/orneklem_ici/nq_tanim_2020.definition.parquet` (54947 satır), `veri/orneklem_ici/nq_1m_2016_2018.ohlcv-1m.parquet` (1321325 satır), `veri/orneklem_ici/nq_1m_2010_2015.ohlcv-1m.parquet` (2075313 satır), `veri/orneklem_ici/nq_tbbo_2018_2026.parquet` (21133680 satır), `veri/orneklem_ici/nq_tbbo_2016.tbbo.parquet` (886896 satır), `veri/orneklem_ici/nq_tbbo_2017.tbbo.parquet` (885019 satır), `veri/acilmis_holdout/nq_1m_2026.ohlcv-1m.parquet` (425897 satır), `veri/acilmis_holdout/nq_1m_2026_ekim_aralik.ohlcv-1m.parquet` (115379 satır), `veri/acilmis_holdout/nq_tbbo_2018_2026.parquet` (2086114 satır), `belgeler/GOREV.md`, `belgeler/Metodoloji.md`, `belgeler/ON_KAYIT.md`, `belgeler/VERI.md`
+- **Kilitli, verilmeyen:** yok
+- **Komutlar (12):** `ls -lh /home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/girdi/veri/ && ls -la /home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/cal…` (DONE), `python3 01_veri_incele.py` (DONE), `python3 02_tbbo_incele.py` (DONE), `python3 03_uc_durum_incele.py` (DONE), `python3 04_detay_kontrol.py` (DONE), `python3 05_roll_ve_gun_kontrol.py` (DONE), `python3 06_yeniden_hesap.py` (DONE), `python3 07_duyarlilik_ve_tuhaf_veri.py` (DONE), `python3 08_elle_dogrulama_ve_ek_kontrol.py` (DONE), `python3 09_ek_dogrulama.py` (DONE), `python3 -c "import pandas as pd; df=pd.read_csv('islemler.csv'); print('shape:', df.shape); print('cols:', list(df.columns)); print('nulls:', df.isna().sum().to…` (DONE), `ls -lh /home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/` (DONE)
+- **Reddedilen eylemler:** yok
+- **Web (0):** yok
+- **Okuduğu yollar (16):** `read_file:/home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/girdi/belgeler/Metodoloji.md`, `read_file:/home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/girdi/belgeler/GOREV.md`, `read_file:/home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/girdi/belgeler/ON_KAYIT.md`, `read_file:/home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/girdi/belgeler/VERI.md`, `write_file:/home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/HUKUM.md`, `write_file:/home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/01_veri_incele.py`, `read_file:/home/kaya/.gemini/antigravity-cli/brain/d6ae55f4-49a0-4f4b-9447-96ddc252888c/.system_generated/steps/10/output.txt`, `write_file:/home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/02_tbbo_incele.py`, `write_file:/home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/03_uc_durum_incele.py`, `write_file:/home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/04_detay_kontrol.py`, `write_file:/home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/05_roll_ve_gun_kontrol.py`, `write_file:/home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/06_yeniden_hesap.py`, `write_file:/home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/07_duyarlilik_ve_tuhaf_veri.py`, `write_file:/home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/08_elle_dogrulama_ve_ek_kontrol.py`, `write_file:/home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/09_ek_dogrulama.py`, `write_file:/home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/HUKUM.md`
+- **Neon'un dosyaları (`denetim/N002/`):** `01_veri_incele.py`, `02_tbbo_incele.py`, `03_uc_durum_incele.py`, `04_detay_kontrol.py`, `05_roll_ve_gun_kontrol.py`, `06_yeniden_hesap.py`, `07_duyarlilik_ve_tuhaf_veri.py`, `08_elle_dogrulama_ve_ek_kontrol.py`, `09_ek_dogrulama.py`, `HUKUM.md`, `islemler.csv`, `islemler_detay.csv`
+
+**Görev metni:**
+
+> # Görev: son modelin üç dönemde ham veriden bağımsız yeniden hesabı
+>
+> Aşağıdaki kuralı kendi kodunla baştan hesapla: (A) 2010-06-07 → 2018-12-31, (B) 2019-01-02 → 2025-12-31, (C) 2026-01-02 → 2026-12-28. Bu metindeki tanımlar ön kayıttakilerin yerine geçer; ön kayıttan sonra kural birlikte değişti. Kodumuz ve sonuçlarımız sana bilerek verilmedi. Yeni varyant hesaplama.
+>
+> ## Tanımlar (saatler New York, aksi yazılmadıkça; dakikalık bar damgası bar başlangıcı; tick 0,25)
+>
+> 1. **Vade:** Yalnızca düz vadeler (sembolde "-" olmayan). Seans 18:00'de başlar. Aktif vade: önceki seansta daha geç bir vadenin hacmi aktif vadeninkini geçtiyse ona geçilir, geri dönülmez; vade seansında daha geç vadelerin en hacimlisine geçilir. Bir günün bütün fiyatları, önceki günün kapanışı dahil, o günün aktif vadesinden okunur. CME'de yıl tek hanelidir (NQZ5 hem 2015 hem 2025). 2010-2015'in ve 2026'daki NQU7'nin tanımı dosyada yok: işlem, vade ayının üçüncü cuması 09:30'da biter.
+> 2. **Günler:** NYSE'nin tam açık günleri. Yarım günde işlem yok, ama önceki gün olarak sayılır. Liste aşağıda. Verisi olmayan ya da aşağıdaki fiyatlardan biri kurulamayan gün işlem dışıdır ve 20 günlük pencerelerde atlanır.
+> 3. **Gece:** ln(P0930 / P1601). P1601: önceki NYSE gününün 16:00 barının kapanışı (yarım günde 13:00 barı); bar yoksa önceki 5 dakikadaki son bar. P0930: 09:30'dan önceki son barın kapanışı.
+> 4. **Gece oranı:** |gece| / önceki 20 tam günün |gece| ortancası. Şart: > 0,60.
+> 5. **Sınırlar:** Londra saatiyle 08:00'den 09:30 NY'ye kadarki barların en yükseği (tepe) ve en düşüğü (dip). Yaz saati her gün ayrı çevrilir.
+> 6. **Sinyal:** 09:30-09:59'un 30 dakika kapanışı; eksik dakikada son kapanış taşınır. En az 15'i tepenin üstünde ve P1000 (10:00'dan önceki son kapanış) tepenin üstündeyse alış; aynısı dip altında satış.
+> 7. **Uzaklık:** ln(P1000 / geçilen sınır) × yön, bölü önceki 20 tam günün |ln(P1000 / P0930)| ortancası. Şart: ≥ 0,70.
+> 8. **Giriş:** 10:01 barının açılışı; yoksa 15:30'dan önceki ilk sonraki bar. Oynaklık (sigma): önceki 20 tam günün ln(15:30 açılışı / 10:01 açılışı) karelerinin ortalamasının karekökü, bütün tam günlerden.
+> 9. **Erken çıkış:** 10:01'den başlayan dakika kapanışlarında son 10'un en az 5'i ve sonuncusu geçilen sınırda ya da içerisinde (alışta ≤ tepe, satışta ≥ dip). İlk bakış 10 kapanış dolunca. Şart sağlanınca sonraki barın açılışında çıkılır. Eksik dakikada son kapanış taşınır.
+> 10. **Normal çıkış:** 15:30 barının açılışı; yoksa 17:00'den önceki ilk sonraki bar.
+> 11. **Maliyet:** (giriş spread'i / 2 + ücret) tick / giriş fiyatı + (çıkış spread'i / 2) tick / çıkış fiyatı. Ücret A döneminde 1 tick, B ve C'de 3,8 tick. Spread, günün 10:01:00'dan ve 15:30:00'dan sonraki ilk 10 saniyesindeki kotasyonların (alış ve satış farkı, tick) %90'lık değeri. Erken çıkışta giriş ve çıkış spread'inin büyüğü. 2010-2015'te ikisi de 2 tick. Kotasyon yoksa ya da başka vadedense önceki 60 günün ölçülenlerinin ortalaması; 2026-09-21'den sonra son ölçülen 60 günün ortalaması.
+> 12. **Getiri:** yön × ln(çıkış / giriş) − maliyet = net. Ölçekli net = net / sigma.
+> 13. **Yıllık net Sharpe:** ölçekli netin ortalaması / standart sapması (n−1) × √(işlem sayısı / yıl). Yıl = o dönemde 20 günlük gece ortancası kurulabilen tam gün sayısı / 251. Otokorelasyon için etkin gözlem sayısıyla düzeltilmiş hâlini de ver, yöntemini yaz.
+> 14. **Isınma:** A ve B kendi dönemlerinin ilk günlerinde soğuk başlar. C, 2025'in son aylarıyla ısınır.
+>
+> ## Çıktı
+>
+> - `islemler.csv`: donem, gun (YYYY-AA-GG), yon (1/-1), giris, cikis_ani (NY SS:DD), cikis, erken (0/1), brut, maliyet, net, sigma, olcekli.
+> - `HUKUM.md`: her dönem için işlem sayısı, net Sharpe (iki hâli), ortalama ve medyan net (baz puan), erken çıkan sayısı; tanımda belirsiz bulduğun yer ve seçtiğin yorum; ileriye bakma ya da veri sorunu; hesabın tanıma uygun tamamlandığına dair tek cümlelik hüküm.
+>
+> Hesabını en az 10 rastgele işlemde ham barlardan elle doğrula. Dakikalık dosyalar büyüktür, gereken sütunları oku.
+>
+> ## NYSE takvimi (resmî)
+>
+> Kapalı: 2010-07-05, 2010-09-06, 2010-11-25, 2010-12-24, 2011-01-17, 2011-02-21, 2011-04-22, 2011-05-30, 2011-07-04, 2011-09-05, 2011-11-24, 2011-12-26, 2012-01-02, 2012-01-16, 2012-02-20, 2012-04-06, 2012-05-28, 2012-07-04, 2012-09-03, 2012-10-29, 2012-10-30, 2012-11-22, 2012-12-25, 2013-01-01, 2013-01-21, 2013-02-18, 2013-03-29, 2013-05-27, 2013-07-04, 2013-09-02, 2013-11-28, 2013-12-25, 2014-01-01, 2014-01-20, 2014-02-17, 2014-04-18, 2014-05-26, 2014-07-04, 2014-09-01, 2014-11-27, 2014-12-25, 2015-01-01, 2015-01-19, 2015-02-16, 2015-04-03, 2015-05-25, 2015-07-03, 2015-09-07, 2015-11-26, 2015-12-25, 2016-01-01, 2016-01-18, 2016-02-15, 2016-03-25, 2016-05-30, 2016-07-04, 2016-09-05, 2016-11-24, 2016-12-26, 2017-01-02, 2017-01-16, 2017-02-20, 2017-04-14, 2017-05-29, 2017-07-04, 2017-09-04, 2017-11-23, 2017-12-25, 2018-01-01, 2018-01-15, 2018-02-19, 2018-03-30, 2018-05-28, 2018-07-04, 2018-09-03, 2018-11-22, 2018-12-05, 2018-12-25, 2019-01-01, 2019-01-21, 2019-02-18, 2019-04-19, 2019-05-27, 2019-07-04, 2019-09-02, 2019-11-28, 2019-12-25, 2020-01-01, 2020-01-20, 2020-02-17, 2020-04-10, 2020-05-25, 2020-07-03, 2020-09-07, 2020-11-26, 2020-12-25, 2021-01-01, 2021-01-18, 2021-02-15, 2021-04-02, 2021-05-31, 2021-07-05, 2021-09-06, 2021-11-25, 2021-12-24, 2022-01-17, 2022-02-21, 2022-04-15, 2022-05-30, 2022-06-20, 2022-07-04, 2022-09-05, 2022-11-24, 2022-12-26, 2023-01-02, 2023-01-16, 2023-02-20, 2023-04-07, 2023-05-29, 2023-06-19, 2023-07-04, 2023-09-04, 2023-11-23, 2023-12-25, 2024-01-01, 2024-01-15, 2024-02-19, 2024-03-29, 2024-05-27, 2024-06-19, 2024-07-04, 2024-09-02, 2024-11-28, 2024-12-25, 2025-01-01, 2025-01-09, 2025-01-20, 2025-02-17, 2025-04-18, 2025-05-26, 2025-06-19, 2025-07-04, 2025-09-01, 2025-11-27, 2025-12-25, 2026-01-01, 2026-01-19, 2026-02-16, 2026-04-03, 2026-05-25, 2026-06-19, 2026-07-03, 2026-09-07, 2026-11-26, 2026-12-25
+>
+> Yarım gün (13:00 kapanış): 2010-11-26, 2011-11-25, 2012-07-03, 2012-11-23, 2012-12-24, 2013-07-03, 2013-11-29, 2013-12-24, 2014-07-03, 2014-11-28, 2014-12-24, 2015-11-27, 2015-12-24, 2016-11-25, 2017-07-03, 2017-11-24, 2018-07-03, 2018-11-23, 2018-12-24, 2019-07-03, 2019-11-29, 2019-12-24, 2020-11-27, 2020-12-24, 2021-11-26, 2022-11-25, 2023-07-03, 2023-11-24, 2024-07-03, 2024-11-29, 2024-12-24, 2025-07-03, 2025-11-28, 2025-12-24, 2026-11-27, 2026-12-24
+
+**Neon'un yazılı hükmü (`HUKUM.md`):**
+
+> # Bağımsız Denetim Hükmü (ABD_Endeks / 01_GeceKabulRet — N002)
+>
+> - **Denetçi:** Gemini Neon (bağımsız denetim, kip: `yeniden-hesap`)
+> - **Tarih:** 2026-12-29
+> - **Kapsam:** `GOREV.md` tanımlarının üç dönemde (A: 2010-06-07 → 2018-12-31, B: 2019-01-02 → 2025-12-31, C: 2026-01-02 → 2026-12-28) ham veriden bağımsız yeniden hesabı.
+> - **Üretilen çıktı:** `islemler.csv` (580 satır; kaynak betik: `06_yeniden_hesap.py`).
+>
+> ---
+>
+> ## 1. Dönem Bazlı Sonuçlar
+>
+> | Dönem | Tarih Aralığı | Geçerli Tam Gün (20g medyanlı) | Yıl (`/251`) | İşlem Sayısı | Erken Çıkan | Ortalama Net (bp) | Medyan Net (bp) | Yıllık Net Sharpe (Ham) | Yıllık Net Sharpe (Düzeltilmiş — Muhafazakâr NW, `n_eff <= n`) | Yıllık Net Sharpe (Düzeltilmiş — Sınırsız NW Bartlett) | Yıllık Net Sharpe (Düzeltilmiş — Sınırsız AR(1) lag-1) |
+> |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+> | **A** | 2010-06-07 → 2018-12-31 | 2109 | 8,4024 | 305 | 118 (%38,7) | +11,65 | −2,78 | **1,0154** | **0,9795** | 0,9795 | 0,9841 |
+> | **B** | 2019-01-02 → 2025-12-31 | 1724 | 6,8685 | 241 | 86 (%35,7) | +20,91 | +8,99 | **1,6078** | **1,6078** | 1,8307 | 1,8217 |
+> | **C** | 2026-01-02 → 2026-12-28 | 246 | 0,9801 | 34 | 10 (%29,4) | +28,95 | +31,69 | **2,4878** | **2,4878** | 3,0811 | 3,3148 |
+>
+> *Kaynak betik: `06_yeniden_hesap.py`. Ek kırılımlar (`06_yeniden_hesap.py`, `08_elle_dogrulama_ve_ek_kontrol.py`):*
+> - **Yön dağılımı (Alış / Satış):** A: 170 / 135; B: 145 / 96; C: 21 / 13.
+> - **Brüt ve Maliyet ortalamaları (bp):** A: brüt +13,61 (medyan −0,69), maliyet 1,95 (medyan 1,74); B: brüt +22,14 (medyan +12,40), maliyet 1,22 (medyan 1,12); C: brüt +29,63 (medyan +32,32), maliyet 0,69 (medyan 0,68).
+> - **Yoğunlaşma / En iyi 5 işlem çıkarılmış (ölçekli nete göre, Metodoloji §4.5):**
+>   - A (`n=300`): ort. net +8,82 bp, ham Sharpe **0,7462** (tümü: 1,0154).
+>   - B (`n=236`): ort. net +16,85 bp, ham Sharpe **1,3632** (tümü: 1,6078).
+>   - C (`n=29`): ort. net +5,31 bp, ham Sharpe **0,8203** (tümü: 2,4878 — C'de işlem sayısı az olduğundan kârın önemli bölümü en iyi 5 işlemde toplanmış; yıllık değerlendirmede küçük örneklem uyarısıdır).
+> - **A dönemi medyan uyarısı:** A'da ortalama net +11,65 bp pozitif iken medyan net −2,78 bp negatiftir (sağa çarpık dağılım: kayıplar erken çıkışla sınırlanırken kazançlar 15:30'a kadar kuyrukta toplanıyor).
+>
+> ### Otokorelasyon Düzeltmesi Yöntemi (Tanım #13)
+>
+> İşlem sırasındaki ölçekli net serisi $y_1, \dots, y_n$ için örneklem otokorelasyonları $\hat{\rho}_k = \frac{\sum_{t=k+1}^{n} (y_t - \bar{y})(y_{t-k} - \bar{y})}{\sum_{t=1}^{n} (y_t - \bar{y})^2}$ hesaplandı:
+> - **A:** $\hat{\rho}_1 = +0{,}0313, \hat{\rho}_2 = +0{,}0198, \hat{\rho}_3 = -0{,}0441, \hat{\rho}_4 = +0{,}0373, \hat{\rho}_5 = +0{,}0462$
+> - **B:** $\hat{\rho}_1 = -0{,}1243, \hat{\rho}_2 = -0{,}0620, \hat{\rho}_3 = +0{,}0746, \hat{\rho}_4 = -0{,}0379, \hat{\rho}_5 = +0{,}0682$
+> - **C:** $\hat{\rho}_1 = -0{,}2794, \hat{\rho}_2 = +0{,}1197, \hat{\rho}_3 = -0{,}0974, \hat{\rho}_4 = +0{,}0606, \hat{\rho}_5 = -0{,}0904$
+>
+> Birincil yöntem olarak **Newey-West (Bartlett çekirdekli) varyans şişirme faktörü (VIF)** kullanıldı: gecikme uzunluğu $L = \max(1, \lfloor 4(n/100)^{2/9} \rfloor)$ (A: $L=5$, B: $L=4$, C: $L=3$),
+> $$\text{VIF} = 1 + 2 \sum_{k=1}^{L} \left(1 - \frac{k}{L+1}\right)\hat{\rho}_k, \qquad n_{\text{eff}} = \frac{n}{\text{VIF}}, \qquad \text{SR}_{\text{adj}} = \text{SR}_{\text{ham}} \sqrt{\frac{n_{\text{eff}}}{n}}.$$
+> - A'da $\text{VIF} = 1{,}0746$, $n_{\text{eff}} = 283{,}81 / 305$ → $\text{SR}_{\text{adj}} = 0{,}9795$.
+> - B'de ($\text{VIF} = 0{,}7713$) ve C'de ($\text{VIF} = 0{,}6519$) lag-1 otokorelasyonu negatif olduğu için sınırsız $n_{\text{eff}}$ sırasıyla $312{,}47 > 241$ ve $52{,}15 > 34$ çıkarak Sharpe'ı *yukarı* taşımaktadır. Muhafazakâr istatistik raporlaması gereği $n_{\text{eff}} = \min(n, n/\text{VIF})$ üst sınırı konulduğunda B ve C'nin düzeltilmiş Sharpe değerleri ham değerleriyle eşit kalır (1,6078 ve 2,4878). Karşılaştırma kolaylığı için hem muhafazakâr (üstten sınırlı) hem de sınırsız NW Bartlett ve AR(1) lag-1 ($n_{\text{eff}} = n(1-\hat{\rho}_1)/(1+\hat{\rho}_1)$) sonuçları tabloda birlikte verildi.
+> - Sıfır dolgulu günlük takvim serisinde (`09_ek_dogrulama.py`) NW VIF tüm dönemlerde 1'in altındadır (A: 0,9611; B: 0,8131; C: 0,9434).
+>
+> ---
+>
+> ## 2. Tanımda Belirsiz Bulunan Noktalar ve Seçilen Yorumlar
+>
+> 1. **Erken çıkışta spread formülü (Tanım #11):**
+>    - *Belirsizlik:* "Erken çıkışta giriş ve çıkış spread'inin büyüğü" ifadesi, yalnızca erken çıkış bacağının spread'inin mi $\max(s_{\text{in}}, s_{\text{out}})$ alınacağını yoksa hem giriş hem çıkış bacağının mı bu değerle değiştirileceğini açıkça belirtmiyor.
+>    - *Seçim ve gerekçe:* Giriş gerçekten 10:01'de gerçekleştiğinden ve 10:01 kotasyonu bilindiğinden yalnızca erken çıkış bacağında $\max(s_{\text{in}}, s_{\text{out}})$ kullanıldı (TBBO dosyaları yalnızca 09:59–10:04 ve 15:28–15:33 pencerelerini içerdiği için gün içi erken çıkış anının kotasyonu dosyada yok).
+>    - *Duyarlılık (`07_duyarlilik_ve_tuhaf_veri.py`):* Her iki bacakta da $\max$ alınsaydı Sharpe değişimi A'da −0,0009 (1,0154 → 1,0144), B'de −0,0003 (1,6078 → 1,6075), C'de 0,0000 olurdu; etki ihmal edilebilir.
+> 2. **"Önceki 60 günün ölçülenlerinin ortalaması" vs "son ölçülen 60 gün" ve yarım günler (Tanım #11):**
+>    - *Belirsizlik:* 60 günlük pencere son 60 *ölçülen* gün mü, yoksa son 60 *tam işlem günü* içindeki ölçümler mi? Yarım günlerin 10:01 kotasyonu havuza giriyor mu?
+>    - *Seçim ve gerekçe:* 2026-09-21 sonrası ifadesiyle ("son ölçülen 60 günün ortalaması") tutarlı olacak biçimde, her bacak için ayrı ayrı son 60 ölçülen günün ortalaması alındı.
+>    - *Duyarlılık (`07_duyarlilik_ve_tuhaf_veri.py`):* 2026-09-21 sonrası için yarım günlü ve yalnızca tam günlü 60 ölçüm ortalaması **birebir aynıdır** (giriş 4,4883, çıkış 3,1700 tick). Son 60 tam gün içindeki 59 ölçüm alınsa fark ~0,09 tick (< 0,005 bp) düzeyindedir.
+> 3. **10 saniyelik TBBO pencere ucu ve yüzdelik tanımı (Tanım #11):**
+>    - *Seçim:* `[10:01:00, 10:01:10)` ve `[15:30:00, 15:30:10)` yarı-açık aralıkları, `ts_event` zaman damgası ve standart doğrusal interpolasyonlu `%90` (`np.quantile(..., 0.90)`) kullanıldı.
+>    - *Duyarlılık (`04_detay_kontrol.py`):* Kapalı aralık `<= 10s` ile fark 2000+ gün içinde yalnızca 1 günde 0,1 tick (ortalama fark 0,00005 tick).
+> 4. **2016–2017 TBBO dosyalarında vade eşlemesi (Tanım #11):**
+>    - *Belirsizlik/Veri özelliği:* `nq_tbbo_2016.tbbo.parquet` ve `nq_tbbo_2017.tbbo.parquet` dosyalarında `symbol` sütunu sürekli sembol `NQ.v.0` olarak kayıtlıdır; gerçek kontrat adı `symbol` sütununda yoktur.
+>    - *Seçim:* `instrument_id` sütunu `nq_tanim_2016_2019.definition.parquet` üzerinden gerçek kontrat `(maturity_year, maturity_month)` kimliğine birebir eşlendi (`02_tbbo_incele.py`). Böylece 2016–2017'de yalnızca 1 günde (`2016-12-12`) TBBO vadesinin aktif vadeden farklı olduğu tespit edildi. (Eğer `symbol == aktif_vade` diye doğrudan metin karşılaştırması yapılsaydı 2016–2017'nin tamamı yanlışlıkla "başka vade" sayılıp fallback'e düşerdi!)
+> 5. **Soğuk başlangıçta ilk gün (Tanım #1, #2, #14):**
+>    - A (2010-06-07) ve B (2019-01-02) dönemlerinin ilk günlerinde önceki NYSE gününe ait barlar ilgili dönem dosyasında yoktur (`nq_1m_2010_2015` 2010-06-06 18:00 NY'de, `nq_1m_2019` 2019-01-01 18:00 NY'de başlar). Dolayısıyla bu iki gün `P1601` kurulamadığı için Tanım #2 gereği atlanır; ilk günün aktif vadesi ilk seansın en hacimli kontratı olarak başlatılır ve 20 günlük pencereler ertesi günden itibaren dolar. C dönemi 2025 sonuyla ısınır; 2025-09-01'den bağımsız başlatıldığında da C'nin tüm 34 işlemi `1,11e-16` farkla birebir aynı çıkar (`09_ek_dogrulama.py`).
+> 6. **Otokorelasyon düzeltmesinde negatif otokorelasyon davranışı (Tanım #13):**
+>    - Tanım belirli bir çekirdek, gecikme kuralı veya `n_eff <= n` sınırı belirtmediğinden, yukarıda hem muhafazakâr (üstten `n` ile sınırlı NW Bartlett) hem sınırsız NW Bartlett ve AR(1) lag-1 değerleri birlikte raporlandı.
+>
+> ---
+>
+> ## 3. İleriye Bakma ve Veri Sorunları / Tuhaflıkları
+>
+> ### İleriye Bakma Değerlendirmesi
+> - **Sinyal, vade roll'u, 20 günlük eşikler, oynaklık (`sigma`) ve erken çıkış tetiklemesi:** Tamamen karar anında bilinen geçmiş veriye dayanır; ileriye bakma tespit edilmedi.
+> - **Erken çıkış maliyetinde gün içi ileri bilgi kullanımı (Tanım #11):** Erken çıkış yapan işlemlerde çıkış spread'i olarak $\max(\text{spread}_{10:01}, \text{spread}_{15:30})$ kullanılması, örneğin 11:17'de kapanan bir işlem için henüz gözlenmemiş olan 15:30:00–15:30:10 kotasyon bilgisini maliyet hesabına sokar. Bu kural giriş/çıkış kararını veya işlem seçimini etkilemez ve TBBO verisinin gün ortasında bulunmaması sebebiyle muhafazakâr bir maliyet vekili olarak tasarlanmıştır; ancak teknik anlamda gün içi ileri bilgi kullanımıdır.
+>
+> ### Veride Tespit Edilen Sorunlar ve Tuhaflıklar
+> 1. **2014 yılında 6 tam NYSE günü ham OHLCV dosyasında tamamen eksik (`07_duyarlilik_ve_tuhaf_veri.py`):**
+>    - `nq_1m_2010_2015.ohlcv-1m.parquet` dosyasında `2014-06-12`, `2014-06-13`, `2014-09-23`, `2014-09-24`, `2014-09-25` ve `2014-12-31` tarihlerinde **0 bar** vardır.
+>    - Bunun doğrudan sonucu olarak ertesi işlem günlerinde (`2014-06-16`, `2014-09-26`, `2015-01-02`) önceki gün kapanışı (`P1601`) kurulamamakta ve toplam **9 tam gün** A döneminden ve 20 günlük pencerelerden düşmektedir. Ayrıca `2014-06-12`/`13` tam Haziran vade roll haftasına denk geldiğinden, normalde 16 Haziran'da geçilecek olan `NQU4` roll'u 17 Haziran'a sarkmıştır (16 Haziran zaten `P1601` eksikliğinden işlem dışıdır).
+> 2. **2018–2025 TBBO dosyasında 23 adet negatif (çapraz) spread satırı (`02_tbbo_incele.py`):**
+>    - `nq_tbbo_2018_2026.parquet` içinde `ask_px_00 < bid_px_00` olan 23 satır (`-23,75` ile `-114,00` puan arası) vardır. Tümü `10:00:05`–`10:00:13` NY arasında (10:00 ekonomik veri açıklamasındaki çapraz defter anları) yer aldığından bizim `10:01:00` ve `15:30:00` pencerelerimizi etkilememektedir (`03_uc_durum_incele.py`).
+> 3. **2016–2017 TBBO sembol biçimi uyumsuzluğu (`01_veri_incele.py`, `02_tbbo_incele.py`):**
+>    - 2016–2017 TBBO dosyaları indeks olarak `ts_recv` ve sembol olarak `NQ.v.0` kullanırken, 2018–2026 TBBO dosyaları indeks olarak `ts_event` ve gerçek kontrat sembolünü (`NQH8` vb.) kullanmaktadır. 2016–2017'de gerçek vade yalnızca `instrument_id` üzerinden tanım dosyasıyla çözülerek doğrulanabilir.
+> 4. **Roll günlerinde TBBO vade uyuşmazlığı (`06_yeniden_hesap.py`, `07_duyarlilik_ve_tuhaf_veri.py`):**
+>    - A döneminde 1 tam gün (`2016-12-12`), B+C dönemlerinde 28 tam günde TBBO dosyası o günün aktif vadesini değil bir önceki vadeyi içermektedir. Bunların 5'i işlem gününe denk gelmiş ve Tanım #11 gereği 60 günlük ortalama spread uygulanmıştır. (2026-09-21 sonrası TBBO bulunmayan dönemde ise 9 işlem 60 günlük sabit ortalamayı kullanmıştır.)
+> 5. **Pazar günü 17:59 NY tekil barı (`08_elle_dogrulama_ve_ek_kontrol.py`):**
+>    - `nq_1m_2016_2018.ohlcv-1m.parquet` içinde `2018-08-05 17:59:00-04:00` (Pazar, CME 18:00 açılışından 1 dakika önce) tarihli 73 hacimli tek bir `NQU8` barı bulunmaktadır. Vade ortasında olduğu için roll kararını etkilememiştir.
+> 6. **Limit-down / Devre kesici eksik bar günleri (`06_yeniden_hesap.py`, `08_elle_dogrulama_ve_ek_kontrol.py`):**
+>    - 09:29 barı eksik (limit-down nedeniyle `P0930` yedeği çalışan) 6 gün: `2015-08-24` (09:24), `2020-03-09` (09:23), `2020-03-12` (09:24), `2020-03-13` (09:24), `2020-03-16` (09:18), `2020-03-18` (09:06).
+>    - 09:30–09:59 arasında NYSE Level 1 devre kesicisi nedeniyle 13–14 dakikası eksik 3 işlem günü: `2020-03-09` (16/30 bar), `2020-03-12` (17/30 bar), `2020-03-16` (16/30 bar).
+>    - 10:01–15:29 arasında devre kesici eksikliği olan 1 işlem günü: `2020-03-18` (12:58–13:10 arası 13 bar eksik; erken çıkış 12:54'te, devre kesiciden 4 dakika önce tetiklenmiştir).
+>    - Tüm 580 işlemde `P1601` 5-dakika yedeği, 10:01 giriş yedeği, 15:30 çıkış yedeği ve 15:29 erken çıkış sınır durumu **0 kez** yaşanmıştır.
+>
+> ---
+>
+> ## 4. Ham Barlardan Bağımsız Elle Doğrulama (10+ İşlem)
+>
+> Sabit tohumla (`seed=20261229`) üç dönemden katmanlı rastgele seçilen **10 işlem** (`2011-03-03`, `2014-02-24`, `2015-01-12`, `2018-05-21`, `2019-02-21`, `2019-04-23`, `2019-12-27`, `2021-09-13`, `2026-07-22`, `2026-11-09`) ham parquet dosyalarından bağımsız olarak tek tek yeniden hesaplanmıştır (`08_elle_dogrulama_ve_ek_kontrol.py`). Ayrıca `2026-11-09`'un önceki 20 günlük yuvarlanan pencereleri (`gece_orani`, `uzaklik`, `sigma`) ve ABD/İngiltere yaz saati uyumsuzluk haftasındaki `2016-03-23` (Londra 08:00 = NY 04:00 EDT + 2016 TBBO `instrument_id` eşlemesi) ham parquet'ten ayrıca doğrulanmıştır (`09_ek_dogrulama.py`). Tüm kontrollerde maksimum mutlak fark `< 1,1e-14` (10/10 tam eşleşme) çıkmıştır.
+>
+> ---
+>
+> ## 5. Tek Cümlelik Hüküm
+>
+> Üç dönemin ham OHLCV, tanım ve TBBO dosyalarından bağımsız yeniden hesabı, yukarıda belgelenen küçük yorum seçimleri ve 2014 eksik günleri ile erken çıkış maliyetindeki 15:30 spread kullanımı şerhleriyle birlikte, `GOREV.md` tanımına uygun olarak tamamlanmış ve 10 rastgele işlemde ham barlardan tam olarak doğrulanmıştır.
+
+**Neon'un cevabı (ham):**
+
+> Veri dosyalarını inceleyen betik (`01_veri_incele.py`) şu an büyük TBBO dosyalarını okuyor; tamamlandığında çıktıyı inceleyip devam edeceğim.
+> TBBO 2016-2017 kontrat eşleşmelerini ve negatif spread satırlarını inceleyen betik (`02_tbbo_incele.py`) tamamlanmak üzere; sonucu alıp devam edeceğim.
+> TBBO zaman damgası çözünürlüğünü ve 10 saniyelik pencere sınırının etkisini inceleyen betik (`04_detay_kontrol.py`) çalışıyor; sonucu alıp devam edeceğim.
+> Roll takvimini ve seans sınırlarını doğrulayan betik (`05_roll_ve_gun_kontrol.py`) çalışıyor; çıktıyı alıp devam edeceğim.
+> Üç dönem (A, B, C) için bağımsız yeniden hesap betiği (`06_yeniden_hesap.py`) çalışıyor; tamamlandığında tüm tanı çıktılarını ve sonuçları inceleyeceğim.
+> Veri anomalilerini ve duyarlılık analizlerini inceleyen betik (`07_duyarlilik_ve_tuhaf_veri.py`) çalışıyor; çıktıyı alıp devam edeceğim.
+> 10 rastgele işlemin ham parquet dosyalarından bağımsız doğrulaması ve ek anomali/yıllık dağılım kontrolleri (`08_elle_dogrulama_ve_ek_kontrol.py`) çalışıyor; çıktıyı alıp inceleyeceğim.
+> C dönemi ısınma bağımsızlığı, 20 günlük yuvarlanan pencerelerin ham veriden elle kontrolü, DST uyumsuzluk haftaları ve günlük otokorelasyon kontrolleri (`09_ek_dogrulama.py`) çalışıyor; çıktıyı alıp son aşamaya geçeceğim.
+> Bağımsız yeniden hesap tamamlandı. Nihai çıktılar çalışma klasörüne yazıldı: [HUKUM.md](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/HUKUM.md) ve [islemler.csv](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/islemler.csv) (580 satır, 12 sütun, 0 eksik değer; ek tanı sütunları [islemler_detay.csv](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/islemler_detay.csv) içinde).
+>
+> ### 1. Bulunan Sayılar ve Kaynak Betikleri
+>
+> Ana sonuçlar [06_yeniden_hesap.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/06_yeniden_hesap.py) betiğinden; en iyi 5 işlem çıkarılmış yoğunlaşma sonuçları [08_elle_dogrulama_ve_ek_kontrol.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/08_elle_dogrulama_ve_ek_kontrol.py) betiğinden gelmektedir:
+>
+> | Dönem | Tam Gün (20g medyan) / Yıl | İşlem | Erken Çıkan | Ort. Net (bp) | Medyan Net (bp) | Net Sharpe (Ham) | Net Sharpe (NW Muhafazakâr, `n_eff <= n`) | Net Sharpe (NW Sınırsız) | Net Sharpe (AR(1) Sınırsız) | En İyi 5 İşlem Hariç Ham Sharpe |
+> |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+> | **A** (2010-06-07 → 2018-12-31) | 2109 / 8,4024 | 305 | 118 (%38,7) | +11,65 | −2,78 | **1,0154** | **0,9795** | 0,9795 | 0,9841 | 0,7462 |
+> | **B** (2019-01-02 → 2025-12-31) | 1724 / 6,8685 | 241 | 86 (%35,7) | +20,91 | +8,99 | **1,6078** | **1,6078** | 1,8307 | 1,8217 | 1,3632 |
+> | **C** (2026-01-02 → 2026-12-28) | 246 / 0,9801 | 34 | 10 (%29,4) | +28,95 | +31,69 | **2,4878** | **2,4878** | 3,0811 | 3,3148 | 0,8203 |
+>
+> - **Otokorelasyon düzeltmesi ([06_yeniden_hesap.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/06_yeniden_hesap.py)):** İşlem sırasındaki ölçekli net serisi üzerinden Newey-West Bartlett çekirdeği ($L = \max(1, \lfloor 4(n/100)^{2/9} \rfloor)$; A: $L=5$, B: $L=4$, C: $L=3$) ile hesaplandı. A'da $\hat{\rho}_1 = +0{,}0313$, $\text{VIF} = 1{,}0746$, $n_{\text{eff}} = 283{,}81$. B ($\hat{\rho}_1 = -0{,}1243$, $\text{VIF} = 0{,}7713$) ve C ($\hat{\rho}_1 = -0{,}2794$, $\text{VIF} = 0{,}6519$) dönemlerinde negatif otokorelasyon sebebiyle sınırsız $n_{\text{eff}} > n$ çıktığından, hem muhafazakâr ($n_{\text{eff}} = \min(n, n/\text{VIF})$) hem de sınırsız değerler birlikte raporlandı.
+> - **Ham barlardan bağımsız elle doğrulama ([08_elle_dogrulama_ve_ek_kontrol.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/08_elle_dogrulama_ve_ek_kontrol.py), [09_ek_dogrulama.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/09_ek_dogrulama.py)):** Sabit tohumla (`20261229`) seçilen 10 rastgele işlem (`2011-03-03`, `2014-02-24`, `2015-01-12`, `2018-05-21`, `2019-02-21`, `2019-04-23`, `2019-12-27`, `2021-09-13`, `2026-07-22`, `2026-11-09`), ek olarak `2026-11-09`'un önceki 20 günlük yuvarlanan pencereleri ve ABD/İngiltere DST uyumsuzluk haftasındaki `2016-03-23` (2016 TBBO `instrument_id` eşlemeli) doğrudan ham parquet dosyalarından yeniden hesaplanıp doğrulandı (10/10 tam eşleşme, azami fark `< 1,1e-14`).
+>
+> ### 2. Varsayımlar ve Belirsiz Noktalardaki Seçimler
+>
+> 1. **Erken çıkış spread'i (Tanım #11):** Giriş 10:01'de doğrudan gözlendiği için giriş bacağında 10:01 spread'i, yalnızca kotasyonu dosyada olmayan erken çıkış bacağında $\max(\text{spread}_{10:01}, \text{spread}_{15:30})$ kullanıldı. Her iki bacakta da $\max$ kullanılsaydı Sharpe değişimi A'da `−0,0009`, B'de `−0,0003`, C'de `0,0000` olurdu ([07_duyarlilik_ve_tuhaf_veri.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/07_duyarlilik_ve_tuhaf_veri.py)).
+> 2. **2016–2017 TBBO vade eşlemesi:** `nq_tbbo_2016.tbbo.parquet` ve `nq_tbbo_2017.tbbo.parquet` dosyalarında `symbol` sütunu `NQ.v.0` olduğundan gerçek vade `instrument_id` üzerinden `nq_tanim_2016_2019.definition.parquet` ile eşlendi; zaman penceresi olarak tüm TBBO dosyalarında `ts_event` kullanıldı ([02_tbbo_incele.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/02_tbbo_incele.py)).
+> 3. **10 saniyelik TBBO penceresi ve 60 günlük yedek ortalama:** `[10:01:00, 10:01:10)` ve `[15:30:00, 15:30:10)` yarı-açık aralıkları ve doğrusal `%90` yüzdeliği (`np.quantile(..., 0.90)`) kullanıldı (`<= 10s` ile 2000+ günde yalnızca 1 günde 0,1 tick fark var, [04_detay_kontrol.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/04_detay_kontrol.py)). Yedek spread'de her bacak için kendi son 60 ölçülen gününün ortalaması alındı; 2026-09-21 sonrası yarım günlü/tam günlü ortalamalar birebir aynıdır (`4,4883` / `3,1700` tick, [07_duyarlilik_ve_tuhaf_veri.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/07_duyarlilik_ve_tuhaf_veri.py)).
+> 4. **Soğuk başlangıç (A ve B) ve C ısınması:** A (`2010-06-07`) ve B (`2019-01-02`) ilk günlerinde önceki gün verisi ilgili dönem dosyasında olmadığından atlanır; C 2025 sonuyla ısınır (2025-09-01'den bağımsız başlatma testiyle `1,11e-16` farkla birebir aynı, [09_ek_dogrulama.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/09_ek_dogrulama.py)).
+>
+> ### 3. Bilinmeyenler, Zayıflıklar, İleriye Bakma ve Veri Tuhaflıkları
+>
+> - **Maliyet hesabında gün içi ileri bilgi (Tanım #11):** Erken çıkışta $\max(\text{spread}_{10:01}, \text{spread}_{15:30})$ kullanımı, gün ortasında kapanan işlem için henüz gerçekleşmemiş 15:30 kotasyonuna bakar (sinyal/karar sürecini etkilemez; gün ortası TBBO eksikliği için muhafazakâr vekil olarak not düşüldü).
+> - **2014 veri boşlukları ([07_duyarlilik_ve_tuhaf_veri.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/07_duyarlilik_ve_tuhaf_veri.py)):** `nq_1m_2010_2015.ohlcv-1m.parquet` dosyasında 6 tam NYSE günü (`2014-06-12`, `13`; `2014-09-23`, `24`, `25`; `2014-12-31`) tamamen eksiktir (0 bar); bu yüzden ertesi 3 günle birlikte toplam 9 tam gün A döneminden düşmektedir.
+> - **2018–2025 TBBO negatif spread'leri ([02_tbbo_incele.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/02_tbbo_incele.py)):** `ask < bid` olan 23 satır vardır; tamamı `10:00:05–10:00:13` NY arasında olduğu için `10:01` ve `15:30` pencerelerini etkilemez ([03_uc_durum_incele.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/03_uc_durum_incele.py)).
+> - **Diğer veri notları:** 2016–2026 arasında 29 tam günde (A: 1, B+C: 28; 5'i işlem günü) TBBO dosyası roll farkından dolayı bir önceki vadeyi içeriyor (60g yedeğe düşüyor); `2018-08-05 17:59` NY'de Pazar tekil barı mevcut; Mart 2020'de 3 işlem gününde (`2020-03-09`, `12`, `16`) 09:30–09:59 arasında ve 1 işlem gününde (`2020-03-18`) 12:58–13:10 arasında devre kesici eksik barları var.
+> - **Bilinmeyenler / İstatistiksel zayıflıklar:** MNQ kotasyonu yerine NQ kotasyonu vekil olarak kullanılmaktadır (gerçek MNQ spread'i daha geniş olabilir); 2026-09-21 sonrasında TBBO yoktur; A döneminde medyan net getiri negatiftir (−2,78 bp); C döneminde (`n=34`) en iyi 5 işlem çıkarıldığında ham Sharpe `2,49`'dan `0,82`'ye inmektedir.
+>
+> ### 4. Çalıştırılan Komutlar
+>
+> 1. `ls -lh /home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/girdi/veri/ && ls -la /home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/`
+> 2. `python3 01_veri_incele.py` ([01_veri_incele.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/01_veri_incele.py))
+> 3. `python3 02_tbbo_incele.py` ([02_tbbo_incele.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/02_tbbo_incele.py))
+> 4. `python3 03_uc_durum_incele.py` ([03_uc_durum_incele.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/03_uc_durum_incele.py))
+> 5. `python3 04_detay_kontrol.py` ([04_detay_kontrol.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/04_detay_kontrol.py))
+> 6. `python3 05_roll_ve_gun_kontrol.py` ([05_roll_ve_gun_kontrol.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/05_roll_ve_gun_kontrol.py))
+> 7. `python3 06_yeniden_hesap.py` ([06_yeniden_hesap.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/06_yeniden_hesap.py))
+> 8. `python3 07_duyarlilik_ve_tuhaf_veri.py` ([07_duyarlilik_ve_tuhaf_veri.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/07_duyarlilik_ve_tuhaf_veri.py))
+> 9. `python3 08_elle_dogrulama_ve_ek_kontrol.py` ([08_elle_dogrulama_ve_ek_kontrol.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/08_elle_dogrulama_ve_ek_kontrol.py))
+> 10. `python3 09_ek_dogrulama.py` ([09_ek_dogrulama.py](file:///home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/09_ek_dogrulama.py))
+> 11. `python3 -c "import pandas as pd; df=pd.read_csv('islemler.csv'); ..."` (şema ve boş değer doğrulaması)
+> 12. `ls -lh /home/kaya/.cache/trade_denetim/ABD_Endeks_01_GeceKabulRet_N002/calisma/`
+
+_Karar (yeniden hesap tuttu mu, hata mı yeni seçim mi) Neon'un yazılı hükmüne dayanarak yürütücü ve kullanıcınındır; aşağıya ya da günlüğün ilgili yerine yazılır._
