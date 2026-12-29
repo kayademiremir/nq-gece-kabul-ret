@@ -90,7 +90,8 @@ def girdi(ham, tan, kot, bas: str, bit: str, ucret, sabit_once=None):
         olcum = yil >= (sabit_once or 0)
         yok = {k: int((f[k].isna() & olcum).sum()) for k in ("sp_gir", "sp_cik")}
         for k in ("sp_gir", "sp_cik"):
-            f[k] = f[k].fillna(f[k].rolling(60, min_periods=1).mean().shift(1))
+            son = f[k].dropna().rolling(60, min_periods=1).mean().reindex(f.index).ffill().shift(1)
+            f[k] = f[k].fillna(f[k].rolling(60, min_periods=1).mean().shift(1)).fillna(son)   # 60 günden uzun boşlukta son ölçülen 60 gün
             f.loc[~olcum, k] = 2.0
         kalan = int(f[["sp_gir", "sp_cik"]].isna().any(axis=1).sum())
         f[["sp_gir", "sp_cik"]] = f[["sp_gir", "sp_cik"]].fillna(2.0)     # öncesinde hiç ölçüm yoksa varsayım

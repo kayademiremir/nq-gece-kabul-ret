@@ -8,6 +8,8 @@ ilk bakış 10 kapanış dolunca. Giriş 10:01, en geç çıkış 15:30.
 model.py bes <deneme>              5/3 2019-2025'te eklenir mi?
 model.py onay <deneme>             2019-2025: sınav raporunun provası ve 5/3 onaylı işlemlerin karşılaştırması
 model.py sinav <test> <mek> <parquet>          2010-2018, ikinci bakış (ön kayıt eki 7)
+model.py prova26 <deneme>          2026 kodu 2025'te; kotasyonsuz son dönem ne kadar fark ettirir?
+model.py sinav26 <test> <mek> <parquet>        2026 sınavı (holdout; yalnızca onayla açılır)
 model.py gelistirme <deneme> <0|1> <parquet>   son modelin 2019-2025 serisi (1: 5/3 dahil)
 """
 from __future__ import annotations
@@ -69,16 +71,35 @@ def grup(ad: str, t: pd.DataFrame) -> str:
     return f"{ad}: {len(t)} işlem, model {t['net'].mean() * 1e4:+.1f} bp ({h(t['olcekli'])} sigma), stopsuz {t['net_stopsuz'].mean() * 1e4:+.1f} bp, erken çıkan {int(t['erken'].sum())}"
 
 
-def rapor(b, tam, f, dosya=None) -> None:
-    d = tam[tam["esik"].notna()]; yil = len(d) / A.GUN_YIL
-    hep = islemler(b, tam, f, 0.0); hep = hep[~hep["bes"]]                       # aynı kural, bütün geceler
+def yukle26(kim, prova: bool):
+    """2026 sınavı: ısınma için önceki 5 ay, sonra holdout. prova: aynı kod 2025'i holdout sayar."""
+    s = ["open", "high", "low", "close", "volume", "symbol", "instrument_id"]
+    c, q = ["raw_symbol", "instrument_id", "expiration", "instrument_class"], ["bid_px_00", "ask_px_00", "instrument_id"]
+    from cekirdek import veri
+    al = lambda ad, sut, bol: veri.yukle(A.GIR, kim, ad, bolum=bol, columns=sut)
+    ham, tan, kot = al("nq_1m_2020_2025.ohlcv-1m", s, "is"), al("nq_tanim_2020.definition", c, "is"), al("nq_tbbo_2018_2026", q, "is")
+    if not prova:
+        ek = [v["hedef_ad"] for v in __import__("json").load(open(f"{sys.path[0]}/../girisim.json"))["veri"] if v["hedef_ad"].startswith("nq_1m_2026")]
+        ham = pd.concat([ham] + [al(f"{x}.ohlcv-1m", s, "holdout") for x in ek])
+        tan, kot = pd.concat([tan, al("nq_tanim_2020.definition", c, "holdout")]), pd.concat([kot, al("nq_tbbo_2018_2026", q, "holdout")])
+    y = 2025 if prova else 2026
+    bas = pd.Timestamp(f"{y - 1}-08-01", tz="UTC")
+    ham, kot = ham[ham.index >= bas], kot[kot.index >= bas]
+    return ham, tan, kot, y
+
+
+def rapor(b, tam, f, dosya=None, ilk=None, taban: float = O.TABAN) -> None:
+    d = tam[tam["esik"].notna()]
+    d = d if ilk is None else d[d.index >= ilk]
+    yil = len(d) / A.GUN_YIL
+    hep = islemler(b, tam, f, 0.0); hep = hep[~hep["bes"] & hep.index.isin(d.index)]                       # aynı kural, bütün geceler
     t = hep[hep["oran"] > GECE]
     assert t[["net", "olcekli"]].notna().all().all()
     if dosya:
         t.set_index(pd.to_datetime([str(g) for g in t.index]).rename("gun"))[["net", "olcekli", "yon"]].to_parquet(dosya)
     k = A.karar(t["olcekli"], yil); s, sinir = k["sharpe_etkin"], 1 - A.Z / np.sqrt(yil)
-    print(f"\n=== HÜKÜM (son model): {yil:.2f} yıl, {len(t)} işlem, etkin n {k['etkin_n']}, z {k['z']:.2f}, net Sharpe {s:.3f}, taban {O.TABAN}: "
-          + ("GEÇTİ" if s >= O.TABAN else f"KALDI | {'etki yok' if s < sinir else 'güç yetmedi'} (sınır {sinir:.2f})"))
+    print(f"\n=== HÜKÜM (son model): {yil:.2f} yıl, {len(t)} işlem, etkin n {k['etkin_n']}, z {k['z']:.2f}, net Sharpe {s:.3f}, taban {taban}: "
+          + ("GEÇTİ" if s >= taban else f"KALDI | {'etki yok' if s < sinir else 'güç yetmedi'} (sınır {sinir:.2f})"))
     esk = hep[hep["oran"] > 1]
     print(pd.DataFrame([ozet("son model", t, yil), ozet("eski filtre (ortanca)", esk, yil)]).round(2).to_string(index=False))
     x = t.assign(olcekli=(t["olcekli"] * t["sigma"] - t["erken"] * 2 * A.TICK / f["giris"].reindex(t.index)) / t["sigma"])
@@ -104,6 +125,20 @@ def rapor(b, tam, f, dosya=None) -> None:
 if __name__ == "__main__":
     kip, no = sys.argv[1:3]
     pd.set_option("display.width", 250)
+    if kip in ("prova26", "sinav26"):
+        import datetime as dt
+        ham, tan, kot, y = yukle26(no if kip == "prova26" else [no, sys.argv[3]], kip == "prova26")
+        ilk, son = dt.date(y, 1, 1), min(dt.date(y, 12, 31), ham.index.max().tz_convert(G.NY).date())
+        al = lambda k: O.girdi(ham, tan, k, f"{y - 1}-08-02", str(son), lambda q: A.UCRET_TICK)
+        if kip == "sinav26":
+            rapor(*al(kot), dosya=sys.argv[4], ilk=ilk, taban=-0.50); sys.exit()
+        e = pd.read_parquet(f"{sys.path[0]}/../seriler/D035.parquet"); e = e[e.index.year == y]
+        for ad, k in (("tam kotasyon", kot), ("22 Eylül'den sonra kotasyon yok", kot[kot.index < pd.Timestamp(f"{y}-09-22", tz="UTC")])):
+            b, tam, f = al(k); t = islemler(b, tam, f); t = t[~t["bes"] & (t.index >= ilk)]
+            n = (tam.index >= ilk).sum() / A.GUN_YIL; g = np.array([q >= dt.date(y, 9, 22) for q in t.index])
+            print(f"{ad}: {len(t)} işlem, son dönemde {int(g.sum())}, D035 ile en büyük fark {np.abs(t['net'].to_numpy() - e['net'].to_numpy()).max() * 1e4:.3f} bp, "
+                  f"net {t['net'].mean() * 1e4:.2f} bp, Sharpe {A.karar(t['olcekli'], n)['sharpe_etkin']:.3f}")
+        rapor(b, tam, f, ilk=ilk, taban=-0.50); sys.exit()
     if kip == "sinav":
         ham, tan, kot = O.yukle([no, sys.argv[3]], "oos1")
         rapor(*O.girdi(ham, tan, kot, O.BAS, O.BIT, lambda y: 1.0, sabit_once=2016), dosya=sys.argv[4])
