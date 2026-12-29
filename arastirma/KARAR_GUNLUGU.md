@@ -28,89 +28,83 @@ Açılış: 2026-12-29T07:42:47Z · Tür: teori · Evrendeki sıra: 1
 ### 3. Mekanizma ya da arama uzayı
 
 - **Teori ucu:**
-  - **Kim ödüyor, neden zorunda:** NY'de tek seferde giremeyecek kadar büyük emri olanlar; emri böldükleri için kalan parçaları daha kötü fiyattan doldururlar. Kimler olduğu taramada adlandırılacak.
+  - **Kim ödüyor, neden zorunda:** NY'de tek seferde giremeyecek kadar büyük emri olanlar; emri böldükleri için kalan parçaları daha kötü fiyattan doldururlar. Tarama: büyük emirleri bölen kurumsal yatırımcılar (van Kervel ve Menkveld'de dört büyük fon); NQ vadelisinde kim oldukları bilinmiyor.
   - **Ne zaman:** ilk parçalar 09:30-10:00'da yönü belli eder, kalanı güne yayılır. Çıkış 15:30, son 30 dakikanın kapanış akışından uzak durmak için.
   - **Gecenin rolü (kullanıcı):** büyük gece ya ince hacimde sapmış fiyattır (NY düzeltir, ret) ya da gerçek bilgidir (NY katılır, kabul). Sakin gecede yargılanacak bir şey yoktur.
-  - **Neden hâlâ ödüyor, neden herkes yapmıyor:** açık. NQ'da kapasite büyük olasılıkla büyük, yani küçük kapasite savunması yok. Tarama ve ön elemede zorlanacak.
+  - **Neden hâlâ ödüyor, neden herkes yapmıyor:** açık. Kapasite yılda en çok yaklaşık 7 milyon $; büyük fona küçük, küçük nicel fonlara cazip. Hızlı oyuncunun neden almadığına kanıt yok.
   - **Doz-tepki (kurala girmez, aday sayılmaz):** (1) gece hareketi (tipik geceye oranla) büyüdükçe etki büyür; (2) fiyatın sınıra uzaklığı (tipik ilk yarım saat hareketine oranla) arttıkça etki büyür. Uzaklık iki ölçüyle: 10:00 fiyatı ve 30 dakikanın ortalaması; ret ve kabul ayrı. Rette ters dönebilir: fiyat dünkü kapanışın altına indiyse düzeltilecek sapma kalmamıştır. Gruplar kendi oynaklıklarına bölünerek karşılaştırılır.
   - **Diğer beklentiler:** ret kabulden güçlü; 10:00'da dışarıda olan günler, 15 dakikayı dışarıda geçirip içeri dönenlerden iyi.
-  - **Halkalar (hepsi taramadan önce [Ç]):**
+  - **Halkalar (taramadan önceki etiketler; güncel etiketler kaynak okuması kaydında):**
     - Büyük oyuncular gece hareketini açılışta kabul ya da reddeder [Ç].
     - Bu karar 09:30-10:00'da gece sınırının dışında tutunma olarak görünür [Ç].
     - Emirler güne yayılır [Ç].
     - Kalan parçalar fiyatı öngörülebilir biçimde iter; piyasa bunu 10:00'da baştan fiyatlamaz [Ç]. En zayıf halka.
     - Gece hareketi ince hacimde oluşur [Ç]; hacim ön elemede ölçülür.
-  - **Bilinirlik:** Açılış aralığı kırılımı çok bilinen bir fikir; fark gece hareketi ve gece aralığı. Kaynağı ve sonrası taramadan sonra yazılacak. Bizimkine çok benzeyen bir kuralı ABD endekslerinde 2010-2018 ya da 2026 verisiyle sınayan çalışmaların yalnızca künyesi ve dönemi yazılır, sonucu açılmaz.
+  - **Bilinirlik:** Açılış aralığı kırılımı çok bilinen bir fikir; fark gece hareketi ve gece aralığı. Tarama: uygulayıcılar arasında 30 yılı aşkın süredir bilinir, akademik ilk örnek Holmberg ve diğ. (2012, ham petrol); 2021-2025 MNQ'da hakemsiz bir çalışma 14 kural ailesinin hiçbirini geçirmemiş. Bizimkine çok benzeyen bir kuralı ABD endekslerinde 2010-2018 ya da 2026 verisiyle sınayan çalışmaların yalnızca künyesi ve dönemi yazılır, sonucu açılmaz.
 - **Madencilik ucu:** Uygulanmaz (teori girişimi).
   - **Hücre sayısı:** Uygulanmaz.
 
 ### 4. Veri
 
-- **Enstrüman ve dönem:** NQ, 2010-06 → 2026-10-16 (1 dakikalık; spread için TBBO 2016'dan itibaren).
-- **Örneklem içi ve holdout ayrımı:** Kullanıcının seçimi: geliştirme 2019-01 → 2025-12 (gözlem yılları burada kalır); OOS 2010-06 → 2018-12 ve 2026-01 → 2026-10-16. Araçta 2019 öncesi kilitli dilim, 2026 holdout olarak tanımlanır (veri kopyalanmadan önce).
-- **Holdout temiz mi:** Dönem evrende açılmış ya da başka bir girişimin örneklem içinde kalmışsa (`python3 -m cekirdek donem-kullanimi`) u kaç, mekanizma neden farklı? Holdout tabanı u ile değişmez; bu yoldan çıkan GO şartlıdır (Metodoloji §2).
-- **Holdout okuma kuralı:** Ne zaman ve kim tarafından açılacak. Holdout kodu açılıştan önce örneklem içi veriyle kuru çalıştırılır.
-- **Örneklem kenarındaki olaylar:** Penceresi veri başlangıcından önceye, holdout sınırının öbür yanına ya da yayımlanmamış bir girdiye düşen olaylar nasıl ele alınır? Kaç tane olması bekleniyor?
-- **Vekil kullanımı:** Doğrudan ölçülemeyen bir şey varsa, vekil neyi kaybediyor?
-- **Sonucu değiştirebilecek veri işleme seçimleri:** Sürekli kontrat ayarı, roll tarihi, uç değer, boşluk doldurma.
+- **Enstrüman ve dönem:** NQ, 2010-06 → 2026-10-16 (1 dakikalık); alış satış kotasyonu 2016'dan itibaren.
+- **Örneklem içi ve holdout ayrımı:** Kullanıcının seçimi: geliştirme 2019-01 → 2025-12 (gözlem yılları burada kalır); OOS 2010-06 → 2018-12 (kilitli dilim `oos_2019_oncesi`) ve 2026-01-01 → 2026-10-16 (holdout). Geliştirme ayrıca bölünmez.
+- **Holdout temiz mi:** Evet, u = 1. Kural, kaynaklar görülmeden commit'lendi (5498941). Kırılım çalışmalarının yalnızca künyesi görüldü; bazı başlıklar sonucunu söylüyor.
+- **Holdout okuma kuralı:** Sırayla ve kullanıcı onayıyla. Önce 2019 öncesi; tabanı geçmezse 2026 hiç açılmaz. OOS kodu açılıştan önce geliştirme verisiyle kuru çalıştırılır.
+- **Örneklem kenarındaki olaylar:** Her dönemin ilk 20 günü eşik ve oynaklık oluşana kadar işlemsiz; geliştirmede bu yüzden 268 işlemden 2'si düşer (266 kalır). 2019'un ilk günleri kilitli dilime bakamadığı için kaybolur. 2026'nın eşiği Aralık 2025'ten hesaplanır.
+- **Vekil kullanımı:** MNQ'nun kotasyonu yok, NQ'nunki kullanılıyor; MNQ daha genişse maliyet küçümsenir. "Büyük oyuncu" doğrudan ölçülmüyor, yalnızca fiyat davranışı görülüyor.
+- **Sonucu değiştirebilecek veri işleme seçimleri:** Vade önceki seansların hacmiyle; günün bütün fiyatları tek vadeden. Eksik dakikada son kapanış taşınır. 10:01 ya da 15:30 barı yoksa sonraki ilk bar. Gün durumu resmî NYSE takviminden. Fiyat temizliği yok. 2010-2015 vade tarihleri resmî CME takviminden eklenir.
 
 ### 5. Ön eleme
 
-Sonuç verisine bakmadan doldurulur.
-
-- **Beklenen brüt hareket ve maliyete oranı:** Rakamı ve kaynağını yaz (makaledeki rakam, koşulsuz volatilite, bilinen maliyet). Makale varsa en güncel dönemin rakamı; net verildiyse brüte çevrimi; bizim piyasaya nasıl taşındığı (sabit büyüklük mü, oynaklığa ölçekli mi; koşulsuz mu, sinyale koşullu mu). Bilinen ileriye bakma hatası varsa makalesiz sayılır. Maliyet tick cinsinden, işlem yapılacak kontrat (mikro ya da standart); ücretler resmî tarifeden (kaynağıyla), spread ve derinlik hedef pencerede veriden ölçülerek (gerçekçi kötü ucuyla, abartılmaz) ve çok günlük pozisyonda roll maliyeti dahil. Veriyle ölçülemeyen kayma (gecikme, yarış, kuyruk sırası) maliyete konmaz; adıyla yazılır, sonuçta başabaş kayma ve 0,5 kayması olarak raporlanır, canlıda ölçülür (Metodoloji §4.3).
-- **Üst sınır ve gereken hareket (Metodoloji §4.3):**
-  - **Üst sınır (eleme kapısı):** (aşınmasız brüt − ölçülebilen maliyet) / işlem başına σ × √(yıllık bağımsız işlem). Yıllık net 1,0'ın altındaysa fikir elenir.
-  - **Gereken brüt hareket:** ölçülebilen maliyet + 1,0 / √(yıllık işlem) × işlem başına σ.
-  - **İzin verilen azami aşınma:** 1 − gereken brüt / aşınmasız brüt. §3.2'deki ortalamayla (%58) karşılaştırılır; tek başına elemez. Aşınma oranı seçilmez.
-  - **Makale yoksa:** üst sınır uydurulmaz; gereken brüt hareket yazılır ve makul mü diye teste girmeye birlikte karar verilir.
-- **Karar testinin gücü:** Örneklem içi uzunluk, aday sayısı ve eşikle (yön önceden belirlenmemişse iki yönlü), medyan adayda gerçek net Sharpe 1,0'ı görme olasılığı ve %80 güçle görülebilen en küçük net Sharpe (`istatistik.gorme_olasiligi`, `mde_sr`; `n_deneme` ile; ızgarada aşağıdaki güç hesabıyla, tablo ya da formülden değil). %80'in altındaysa ne yapılacağı. **%50'nin altındaysa durulur ve birlikte karar verilir** (Metodoloji §4.3): arama daraltılır, teoriye kayılır, veri beklenir ya da fikir ön elemede bırakılır; sürdürülürse bu büyüklükte bir etkinin bu ailede neden makul olduğu ve örneklemin bu aile için harcanacağı yazılır.
-- **Kapasite tahmini:** Pencere (saat, gün, kontrat), pencerenin hacmi ve spread'i, tahmin edilen kapasite ve hesap yolu ([Y01]). Benim büyüklüğüme yetiyor mu (işlem yapılacak kontratın defteri), büyük oyuncuya neden yetmiyor (dayanak varlığın toplam likiditesi), düşük maliyetli hızlı oyuncu neden almıyor? Madencilikte pencere henüz belli değilse ne yapıldığı yazılır; hacme bakıp pencere seçmek ön eleme değil aramadır.
-- **Etki biçimi varsayımı:** Yığılmış (belli bir anda sabit büyüklük), gürültüyle orantılı, eşit yayılmış ya da başka; bir ya da birkaç. Teori girişiminde de yazılır. Aramayı kısıtlamaz; sonradan başka bir biçime bakmak yeni bir seçimdir.
-  - **Kör noktalar:** Bu biçim ve tasarımla görülemeyecek etkiler (ör. ızgaradan kısa, yönü günden güne değişen, bütün güne yayılmış, yalnızca seçilmeyen bir gün tipinde olan).
-- **Gece ve hafta sonu taşıma:** Pozisyon gece ya da hafta sonu taşınıyor mu? Taşınıyorsa: buna izin veren bir prop firması var mı (resmî kural belgesinden), fiyat boşluğu riski hesaba göre ne kadar, yılda kaç bağımsız işlem çıkıyor ve ileri test bu yüzden ne kadar sürer? Taşınmıyorsa "uygulanmaz".
-- **Izgara adımı ve eksenlerin güç hesabı (madencilik; teoride "uygulanmaz"):** Sonuç verisine bakmadan, koşulsuz gürültüyle (`istatistik.izgara_gucu`). Bu keşif gücüdür (brüt hareket); karar testinin gücü yukarıda.
-  - Izgaraya verilen etki, en küçük etkinin brüt karşılığıdır: ölçülebilen maliyet + 1,0 / √(yıllık işlem) × işlem başına σ. Rakamı ve maliyetin kaynağını yaz; `izgara_gucu`'na maliyet açıkça verilir.
-  - Aday adımlar ve eksenler; her birinin hücre sayısı, eşiği ve bu etkiyi yakalama olasılığı (aracın tablosu).
-  - Seçilen: yakalama olasılığı %80'in üstünde kalan en ince adım ve eksen seçimi. Hiçbiri %80'e ulaşmıyorsa ızgaranın %80 güçle görebildiği en küçük yıllık net Sharpe ve 1,0'ı yakalama olasılığı yazılır; bu olasılık %50'nin altındaysa yukarıdaki durak.
-- **Ayak izi kontrolü (varsa):** Ne ölçülecek (oynaklık, hacim, uç hareket, spread), nerede (pencere, gün tipi), hangi sonuç neyi değiştirir (`dagilim.harita`). Teoride ancak burada önceden yazılmışsa ve getiriye dokunmuyorsa ön eleme sayılır; madencilikte keşif denemesidir. Yoksa "uygulanmaz" yaz.
-- **Veri kalitesi:** Kritik veri ikinci bir kaynakla doğrulandı mı? Seçilen sözleşme, ölçülen anlarda en likit sözleşmeyle aynı mı? Önce evren listesinin veri notları okunur. Girişime kopyalanan her enstrüman ve kilitli olmayan her dönem, kullanılsın kullanılmasın, ilk dokunuşta saat kayması, kesinti ve bozuk fiyat için denetlenir (getiriye bakmadan); sonuç denetlenen dönemle birlikte evren listesinin veri notlarına yazılır. Bozuk fiyat tanısı fiyatla orantılı (yüzde ya da bps) ve bar ile kotasyon karşılaştırılarak yapılır; aykırı satır sayısı raporlanır, ortalama uyum oranıyla yetinilmez. Bir işlemi ya da günü karar anından sonraki bilgiyle dışlayan temizlik kuralı yazılmaz (Metodoloji §4.1).
-- **Arama alanı daralırsa:** Ön eleme alanı şu büyüklüğün altına indirirse durup kullanıcıyla konuşulur:
-- **Sonuç:** Geçti ya da elendi. Elendiyse varsayımlarıyla birlikte karar günlüğüne yazılır.
+- **Beklenen brüt hareket ve maliyete oranı:** Makale rakamı yok (doğrudan sınayan hakemli çalışma bulunamadı). Ölçülebilen maliyet gidiş dönüş 2019'da 1,6, 2025'te 0,8 bp (D003). Ölçülemeyen kayma (gecikme, aynı anda girenler) maliyete konmaz, raporlanır.
+- **Üst sınır ve gereken hareket:** Üst sınır uydurulmaz. Net 1,0 için işlem başına net 16,5 bp (0,16 σ), brüt yaklaşık 17,5 bp. İzin verilen azami aşınma: uygulanmaz, makale yok. Teste girme kararı konseyden sonra kullanıcıyla verildi (29.12.2026).
+- **Karar testinin gücü:** Gerçek takvim, ağır kuyruklu gürültü ve tahmin edilen oynaklıkla simülasyon (D006): net 1,0 olan stratejinin geçme olasılığı 0,78, etkisizin 0,046. Formül 0,84 veriyordu; karar gücü 0,78'dir. Durma çizgisinin (0,50) üstünde.
+- **Kapasite tahmini:** Karar günlüğü, "Veri ve ön eleme" kaydı. Yılda en çok yaklaşık 7 milyon $; bize yeter, küçük nicel fonlar için cazip. Hızlı oyuncunun neden almadığı bilinmiyor.
+- **Etki biçimi varsayımı:** İşlem gününün oynaklığıyla orantılı, 10:01-15:30 arasına yayılmış.
+  - **Kör noktalar:** Yalnızca ret günlerinde olan etki (53 gün), yalnızca belli yıllarda olan etki, 10:00-10:01 arasında ya da 15:30'dan sonra gerçekleşen hareket.
+- **Gece ve hafta sonu taşıma:** Uygulanmaz, pozisyon aynı gün kapanır.
+- **Izgara adımı ve eksenlerin güç hesabı:** Uygulanmaz (teori).
+- **Ayak izi kontrolü:** Uygulanmaz.
+- **Veri kalitesi:** D001 ve D003 temiz. İkinci kaynak: 1 dakikalık kapanış ile kotasyon dosyasındaki son işlem %99,4 eşit.
+- **Arama alanı daralırsa:** Uygulanmaz (tek kural).
+- **Sonuç:** Geçti.
 
 ### 6. Test
 
-- **Ölçülecek şey:**
-- **Getiri birimi:** Tick mi, yüzde mi, oynaklığa bölünmüş mü? Örneklemdeki fiyat düzeyi aralığı ve yıllara göre σ yazılır; fiyat düzeyi örneklemde belirgin değişiyorsa birim gerekçesiyle seçilir (sabit tick'lik bir etki ya da eşik, fiyat katlandıkça başka bir şey ölçer). Maliyet tick cinsinden tutulur ve getiri birimine her işlemin kendi fiyatıyla (oynaklığa bölünmüşse karar anında bilinen σ ile) çevrilir; ön elemedeki maliyet/σ dönemlere göre yazılır.
-- **Karar anı ve dolum varsayımı:** Sinyal hangi bilgiyle, hangi anda üretiliyor; hangi fiyattan dolum varsayılıyor?
-- **Maliyet varsayımı:** Komisyon ve hedef pencerede ölçülen spread (gerçekçi kötü ucuyla); karar bununla verilir. Veriyle ölçülemeyen kayma maliyete konmaz; başabaş kayma (net ortalamayı sıfırlayan ek kayma) ve 0,5 kayması (net Sharpe'ı 0,5'e düşüren ek kayma; Sharpe örneklem içi ve holdout birlikte) raporlanır. GO olursa canlıdaki ilk kayma kontrolünün işlem sayısı burada yazılır.
-- **Karşılaştırma:** Teori ucunda negatif kontrol (etkinin olmaması gereken yer ve zaman). Madencilikte boş (null) dağılım (rastgele giriş ya da permütasyon). Kaydırma ya da blok permütasyonunda en küçük kaydırma sinyal ve tutma ufkundan uzun olur; kısa kaydırma sinyali kendi getirisine sızdırır ve testi gevşetir.
-- **Sentetik sınama (testlerin testi, Metodoloji §4.1):** Kenarsız ve kenarlı senaryolar; enjekte edilen etki, sentetik veride gerçekleşen Sharpe olarak ölçülür ve raporlanır (oynaklık değişkense hedeflenenden sapar ve güç yanlış görünür).
-- **Karar istatistiğinin sağlamlığı:** Ağır kuyruklu ya da varyansı değişen veride karar istatistiği neye duyarlı (birkaç oynak gün, birkaç büyük işlem)? Sağlam bir alternatif karar ölçütü mü olacak, yoksa yalnızca rapora mı yazılacak?
-- **Madencilikte keşif turları:** Her turun kendi gürültü ölçüsü (ör. karıştırılmış verideki tepe değerin %90'lık değeri), kaç karıştırmayla hesaplanacağı ve tepe eşiğe çok yakınsa ne olacağı. Keşfin tepesi gürültüdeyse doğrulamaya geçilmez.
-- **Deneme planı:** Her deneme rolüyle ve amacıyla (`test`, `kesif`, `mekanizma`, `on_eleme`, `veri_kalitesi`, `denetim`).
+- **Ölçülecek şey:** Büyük gece kırılım işlemlerinin (§2) 10:01 → 15:30 net getirisi.
+- **Getiri birimi:** Log getiri, giriş anında bilinen oynaklığa bölünmüş: önceki 20 işlem gününün 10:01-15:30 getirilerinin karekök ortalama karesi (bütün günler). Neden: yıllık σ 58 ile 138 bp arasında, NQ fiyatı 7.700'den 22.800'e çıktı; ham yüzdede sonucu birkaç oynak yıl belirler. Ham yüzde de raporlanır.
+- **Karar anı ve dolum varsayımı:** Karar 10:00'dan önceki son barla; dolum 10:01 barının açılışı, çıkış 15:30 barının açılışı.
+- **Maliyet varsayımı:** 2019'dan itibaren: her günün ilk 10 saniyedeki %90'lık spread'inin girişte ve çıkışta yarısı + 3,8 tick (MNQ, gidiş dönüş 1,90 $). 2016-2018: aynı yolla ölçülen spread + 1 tick (standart NQ ücreti, MNQ yoktu). 2010-2015: toplam 3 tick (spread 2, ücret 1; ölçüm yok). OOS'ta 5,1 tick'le duyarlılık satırı da yazılır. Başabaş kayma ve 0,5 kayması raporlanır.
+- **Karşılaştırma (rapor ve işaret, geçme şartı değil):**
+  1. Sakin gecelerden sonra aynı kural.
+  2. Büyük geceden sonra sınırın hiç geçilmediği günlerde ilk yarım saatin yönünde giriş (sıradan açılış momentumu).
+  İkisinden biri ana gruptan kötü değilse (ölçekli ortalama), taban geçilse bile GO'dan önce konsey toplanır: kazanç gece teorisinden gelmiyor olabilir.
+- **Teorinin öteki sınavları (rapor):** Gece büyüklüğü (üç grup, bütün kırılımlar): büyük grup küçükten kötüyse ciddi uyarı; düzgün sıra olmaması teoriyi öldürmez. Uzaklık (10:00 fiyatı ve 30 dakika ortalaması; ret ve kabul ayrı): iki ölçüde de artarsa güçlü kanıt, birinde artarsa aday, ikisinde de uzak yakından kötüyse iddia zayıflar. Ret ile kabul, alış ile satış, yıllar ve 10:00'da içeri dönen günler ayrı yazılır.
+- **Plato (rapor):** 10, 20, 40, 60 gece ve %40, 50, 60, 70'lik eşik. Kural 20 gece ve ortanca kalır; komşular benzer değilse uyarı. En iyi hücreye geçmek yeni versiyondur.
+- **Sentetik sınama:** D006. Etkisiz veride geçme 0,046; net 0,5'te 0,33; net 1,0'da 0,78 (gerçekleşen Sharpe 0,95); ters yönlü etki geçmiyor.
+- **Karar istatistiğinin sağlamlığı:** Oynaklığa bölmek oynak yılların ağırlığını azaltır. En iyi 5 işlem çıkarılmış ortalama ve dairesel permütasyon yalnızca rapor.
+- **Madencilikte keşif turları:** Uygulanmaz.
+- **Deneme planı:** Ana test (`test`); karşılaştırmalar, sınavlar ve plato (`mekanizma`, aday sayılmaz); sonra sırayla 2019 öncesi ve 2026 OOS testleri (`test`); GO'dan önce bağımsız yeniden hesap, No-Go'dan önce kod ve güç denetimi (`denetim`).
 
 ### 7. Karar ölçütleri
 
-Bu bölüm birlikte doldurulur.
-
-- **Deneme bütçesi:** Bir referanstır, kota değildir.
-- **Başarı ölçütü ve eşikler:** Arama genişliği, deneme sayısı ve evrendeki sıra dikkate alınarak. Sonraki süzgeçler (doğrulama, holdout, ileri test) ve hepsinden şans eseri geçme olasılığı. Aynı veriyi paylaşan süzgeçlerin olasılıkları çarpılmaz, birlikte simüle edilir (çarpım sahte geçişi küçük gösterir); yalnızca ayrı veriler (ör. örneklem içi ve holdout) çarpılır.
-  - Evren satırı: evrende teste giren girişim sayısı (k) ve GO sayısı; edge'siz stratejinin bütün süzgeçlerden geçme olasılığı p; beklenen sahte GO sayısı k × p ve en az bir sahte GO olasılığı 1 − (1 − p)^k. Teste girip GO almayan her 10 girişimde konsey toplanır (Metodoloji §4.3).
-  - Birden çok karar ölçütü varsa, ayrışırlarsa ne yapılacağı önceden yazılır. Ayrışma aynı türden ölçütler arasında kurulur (iki anlamlılık testi ya da iki eşik). Ölçütlerden biri yalnızca işaretse, anlamlı olmayan her pozitif sonuç ayrışma üretir.
-- **Karar testi:** Ön elemedeki güç hangi testle hesaplandıysa karar da onunla verilir (deneme sayısıyla yükselen eşik ya da en iyi adayın permütasyonu). DSR yalnızca raporlanır, karar vermez: daha sert olduğu için güç hesabının gördüğü bir etkiyi eler (5 adayda, 8 yılda, gerçek Sharpe 1,0 iken güç yaklaşık %69 yerine %49).
-- **DSR varsayımı (rapor için):** Tek test serisi varsa denemeler arası Sharpe varyansı hesaplanamaz; kullanılacak varsayım (ör. becerisiz deneme için 1/(T−1)) burada yazılır ve onaylanır.
-- **Holdout alt tabanı:** Anlamlılık değil, önceden yazılmış alt taban (ör. 2 yılda net Sharpe ≥ 0,5). Edge'i olmayan bir stratejinin ve gerçek Sharpe'ı 1,0 olan bir stratejinin bu tabanı geçme olasılığı. u > 1 ise taban değişmez, GO şartlıdır.
-- **Holdout iyi çıkarsa ne olacak:**
-- **Holdout kötü çıkarsa ne olacak:**
-- **Holdout'ta karşılaştırma bazı beklentiden saparsa ne olacak:** Ör. negatif kontrol sıfırdan belirgin ayrılırsa.
-- **Canlı, bırakma ve büyütme:** GO küçük hesapta canlıdır; ileri test canlı izlemenin kendisidir. Bırakma kuralı (net Sharpe 1,0'dan anlamlı biçimde kötü olmak; "henüz anlamlı değil" sebep değildir; kontrol anları ve bütün anlar için toplam yanlış bırakma olasılığı), büyütme kuralı (hangi kanıtla, hangi adımlarla) ve başlangıç büyüklüğü. İlk kayma kontrolü: kaç işlemde, dolum hangi kotasyonla karşılaştırılarak; ortalama kayma 0,5 kaymasını aşarsa durulur (kâra ve zarara bakılmaz). Prop düşüş limiti hesap riskidir, bırakma kuralı değildir. Holdout temiz değilse (u > 1) GO şartlıdır: büyütme yalnızca girişim açıldıktan sonra oluşan veriye bakar.
-- **Bırakma koşulu:** No-Go hangi durumda "etki yok", hangi durumda "güç yetmedi" diye yazılır? "Güç yetmedi"de %80 güçle dışlanan büyüklük birimiyle (net ya da brüt, hangi maliyetle) ve etki biçimiyle yazılır.
+- **Deneme bütçesi:** Ana test + en çok 2 versiyon (stop, en az uzaklık). Versiyonlar birbirine benzediği için eşik, bütün versiyonların en iyisi üzerinden ortak permütasyonla yükselir. Kural sabitlendikten sonra versiyon açmak birlikte karardır.
+- **Başarı ölçütü ve eşikler:** Geliştirmede ölçekli net getiri için z ≥ 1,645 (tek yönlü %5; net Sharpe yaklaşık 0,63). Gözlem sayısı etkin n.
+  - Bütün süzgeçlerden geçme olasılığı: etkisiz strateji 0,046 × 0,072 × 0,67 = %0,22; gerçek net 1,0 yaklaşık 0,78 × 0,93 × 0,91 = %66.
+  - Evren satırı: k = 1, GO 0; beklenen sahte GO 0,002; en az bir sahte GO olasılığı %0,2.
+- **Karar testi:** Yukarıdaki z testi. DSR ve ham yüzde sonucu yalnızca rapor.
+- **DSR varsayımı:** Tek denemede DSR = PSR(0); ek varsayım gerekmez.
+- **Holdout alt tabanı:** 2019 öncesi net Sharpe ≥ 0,50 (etkisiz %7, gerçek 1,0 %93 geçer). 2026 net Sharpe ≥ −0,50 (etkisiz %67, gerçek 1,0 %91 geçer).
+- **Holdout iyi çıkarsa:** Bağımsız yeniden hesap, sonra GO: küçük hesapta canlı.
+- **Holdout kötü çıkarsa:** 2019 öncesi tabanın altındaysa No-Go, 2026 açılmaz. "Etki sonradan doğdu" iddiası ancak bugünden sonra oluşan veriyle yeniden açılır. 2019 öncesi geçer, 2026 −0,50'nin altında kalırsa No-Go.
+- **Holdout'ta karşılaştırma bazı beklentiden saparsa:** Yukarıdaki iki karşılaştırmadan biri OOS'ta ana gruptan kötü değilse GO'dan önce konsey.
+- **Canlı, bırakma ve büyütme:** Başlangıç 1 MNQ. İlk 15 işlemde dolum, 10:01 ve 15:30'daki kotasyonla karşılaştırılır; ortalama kayma 0,5 kaymasını aşarsa durulur. Bırakma: 1. ve 2. yıl sonunda, net Sharpe 1,0'dan tek yönlü %5 düzeyinde kötüyse (toplam yanlış bırakma %8; etkisiz stratejiyi 2 yılda %46 yakalar). Büyütme adımları canlıdan önce birlikte yazılır.
+- **Bırakma koşulu (No-Go etiketi):** Geliştirme eşiği geçilmezse: net Sharpe 0,37'nin altındaysa "etki yok" (net 1,0 ve üstü %95 güvenle dışlanır), 0,37-0,63 arasındaysa "güç yetmedi" (%80 güçle görülebilen en küçük net Sharpe yaklaşık 1,0, yukarıdaki maliyet ve etki biçimiyle).
 
 ### 8. Onay
 
-- **Tarih:**
-- **Kullanıcı onayı:**
+- **Tarih:** (onay bekliyor)
+- **Kullanıcı onayı:** (onay bekliyor)
 
 ## Kayıtlar
 
