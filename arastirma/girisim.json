@@ -158,6 +158,29 @@
         ]
       },
       "zaman": "2026-12-29T09:42:05Z"
+    },
+    {
+      "kaynak": "1_Endeks_Vadelileri/NQ/tbbo_2016_2017/NQ_v0_tbbo_2016.dbn.zst",
+      "hedef_ad": "nq_tbbo_2016",
+      "zaman_sutunu": null,
+      "sembol_filtre": null,
+      "bas": null,
+      "naive_utc": false,
+      "is_cikti": {
+        "tbbo": {
+          "dosya": "nq_tbbo_2016.tbbo.parquet",
+          "satir": 886896
+        }
+      },
+      "yalniz_holdout": false,
+      "pencere": {
+        "bolge": "America/New_York",
+        "saatler": [
+          "09:59-10:05",
+          "15:28-15:34"
+        ]
+      },
+      "zaman": "2026-12-29T10:43:35Z"
     }
   ],
   "dilimler": {
