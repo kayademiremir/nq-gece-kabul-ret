@@ -191,6 +191,28 @@ Açılış: 2026-12-29T07:42:47Z · Tür: teori · Evrendeki sıra: 1
 - **Pencere platosu (rapor):** 10, 15, 20, 30, 45, 60 dakika. Her birinde en az yarısı dışarıda ve pencere sonunda dışarıda; giriş pencere sonundan bir dakika sonra, çıkış 15:30. Ana kural ve ikinci versiyon ayrı ayrı. 30 dakika tek başına çalışıp komşuları (20 ve 45) sıfır ya da altındaysa OOS açılmadan durulup konuşulur. Kural 30 dakika kalır. Sınır: spread yalnızca 10:01'de ölçüldü, öteki girişlerde o kullanılıyor; erken girişte gerçek maliyet daha yüksektir.
 - **5/3 penceresi (kullanıcının fikri):** İlk 5 dakikanın 3'ünü dışarıda geçirme, ek doğrulama olarak. Üçüncü ve son versiyon hakkı; kullanılıp kullanılmayacağına bu sonuçtan sonra, OOS'tan önce karar verilir.
 
+### 2026-12-29 · Denetim N001 ve düzeltilmiş ana test (D009, D011, D012, D013)
+
+- **Hüküm (Neon, kod denetimi):** D007 ön kayda göre doğru hesaplanmamış. 30 rastgele işlem günü ham veriden bağımsız hesapla birebir aynı; sorun ısınma döneminde.
+- **Hata 1 (kararı değiştiriyor):** Oynaklık, ilk 20 günü zaten kesilmiş tablodan hesaplanıyordu; bu yüzden ilk 40 gün işlemsiz kaldı ve 7 ile 12 Şubat 2019 işlemleri düştü.
+- **Hata 2 (etkisiz):** 25 roll gününün spread'i yıl ortalamasıyla dolduruluyordu, yani geleceğe bakıyordu. Önceki 60 günün ortalamasına çevrildi. Çıkış maliyeti de çıkış fiyatına bölünüyor.
+- **İki sonuç birlikte:**
+
+| | Hatalı (D007) | Düzeltilmiş (D012) |
+|---|---|---|
+| İşlem | 266 | 268 |
+| z (eşik 1,645) | 1,573 | **1,659** |
+| Net Sharpe | 0,60 | 0,63 |
+| Net ortalama / medyan | 8,2 / 11,9 bp | 8,6 / 12,1 bp |
+| En iyi 5 çıkınca | 1,4 bp | 1,9 bp |
+| 0,5 kayması | 1,4 bp | 1,8 bp |
+
+- **Hüküm: eşik geçildi (kıl payı).** Hata mı yeni seçim mi kararını ikinci ajan verdi: hata (Metodoloji §4.1). Deneme sayısı değişmedi.
+- **Çekince:** Ön kayıt §4 "ilk 20 gün" derken, aynı cümlede hatalı kodun sayısını da taşıyordu ("268 işlemden 2'si düşer, 266 kalır"). Neon bunu yanlış atıf saydı. Düzeltme lehimize ve sonuç yalnızca iki işleme bağlı; kanıtın gücü iki hâlde de aynıdır (p yaklaşık 0,058 ve 0,049).
+- **Neon'un "yeni seçim" dedikleri uygulanmadı:** Yarım gün gecelerini 20 gecelik eşiğe katmak z'yi 1,81'e çıkarırdı. Sonuç görüldükten sonra yapılırsa yeni versiyon olur; kural değişmedi.
+- **Güç (düzeltilmiş):** net 1,0'da 0,789; etkisizde 0,057 (simülasyon hatası ±0,006).
+- **Karşılaştırma ve sınavlar:** D008'deki tablo ile aynı resim; büyük değişen satır yok.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
