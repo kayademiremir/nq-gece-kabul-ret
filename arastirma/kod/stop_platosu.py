@@ -42,12 +42,14 @@ def cikis_oynaklik(o, h, l, giris, yon, s, tick=A.TICK):
     return (min(sev, o[i]) if yon == 1 else max(sev, o[i])), i
 
 
-def cikis_tutunma(c, sonraki, giris, yon, s, w):
+def cikis_tutunma(c, sonraki, giris, yon, s, w, tam=False):
     """Girişten sonraki son w dakikanın en az yarısı seviyenin ötesinde ve son kapanış ötede:
-    sonraki barın açılışında çık. s: seviyenin girişten log uzaklığı."""
+    sonraki barın açılışında çık. s: seviyenin girişten log uzaklığı. tam: ilk bakış w kapanış dolunca (D032)."""
     ic = np.nan_to_num(np.log(c / giris) * yon, nan=0.0) <= -s
     k = np.cumsum(ic); q = k.copy(); q[w:] -= k[:-w]
     v = (q * 2 >= w) & ic
+    if tam:
+        v[:w - 1] = False
     if not v.any():
         return np.nan, -1
     i = int(v.argmax())
