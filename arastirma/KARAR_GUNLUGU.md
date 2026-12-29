@@ -503,6 +503,8 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Neon'un notları:** Erken çıkış spread'i için 15:30 ölçümünü kullanmak küçük bir ileri bilgi (yalnız maliyette, aleyhte); MNQ'nun kendi spread'i ölçülmedi, NQ'nunki kullanıldı; 2010-2018'de medyan işlem ekside; 2026'da en iyi 5 işlem çıkınca Sharpe 0,82.
 - **5/3 (kullanıcı, son karar):** Modele girmez, büyüklük ayarında da kullanılmaz.
 - **Kapsam (kullanıcı):** Canlı kurulum, risk ve hesap bu sohbetin işi değil. GO konseyi, büyütme ve bırakma sayıları orada, canlıdan önce yapılır (Metodoloji §5.7).
+- Denetim denemesi D051 açılmış 'oos_2019_oncesi' dilimi verisini okudu (2026-12-29T17:44:49Z); açılmış dönem kilitli değildir, deneme ve yeni bakış sayılmaz (Metodoloji §2, §4.1).
+- Denetim denemesi D051 açılmış holdout verisini okudu (2026-12-29T17:44:50Z); açılmış dönem kilitli değildir, deneme ve yeni bakış sayılmaz (Metodoloji §2, §4.1).
 
 ## Konsey
 
