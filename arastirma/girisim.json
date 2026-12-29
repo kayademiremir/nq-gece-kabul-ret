@@ -4,6 +4,12 @@
   "sira": 1,
   "tur": "teori",
   "acilis": "2026-12-29T07:42:47Z",
-  "holdout": null,
+  "holdout": {
+    "baslangic": "2026-01-01T00:00:00Z",
+    "bitis": "2026-10-17T00:00:00Z",
+    "tanim": "2026-12-29T08:24:06Z",
+    "acilislar": [],
+    "ortusme": null
+  },
   "veri": []
 }
