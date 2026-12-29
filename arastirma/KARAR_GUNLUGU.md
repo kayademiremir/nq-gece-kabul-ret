@@ -132,3 +132,19 @@ Bu bölüm birlikte doldurulur.
 - **Chen (2012, IREF):** Tayvan endeks vadelisi, 2001-2006. Açılışın ilk 10 dakikasının yönü kapanışa kadar **sürüyor**, maliyetten sonra da kârlı deniyor. Açılış penceresinin yön taşıdığı fikriyle uyumlu.
 - Makale rakamı üst sınır olarak kullanılamıyor: ön eleme "makale yoksa" yoluyla yapılacak (gereken brüt hareket hesaplanır).
 - Örneklem içi dilim 'oos_2019_oncesi' kilitlendi (2026-12-29T08:24:06Z): 2010-06-06T00:00:00Z → 2019-01-01T00:00:00Z.
+
+### 2026-12-29 · Veri ve ön eleme (D001, D002; sinyale göre getiri hesaplanmadı)
+
+- **Dönemler kilitlendi:** 2019 öncesi kilitli dilim (`oos_2019_oncesi`), 2026-01-01 → 2026-10-17 holdout. u = 1.
+- **Veri işleme seçimleri:** Vade, önceki seansların hacmiyle seçilir (`roll.hacim_kurali`, seans başı 18:00 NY). Bir günün bütün fiyatları, önceki günün 16:01'i dahil, o günün vadesinden okunur; roll farkı getiriye girmez. Eksik dakikada son kapanış taşınır. Gece hareketi log getiridir. İlk 20 gün eşik oluşana kadar dışarıda.
+- **Gün durumu:** Veriden çıkarıldı; 2020-2025'te NYSE resmî listesiyle 1.566 günün hepsinde aynı. 2019'un resmî listesi çekirdekte yok (ICE sitesi otomatik erişime kapalı); ana testten önce resmî kaynaktan tamamlanacak.
+- **Gün sayıları (1.724 gün, 6,87 yıl):** büyük gece 215 kabul, 53 ret (yılda 3-15), 587 işlemsiz. Sakin gece 145 kabul, 109 ret. Büyük gecede 15 dakikayı dışarıda geçirip 10:00'da içeri dönen 42 gün.
+- **Ret günleri:** 10:00'a kadar gece hareketinin geri verilen payı medyan %57; %19'unda tamamı geri verilmiş.
+- **Gece hacmi (NQ, ABD seansına oran, medyan):** Asya %9, Avrupa %17; saat başına ABD, Asya'nın 15 katı.
+- **Gereken hareket:** yılda 39 işlem, büyük gecelerde 10:01-15:30 σ 103 bp. Net Sharpe 1,0 için işlem başına net 16,5 bp (0,16 σ), 0,5 için 8,2 bp. Makale rakamı yok; teste girme kararı birlikte.
+- **Maliyet (geçici):** 1 tick 2019'da 0,32 bp, 2025'te 0,11 bp. Gidiş dönüş 5-10 tick bile çoğu yıl 1-2 bp eder, gereken hareketin yanında küçük. Resmî ücret tarifesi ve spread ölçümü eksik: araç `tbbo_2018_2026_zip` içindeki günlük parquet dosyalarını kopyalayamıyor.
+- **Güç:** gerçek net Sharpe 1,0'ı görme olasılığı 1 adayda 0,84, 2 adayda 0,75, 4 adayda 0,65 (Bonferroni; benzer versiyonlarda daha yüksek). %80 güçle görülebilen en küçük net Sharpe 0,95. Durma çizgisinin (0,50) üstünde.
+- **Etki biçimi varsayımı:** 10:01-15:30 arasına yayılmış, işlemler arasında bağımsız.
+- **Alt sınavların gücü:** ret ile kabul farkı ancak yaklaşık 39 bp ise %80 güçle görülür; büyük ile sakin gece farkı 22 bp ise. İkisi de tek başına hüküm veremez.
+- **Kapasite ([Y01], Y = 1):** 2025'te 10:01-10:05 medyan hacim 8.557 kontrat (3,9 milyar $). Sharpe 1,0 düzeyindeki bir etkiden yılda en çok yaklaşık 7 milyon $, 0,5 düzeyinde 0,9 milyon $ çıkar. Bizim büyüklüğümüze yeter. Büyük fon için küçük, küçük nicel fonlar için ilgi çekici: "neden bitirmediler" sorusu açık kalıyor.
+- **Kontrol:** Günlük tablo 150 rastgele günde düz dilimlemeyle yeniden hesaplandı, fark 0 (`kod/on_eleme_kontrol.py`).
