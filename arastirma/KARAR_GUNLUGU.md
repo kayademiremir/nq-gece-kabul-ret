@@ -241,6 +241,22 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Yeni uyarı:** Atılan yakın grup yalnızca 30 dakikada zararda (ölçekli −0,16 ± 0,13). 10-20 dakikada sıfır civarında, 45-60 dakikada atılanlar kalanlardan daha çok kazandırmış (net bp). "Uzaklaştıkça güçlenir" iddiası öteki pencerelerde doğrulanmıyor. Uzaklık şartının 30 dakikadaki katkısının bir kısmı şans olabilir.
 - **Kural değişmedi:** Ek 2 geçerli, OOS'a versiyon 2 gider.
 
+### 2026-12-29 · Kısa pencerelerde uzaklık: D016 yorumunun düzeltilmesi (D017, rapor)
+
+- **Neden:** Kullanıcı kısa pencerelerdeki uzaklık sonucunun yanlış olduğundan şüphelendi.
+- **Kod:** 7 pencereden rastgele 175 işlem (yön, giriş, çıkış, uzaklık) ham veriden ayrı bir yolla hesaplandı, fark 0.
+- **Yorum yanlıştı:** D016'daki "uzaklık öteki pencerelerde doğrulanmıyor" cümlesi geri alındı. Tek kesime (yakın üçte biri at) bakılmıştı; bu kesim uzak ile orta grubu karıştırıyor. Üç gruba ayırınca (ölçekli ortalama, son fiyat, standart hata 0,12-0,16):
+
+| Pencere | 5 | 10 | 15 | 20 | 30 | 45 | 60 | ortalama |
+|---|---|---|---|---|---|---|---|---|
+| Yakın | 0,05 | −0,02 | −0,10 | 0,02 | −0,17 | −0,07 | 0,21 | −0,01 |
+| Orta | −0,15 | 0,12 | 0,06 | −0,07 | 0,15 | −0,06 | −0,13 | −0,01 |
+| Uzak | 0,29 | 0,14 | 0,19 | 0,30 | 0,37 | 0,32 | 0,20 | 0,26 |
+
+- **Okuma:** Uzak grup yedi pencerenin yedisinde artıda, altısında en iyi. Pencere ortalamasıyla ölçülünce de yedisinde artıda, altısında en iyi. Etki düzgün artmıyor: yakın ve orta grup sıfır civarında, kazanç uzak üçte birde. Pencereler büyük ölçüde aynı günleri paylaşıyor; yedi bağımsız kanıt değildir.
+- **Versiyon 2 için anlamı:** Versiyon 2 uzak ve orta grubu birlikte alıyor. 30 dakikadaki tepe, orta grubun yalnızca orada belirgin artıda olmasından geliyor; bu kısım şans olabilir.
+- **Açık karar:** OOS'a versiyon 2 mi, yoksa son versiyon hakkıyla yalnızca uzak üçte bir mi (30 dakikada 94 işlem, net Sharpe 1,01; D015 kesim tablosu) gidecek? Birlikte verilecek; OOS açılmadı.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
