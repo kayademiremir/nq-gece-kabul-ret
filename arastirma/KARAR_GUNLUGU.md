@@ -316,7 +316,7 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 
 - **Okuma:** Oynaklık stopları düşüşte de iyi değil. Dokuz teori çıkışının yedisi tipik düşüşü küçültüyor, ama çoğu kazancı da azaltıyor: dokuzunun ortalama kazanç/düşüş oranı 0,62, stopsuzla aynı. 1 MNQ'nun altına inilemediği için düşüşü küçültmenin yine de değeri var.
 - **Belirsizlik:** Düşüş farkının %90 aralığı sıfırı içeriyor: geçilen sınır 10 dakika −3.212 ile +783 $, öbür uç 10 dakika −1.784 ile +369 $. İkisi de 16 aday içinden sonradan öne çıktı.
-- **Öneri (kullanıcı onayı bekliyor):** Karar kuralı stopsuz kalır. 2010-2018'de tek bir risk çıkışı, geçilen sınır 10 dakika, düşüş ölçüsüyle sınanır. Tipik düşüşü en az %10 küçültür ve net Sharpe'ı en çok 0,10 düşürürse canlı kurala eklenir. Komşularıyla ortalandığında da düşüşü en çok küçülten nokta budur.
+- **Karar (kullanıcı, 2026-12-29):** Karar kuralı stopsuz kalır. 2010-2018'de tek bir risk çıkışı, geçilen sınır 10 dakika, düşüş ölçüsüyle sınanır. Tipik düşüşü en az %10 küçültür ve net Sharpe'ı en çok 0,10 düşürürse canlı kurala eklenir. Komşularıyla ortalandığında da düşüşü en çok küçülten nokta budur. 5/3 işlemleri stopsuz ve bu çıkışla ayrı satırda izlenir, hükme girmez.
 
 ## Konsey
 
