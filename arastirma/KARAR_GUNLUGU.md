@@ -103,8 +103,8 @@ Açılış: 2026-12-29T07:42:47Z · Tür: teori · Evrendeki sıra: 1
 
 ### 8. Onay
 
-- **Tarih:** (onay bekliyor)
-- **Kullanıcı onayı:** (onay bekliyor)
+- **Tarih:** 2026-12-29
+- **Kullanıcı onayı:** Verildi, ana testten önce (sohbette: "okey onayliyorum").
 
 ## Kayıtlar
 
