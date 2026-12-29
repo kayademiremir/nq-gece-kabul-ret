@@ -1,6 +1,7 @@
 """2010-06 -> 2018-12 sınavı (ön kayıt eki 4). Dilim yalnızca kullanıcı onayıyla açılır.
 
 oos1.py sema <deneme>                 kilitli dosyalar okunabiliyor mu? Araç kilitli satırları keser, boş tablo döner
+oos1.py cikisli <mek>                 çıkışlı kural, iki dönem ayrı ve birlikte (rapor)
 oos1.py kuru <deneme>                 2019-2025'te aynı kod: eski sonuçlarla birebir aynı mı?
 oos1.py vade <deneme>                 2010-2015 yolu (üretilen vade, sabit maliyet) 2019-2025'te
 oos1.py bozuk <deneme>                2019-2025'ten gün, bar ve kotasyon silinir: kod çöküyor mu, öteki günler değişiyor mu?
@@ -264,6 +265,31 @@ def bozuk(no: str) -> None:
     print("rapor çökmeden bitti; işlem sayısı", r["k"]["n"])
 
 
+def cikisli(no: str) -> None:
+    """Çıkışlı kural (sınır 10 dk): iki dönem ayrı ve birlikte. Yalnızca rapor; yeni varyant yok."""
+    parca = {}
+    for ad, donem, bas, bit, uc, sb in (("2010-2018", "oos1", BAS, BIT, 1.0, 2016), ("2019-2025", "kuru", "2019-01-02", "2025-12-31", A.UCRET_TICK, None)):
+        import contextlib, io
+        with contextlib.redirect_stdout(io.StringIO()):
+            b, d, f = girdi(*yukle(no, donem), bas, bit, lambda y, u=uc: u, sabit_once=sb)
+        m = d["esik"].notna(); yil = m.sum() / A.GUN_YIL
+        e = m & d["buyuk"] & (d["yon"] != 0) & (V.uzaklik(d) >= V.SINIR) & f["sigma"].notna() & f["giris"].notna()
+        net, x, ic, er = cikis_ekle(b, d[e], f[e])
+        parca[ad] = (net, x, ic, er, f.loc[e, "sigma"], yil)
+    parca["birlikte"] = tuple(pd.concat([parca[a][i] for a in ("2010-2018", "2019-2025")]) for i in range(5)) + (sum(parca[a][5] for a in ("2010-2018", "2019-2025")),)
+    for ad, (net, x, ic, er, sg, yil) in parca.items():
+        dd = tipik_dusus(net, ic); fark = x[CIKIS] - x[S.YOK]
+        print(f"\n=== {ad}: {len(net)} işlem, {yil:.2f} yıl")
+        for a in (S.YOK, CIKIS):
+            k = A.karar(x[a], yil); t = pd.DataFrame({"net": net[a], "sigma": sg})
+            print(f"{a}: Sharpe {k['sharpe_etkin']:.2f} (etkin n {k['etkin_n']}), z {k['z']:.2f}, net {net[a].mean() * 1e4:.1f} bp, medyan {net[a].median() * 1e4:.1f}, en iyi 5 çıkınca {net[a].sort_values().iloc[:-5].mean() * 1e4:.1f}, "
+                  f"isabet {(net[a] > 0).mean():.2f}, 0,5 kayması {A.ek_kayma(t, yil, .5):.1f} bp, başabaş {A.ek_kayma(t, yil, 0.):.1f} bp, tipik düşüş %{dd[a] * 100:.1f}, en kötü gün (gün içi) %{ic[a].min() * 100:.1f}")
+        g = er[CIKIS]
+        print(f"çıkışın farkı {fark.mean():+.3f} ± {fark.std(ddof=1) / np.sqrt(len(fark)):.3f} sigma | erken kapanan {int(g.sum())}: kapatılmasa {net[S.YOK][g].mean() * 1e4:.0f} bp, kapatılınca {net[CIKIS][g].mean() * 1e4:.0f} bp")
+        if ad == "birlikte":
+            yl = np.array([i.year for i in net.index]); print("yıllık toplam net %, çıkışlı:", (net[CIKIS].groupby(yl).sum() * 100).round(1).to_dict())
+
+
 def kuru(no: str) -> None:
     ham, tan, kot = yukle(no, "kuru")
     b, tam, f = girdi(ham, tan, kot, "2019-01-02", "2025-12-31", lambda y: A.UCRET_TICK)
@@ -304,6 +330,8 @@ if __name__ == "__main__":
         kuru(no)
     elif kip == "vade":
         vade_provasi(no)
+    elif kip == "cikisli":
+        cikisli(no)
     elif kip == "bozuk":
         bozuk(no)
     elif kip == "kalite":
