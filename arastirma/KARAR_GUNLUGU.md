@@ -273,13 +273,24 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Düzeltilen hatalar (Claude):** (1) Birleşik stop için verilen Sharpe'lar yalnızca öbür uca aitti; D020'de hesaplandı. (2) "Geliştirmede Sharpe 1,0'ın altına düşerse stop konmaz" ölçütü geri alındı: 0,13'lük fark gürültünün içinde ve sonuca bakarak seçimdir. Stop konacaksa sonuca bakılmadan konur. (3) "Risk pozisyon büyüklüğüyle yönetilir" 1 MNQ'da uygulanamaz. (4) Soruda en kötü gün −2,2σ yazıldı; o en büyük yüzde zarardı (kapanışta), σ ile en kötüsü −3,5σ (2021-02-23).
 - **Düzeltilen hatalar (Neon):** Orta grup yalnızca 30 dakikada değil 10 ve 15 dakikada da artıda. Kitap notu ortalamaya dönüşten alınmış, "momentumda stop doğaldır" cümlesi atlanmış. Canlı stopun seviyesi açık bırakılmış; OOS'tan önce yazılmalı. 2015 ve 2018'deki bilinen şok günleri kilitli dönemde, gerekçe olamaz.
 
-### 2026-12-29 · Stop platosu ve "ortanın ötesinde tutunma" çıkışı (D021; öneri, kullanıcı onayı bekliyor)
+### 2026-12-29 · Stop platosu ve "ortanın ötesinde tutunma" çıkışı (D021; kullanıcı 2026-12-29'da onayladı)
 
 - **Neden:** Kullanıcı iki şey önerdi: (1) geliştirmede stop platosu yapıp seçileni OOS'ta sınamak; (2) fiyat gecenin ortasının ötesinde bir süre kalırsa çıkmak. İkinci birleşim D019'da hesaplanmamıştı.
 - **Yöntem:** Uydurma yollar, 186'şar işlemlik 400 deneme; gerçek sonuca bakılmadı. Dört dünya: A etki her gün aynı; B işlemlerin %30'u, C %40'ı ters; D her gün aynı ve savrulmanın bir kısmı geri alınıyor. Dünyalar varsayımdır.
 - **Önceki görüş değişti:** "Plato seçimi işe yaramaz" beklentisi yanlış çıktı. Stopsuz seçeneği de adaysa ve komşularıyla ortalanan en iyi nokta en az +0,10 Sharpe öndeyse seçmek, A'da −0,02, D'de −0,01, B'de +0,06, C'de +0,31 net Sharpe getiriyor. Bütün adaylardan tek en iyiyi seçmek daha kötü (A −0,07, D −0,06).
 - **Orta ve 30 dakika çıkışı:** Vurulma %20-25; A −0,10, D −0,23, B +0,08, C +0,23. Hangi dünyada olduğumuz bilinmeden doğrudan konmaz, platoda aday olur.
 - **Önerilen kural:** Oynaklık stopu 1 / 1,25 / 1,5 / 1,75 / 2 / 2,5 / 3σ; teori çıkışı {geçilen sınır, gecenin ortası, öbür uç} × {son 10, 30, 60 dakikanın en az yarısı ötede ve fiyat hâlâ ötede}. Seçim yukarıdaki gibi. Seçilen kural bütün adayları sayan ortak eşiği de geçmeli. OOS hükmü seçilen kuralla verilir, stopsuz hâli yanında raporlanır. Hiçbiri +0,10'u geçmezse kural stopsuz kalır, canlıya 2,5σ felaket stopu yazılır. Son versiyon hakkı kullanılır.
+
+### 2026-12-29 · Ön kayıt eki 3: stop platosu (çalıştırılmadan önce)
+
+- **Karar (kullanıcı):** Stop platosu şimdi 2019-2025 verisinde çalışır. 5/3 kâğıt üzerinde izlenir, 2010-2018'den sonra konuşulur. "En çok 2 versiyon" sınırı kendi koyduğumuz sınırdır; 5/3 o zaman birlikte kararla eklenebilir, eşiğe katılır.
+- **Adaylar ve seçim:** D021 kaydındaki 16 çıkış ve +0,10 kuralı. "Komşular" oynaklık stopunda sıradaki iki değer (3σ'nın komşusu stopsuz), teori çıkışında aynı süredeki komşu seviye ve aynı seviyedeki komşu süre. Karşılaştırma yıllık net ölçekli Sharpe ile.
+- **Oynaklık stopu:** 10:01 girişinden k × σ (log) uzakta, tick'e uzak yöne yuvarlanmış bekleyen emir. Dakikalık en düşük ya da en yüksek değerse seviyeden dolar; bar seviyenin ötesinde açılmışsa açılıştan.
+- **Teori çıkışı:** Yalnızca girişten sonraki dakikaların kapanışı sayılır; koşul sağlanınca sonraki barın açılışında çıkılır. Boş dakikada fiyat son kapanışta kalır. Gecenin ortası, tepe ile dibin geometrik ortasıdır.
+- **Maliyet:** Erken çıkışta spread, 10:01 ve 15:30 ölçümlerinin büyüğü (gün içi spread ölçülmedi). Stop kayması kapıya girmez; erken çıkışa 2 tick eklenmiş Sharpe raporlanır.
+- **Ortak eşik:** Ana kural, versiyon 2 ve 16 çıkış birlikte, 18 aday. İşlem yönü rastgele seçilir, karşı yönün stoplu sonucu aynı uzaklıklarla yeniden hesaplanır, brüt getiriyle, 10.000 tekrar, %95.
+- **Sonuçtan bağımsız:** Seçim çıkmazsa kural stopsuz kalır ve canlıya 2,5σ felaket stopu yazılır. Teori çıkışı seçilirse canlıda yanında aynı 2,5σ felaket stopu durur.
+- **Kod:** `kod/stop_platosu.py`; ayrı yazılmış düz döngüyle 4.000 uydurma günde uyuşmayan 0.
 
 ## Konsey
 
