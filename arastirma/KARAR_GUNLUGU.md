@@ -487,3 +487,15 @@ Bu bölüm birlikte doldurulur.
 >   - [TARAMA_GUNLUGU.md](file:///home/kaya/Desktop/Trade/Kaynaklar/TARAMA_GUNLUGU.md) (T015 ve T016 bölümleri)
 
 _Görüşler birleştirilmez: iki Tur 1 önerisi kullanıcıya yan yana, ayrılıklar seçenek olarak gelir. Bulunan hatalar düzeltilir; tercih ve karar kullanıcınındır. İki modelin anlaşması kanıt sayılmaz._
+
+### 2026-12-29 · Konsey K001 ve kontrolleri (D004; getiri hesaplanmadı)
+
+- **Kayıt:** `KONSEY.jsonl` K001, iki tur. Claude `Claude Opus 5.6`, Neon `gemini-4-neon-high`. İki görüş de tek ana denemeyle teste girilmesini öneriyor, ikisinin de beklentisi düşük. En zayıf halkada (10:00'dan sonra devam) birleşiyorlar; bu anlaşma kanıt değildir.
+- **Düzeltilen kod hatası (Neon buldu):** `gun_durumu` günün açık olup olmadığını o günün öğleden sonraki barlarından belirliyordu (ileriye bakma). Artık resmî NYSE takviminden okuyor. 2019-2025 tablosunda değişen satır 0.
+- **Açık kural (ön kayıtta yoktu, sonuçtan önce):** 10:01 ya da 15:30 barı yoksa o günün sonraki ilk barının açılışı kullanılır; 15:30'dan sonra bar da yoksa son bar. Gün dışlanmaz. 2019-2025'te böyle bir gün yok. 16:01 = 16:00 barının kapanışı; önceki gün yarım günse 13:00 barının kapanışı.
+- **Devre kesici:** 9, 12 ve 16 Mart 2020'de pencerede 13-14 dakika işlem yok. İşlem gören 16-17 dakikanın hepsi sınırın dışında; doldurma hiçbir sinyali değiştirmiyor.
+- **Ret günlerinin yapısı:** 53 ret gününün 34'ünde Avrupa (Londra 08:00 → 09:30) zaten gece yönünün tersine gidiyordu; kabulde 215'te 18. Ret çoğunlukla Avrupa'nın dönüşünün devamı. İşlem yönü kırılımın yönü olduğu için kural değişmiyor; "NY geceyi reddeder" yorumu zayıflıyor.
+- **Alış ve satış:** 156 alış, 112 satış. Sonuç yönlere göre ayrı raporlanacak (yükselen piyasa etkisi).
+- **Sıradan açılış momentumu karşılaştırması (yeni, kurala girmez):** İşlem günlerinde ilk yarım saatin yönü bizim yönümüzle tanım gereği aynı (%100); aynı günlerde kıyas bilgi vermez. Kıyas, büyük geceden sonra sınırın geçilmediği günlerde ilk yarım saatin yönünde girişle yapılır.
+- **10:01-15:30 oynaklığı (bp, 2019 → 2025):** 59, 124, 77, 138, 85, 77, 104.
+- **Ek süzgeç denemesi (sentetik):** "En iyi 5 işlem çıkarılınca ortalama pozitif" şartı ne gücü ne sahte geçişi değiştiriyor; yalnızca rapor.
