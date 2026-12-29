@@ -124,3 +124,10 @@ Bu bölüm birlikte doldurulur.
 - **Gece hacmi (E01 notu, Boyarchenko ve diğ. 2023, s. 2):** S&P 500 vadelisinde 18:00-02:00 hacmi ABD seansının 50-100'de biri (2009-2020).
 - **Halka etiketleri (güncel):** Asya'da ince hacim [M] (ES için; NQ'da ön elemede ölçülecek). Emirler saatlere yayılır [M] (hisse). Kalan parçalar fiyatı öngörülebilir biçimde iter: **[M] aleyhte** (Chordia), bilgili emirlerde kısmen lehte (van Kervel). Karar ilk yarım saatte görünür [Ç], elimizdeki kanıt aleyhte. Dışarıda tutunma bu kararı gösterir [Ç].
 - **Kilitli dönemle ilgili görülenler:** Kırılım çalışmalarının metinleri açılmadı, ama bazı başlıklar sonucunu söylüyor (Fetna 2026: vadelilerde açılış aralığı kırılımı maliyeti karşılamıyor). Neon'un özetinde Sodikov ve diğ. (2026) çalışmasından NQ 2009-2025 gece boşluğunun orta noktasına 11:00'e kadar dönme oranı görüldü; işlem kuralımızı sınamıyor. İkisi de kural commit'lendikten (5498941) sonra görüldü.
+
+### 2026-12-29 · Grant ve Chen: yalnızca özet
+
+- Tam metne ne Claude ne Neon ulaşabildi (`Kaynaklar/TARAMA_GUNLUGU.md` T016). İkisi de **yalnızca özet**: ipucu, [M] kanıtı ya da üst sınır değil.
+- **Grant, Wolf ve Yu (2005, JBF):** ABD endeks vadelisi, 1987-11 → 2002-09. Büyük açılış hareketinden sonra gün içi anlamlı **geri dönüş**, yukarı açılışlarda daha belirgin; alış-satış farkından sonra anlamlılık keskin azalıyor. Ret bacağıyla uyumlu, kabul bacağının aleyhine.
+- **Chen (2012, IREF):** Tayvan endeks vadelisi, 2001-2006. Açılışın ilk 10 dakikasının yönü kapanışa kadar **sürüyor**, maliyetten sonra da kârlı deniyor. Açılış penceresinin yön taşıdığı fikriyle uyumlu.
+- Makale rakamı üst sınır olarak kullanılamıyor: ön eleme "makale yoksa" yoluyla yapılacak (gereken brüt hareket hesaplanır).
