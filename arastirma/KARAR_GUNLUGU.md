@@ -420,11 +420,17 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 
 ### 2026-12-29 · 2026 sınavının dönemi ve 5/3 onayı fikri (2026'ya bakılmadan önce)
 
-- **Dönem (kullanıcı):** 2026 sınavı 16 Ekim yerine 31 Aralık 2026'ya kadar uzatılır; neden daha çok işlem (yaklaşık 28 yerine 36). Eksik veriyi kullanıcı indirir: NQ 1 dakikalık 17 Ekim-31 Aralık, NQ TBBO 22 Eylül-31 Aralık. Veto aynı: net Sharpe < −0,50 ise No-Go. Yaklaşık 1 yılda edge'i olmayan strateji vetoyu %69, gerçek Sharpe'ı 1,0 olan %93 olasılıkla geçer.
+- **Dönem (kullanıcı):** 2026 sınavı 16 Ekim yerine 31 Aralık 2026'ya kadar uzatılır; neden daha çok işlem (yaklaşık 28 yerine 36). Eksik veriyi kullanıcı indirir: NQ 1 dakikalık 17 Ekim-31 Aralık (TBBO sonradan gereksiz bulundu, D039). Veto aynı: net Sharpe < −0,50 ise No-Go. Yaklaşık 1 yılda edge'i olmayan strateji vetoyu %69, gerçek Sharpe'ı 1,0 olan %93 olasılıkla geçer.
 - **Araç engeli:** Holdout bitişi, kopyalar varken değiştirilemiyor (`defter.holdout_tanimla`); ileri test dönemi de girişimin açılışından önce başlayamıyor. Atlatılmadı; kullanıcı Yönetim'e taşıyacak.
 - **5/3 onaylı işlemlere 1,5 kat giriş (kullanıcının fikri):** Şimdilik uygulanmaz (kullanıcı kabul etti). Kaba hesapla net Sharpe 2010-2018'de 0,98 → 1,06, 2019-2025'te 1,59 → 1,53.
 - **Önceden yazılan beklenti:** 5/3 onaylı ana işlemlerin ölçekli net ortalaması onaysızlardan yüksektir (tanım ek 7'deki gibi, sabit). Teori ve tanım 2026 görülmeden yazıldı; 2026 ve canlı işlemler bu fikir için temiz kanıttır, "sonuca bakıp yazıldı" sayılmaz. Büyüklük kararı kontrat sayısı buna izin verince, bu kanıtla birlikte konuşulur.
 - **Risk oranı, hesap ve bakiye:** 2026'dan sonra, canlıdan önce konuşulacak.
+
+### 2026-12-29 · 2026 kodunun provası ve kotasyon verisi (D039)
+
+- **TBBO indirilmez (kullanıcı: pahalı):** 22 Eylül 2026'dan sonra spread, son ölçülen 60 günün ortalamasıdır. Aynı boşluk 2025'te denendi: işlem başına en büyük fark 0,098 bp, Sharpe 0,764'e karşı 0,763. Yalnızca 1 dakikalık veri indirilecek.
+- **Prova:** `model.py prova26`, 2025'i holdout sayarak D035'in 2025 işlemlerini birebir verdi (31 işlem).
+- **2026 için not:** Tek yılda karşılaştırma işareti gürültülü; 2025'te tek başına yanıyor, yedi yılda yanmıyor. 2026'da işaretin nasıl okunacağı konseyden önce yazılacak.
 
 ## Konsey
 
