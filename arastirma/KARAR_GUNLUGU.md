@@ -383,6 +383,14 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Attığımız dilim (1/3 ile ortanca arası, 55 işlem):** ölçekli +0,49 ± 0,12, dört dilimin en iyisi; yedi yılın altısında artıda. Alt üçte bir −0,14 ± 0,09.
 - **Çekinceler:** (1) Teori geceyle birlikte artış bekler; en iyi dilimin ortada olması kısmen şans olabilir. (2) 2010-2018'de ortancanın altındaki gecelerin tamamı −0,029 ± 0,081 (D030, 172 işlem); bu dilim orada 2019-2025'teki kadar iyi olamaz. (3) 2010-2018 ortancalı kuralla bir kez görüldü; yeni kesim için temiz sınav değildir. Temiz kalan 2026 ve canlıdır.
 
+### 2026-12-29 · Ön kayıt eki 6: modelin 2019-2025'te bitirilmesi (5/3 çalıştırılmadan önce)
+
+- **İlke (kullanıcı):** Bütün seçimler 2019-2025'te yapılır; 2010-2018 ve 2026'ya göre ayar yapılmaz. Claude'un gece filtresini ve 5/3'ü 2010-2018 sonucuna göre alma önerisi bu ilkeye aykırıydı, geri çekildi.
+- **Gece filtresi:** Alt üçte bir atılır: |gece| / önceki 20 gecenin ortancası > 0,60. Kullanıcının baştan beklediği kesim; D033'te 1/4-5/12 arası düzlük.
+- **5/3 (kullanıcının anlattığı hâli):** Aynı gece filtresi; 30 dakikanın en az 15'i aynı sınırın dışında; ana işlem şartı (10:00'da dışarıda ve uzaklık ≥ 0,70) sağlanmıyor; ilk 5 dakikanın en az 3'ü ve 09:35 fiyatı aynı sınırın dışında, 5 dakikanın kendi uzaklığı ≥ 0,58. Giriş 10:01, çıkış gecenin öbür ucunda 10 dakika tutunma ya da 15:30. Tek çıkış denenir.
+- **Karar:** 2019-2025'te 5/3 eklenince net Sharpe yükselirse modele girer, yükselmezse girmez. Kazanç şansa bağlı olabilir; sınavı 2010-2018 yapar.
+- **Kod:** `kod/model.py`. Denetim satırı: ortanca ve 5/3'süz hâli D033'teki 186 işlem ve 1,15'i vermeli.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
