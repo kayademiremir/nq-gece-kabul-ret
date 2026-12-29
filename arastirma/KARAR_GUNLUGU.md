@@ -264,6 +264,15 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Sayım (kazanca bakılmadı):** Atılan 82 yakın işlemden 14'ü geri gelir (5 dakikanın kendi sınırı 0,58), yılda 2. 14'ün 11'inde fiyat 09:35'ten 10:00'a gerçekten geri çekilmiş. 0,70 sınırıyla 10 işlem.
 - **Ölçülebilirlik:** 14 işlemin ölçekli ortalamasının hatası yaklaşık ±0,31; versiyon 2'nin ortalaması 0,25. İyi de kötü de olsa ayırt edilemez.
 
+### 2026-12-29 · Stop: teoriye bağlı yerler ve konsey K002 (D019, D020; karar açık)
+
+- **Neden:** Kural stopsuz. Kullanıcı oynaklığa bağlı stopa teoriye bağlı bir varyasyon istedi; fikri gecenin öbür ucu.
+- **Ölçülen:** Yalnızca giriş anındaki uzaklıklar ve uydurma yollar; gerçek sonuca bakılmadı. Girişten medyan uzaklık: geçilen sınır 0,52σ, gecenin öbür ucu 1,48σ (%10-%90: 0,85-2,49; en çok 4,30). 186 işlemin hiçbirinde fiyat 10:01'de geçilen sınırın içinde değil.
+- **D020 (gürültü 1,17σ), net Sharpe; A: etki her gün aynı, B: işlemlerin %30'unda ters (varsayım):** stopsuz 1,06 / 1,03; öbür uç 1,01 / 1,07; öbür uç en çok 1,5σ 1,00 / 1,09; 2,5σ 1,06 / 1,04 (vurulma %2-3).
+- **Görüşler:** Claude: öbür uç, en çok 1,5σ, OOS'tan önce kurala. Neon: OOS'tan önce stop yok, felaket koruması canlı katmanda.
+- **Düzeltilen hatalar (Claude):** (1) Birleşik stop için verilen Sharpe'lar yalnızca öbür uca aitti; D020'de hesaplandı. (2) "Geliştirmede Sharpe 1,0'ın altına düşerse stop konmaz" ölçütü geri alındı: 0,13'lük fark gürültünün içinde ve sonuca bakarak seçimdir. Stop konacaksa sonuca bakılmadan konur. (3) "Risk pozisyon büyüklüğüyle yönetilir" 1 MNQ'da uygulanamaz. (4) Soruda en kötü gün −2,2σ yazıldı; o en büyük yüzde zarardı (kapanışta), σ ile en kötüsü −3,5σ (2021-02-23).
+- **Düzeltilen hatalar (Neon):** Orta grup yalnızca 30 dakikada değil 10 ve 15 dakikada da artıda. Kitap notu ortalamaya dönüşten alınmış, "momentumda stop doğaldır" cümlesi atlanmış. Canlı stopun seviyesi açık bırakılmış; OOS'tan önce yazılmalı. 2015 ve 2018'deki bilinen şok günleri kilitli dönemde, gerekçe olamaz.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
