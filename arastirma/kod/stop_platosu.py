@@ -45,7 +45,8 @@ def cikis_oynaklik(o, h, l, giris, yon, s, tick=A.TICK):
 def cikis_tutunma(c, sonraki, giris, yon, s, w, tam=False):
     """Girişten sonraki son w dakikanın en az yarısı seviyenin ötesinde ve son kapanış ötede:
     sonraki barın açılışında çık. s: seviyenin girişten log uzaklığı. tam: ilk bakış w kapanış dolunca (D032)."""
-    ic = np.nan_to_num(np.log(c / giris) * yon, nan=0.0) <= -s
+    # 1e-12: kapanış tam seviyedeyse yuvarlama yüzünden bazen içeride, bazen dışarıda sayılıyordu (denetim N002)
+    ic = np.nan_to_num(np.log(c / giris) * yon, nan=0.0) <= -s + 1e-12
     k = np.cumsum(ic); q = k.copy(); q[w:] -= k[:-w]
     v = (q * 2 >= w) & ic
     if tam:
