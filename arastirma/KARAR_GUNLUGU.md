@@ -375,6 +375,14 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **5/3 ile çelişki sık:** 10:00'da içeride olan 18 işlemin 16'sı 10:11'e kadar kapanıyor (tam 10 dakika beklenince 13'ü), 15:30'a kalan yok. Dışarıda olan 14 işlemden 15:30'a 1'i kalıyor. İki kural da aynı sınırı kullandığı için bu çıkışla 5/3 fiilen sınanamaz.
 - **Öneri (kullanıcıya soruldu):** 5/3 işlemleri "öbür uç, 10 dakika" çıkışıyla, iki dönemde bir kez sınanır; iki dönem birlikte Sharpe yükselirse eklenir. 2010-2018 için ikinci bakış olur.
 
+### 2026-12-29 · Gece büyüklüğü platosu, versiyon 2 ile (D033, 2019-2025; rapor)
+
+- **Neden:** Kullanıcı, gece filtresinin ortancada kaldığını, uzaklıktaki gibi platoyla incelenip alt üçte birin atılması gerektiğini söyledi. Ortanca geçici bir seçimdi; plato ana testte (D008, D013) çalıştı ama kesim kullanıcıyla konuşulmadı ve uzaklık şartından sonra tekrarlanmadı. D013'ün doz tablosu da alt üçte birin ekside, orta ve üst üçte birin yakın olduğunu gösteriyordu; Claude bunu öne çıkarmadı.
+- **Kesim:** |gece| / önceki 20 gecenin ortancası. Bütün gecelerde alt üçte bir sınırı 0,60 (kazanca bakılmadan).
+- **Sonuç (uzaklık şartıyla, net Sharpe, çıkışlı):** atılan pay 0, 1/6, 1/4, **1/3**, 5/12, 1/2 (kural), 7/12, 2/3, 3/4 → 1,32, 1,45, 1,63, **1,60**, 1,50, **1,15**, 1,18, 0,98, 0,69. İşlem 186'dan 241'e, yılda 27'den 35'e çıkar.
+- **Attığımız dilim (1/3 ile ortanca arası, 55 işlem):** ölçekli +0,49 ± 0,12, dört dilimin en iyisi; yedi yılın altısında artıda. Alt üçte bir −0,14 ± 0,09.
+- **Çekinceler:** (1) Teori geceyle birlikte artış bekler; en iyi dilimin ortada olması kısmen şans olabilir. (2) 2010-2018'de ortancanın altındaki gecelerin tamamı −0,029 ± 0,081 (D030, 172 işlem); bu dilim orada 2019-2025'teki kadar iyi olamaz. (3) 2010-2018 ortancalı kuralla bir kez görüldü; yeni kesim için temiz sınav değildir. Temiz kalan 2026 ve canlıdır.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
