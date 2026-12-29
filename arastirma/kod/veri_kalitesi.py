@@ -36,7 +36,10 @@ def yukle(deneme: str):
 
 
 def main(deneme: str) -> None:
-    ham, tan = yukle(deneme)
+    denetle(*yukle(deneme), "2019-01-02", "2025-12-31", 2020)
+
+
+def denetle(ham, tan, bas: str, bit: str, resmi_yil: int) -> None:
     b, vt = G.duz_barlar(ham, tan)
     print("satır", len(ham), "düz vade", len(b), "yinelenen (an, kontrat)", int(b.reset_index().duplicated([b.index.name or "index", "kontrat"]).sum()))
     akt = G.aktif_kontrat(b, vt)
@@ -46,13 +49,14 @@ def main(deneme: str) -> None:
 
     # Veriden çıkan gün durumu, resmî NYSE listesiyle (2020-2025)
     res = takvim.resmi_takvim_oku("NYSE").set_index("tarih")
-    is_gun = [g.date() for g in pd.bdate_range("2019-01-02", "2025-12-31")]
+    is_gun = [g.date() for g in pd.bdate_range(bas, bit)]
     vd = dur.reindex(is_gun).fillna("kapali")
     rs = pd.Series({g: {"kapali": "kapali", "erken_kapanis": "yarim"}[res.loc[g, "durum"]] if g in res.index else "acik" for g in is_gun})
-    son = [g for g in is_gun if g.year >= 2020]
+    son = [g for g in is_gun if g.year >= resmi_yil]
     fark = [(str(g), vd[g], rs[g]) for g in son if vd[g] != rs[g]]
-    print("2020-2025 gün:", len(son), "resmî listeyle uyuşmayan:", fark)
-    print("2019 veriden kapalı/yarım:", [(str(g), vd[g]) for g in is_gun if g.year == 2019 and vd[g] != "acik"])
+    print(f"{resmi_yil} sonrası gün:", len(son), "resmî listeyle uyuşmayan:", fark)
+    if resmi_yil > is_gun[0].year:
+        print("2019 veriden kapalı/yarım:", [(str(g), vd[g]) for g in is_gun if g.year == 2019 and vd[g] != "acik"])
 
     x = b[b["kontrat"].values == akt.reindex(b["seans"]).values].sort_index()
     y = x.index.tz_convert(G.NY)
@@ -79,8 +83,6 @@ def main(deneme: str) -> None:
               f"önceki 10 dk {p.loc[165:174].mean():.0f}; 04:00-04:09 {p.loc[240:249].mean():.0f}, 03:50-03:59 {p.loc[230:239].mean():.0f}")
 
     # Bozuk fiyat: aynı kontratta bir dakikalık sıçrayıp geri dönen kapanış ve bar içi uçlar (yüzde)
-    for k, z in x.groupby("kontrat"):
-        pass
     r = np.log(x["close"]).groupby(x["kontrat"]).diff()
     ters = r.groupby(x["kontrat"]).shift(-1)
     sic = (r.abs() > 0.005) & (ters.abs() > 0.005) & (np.sign(r) != np.sign(ters)) & ((r + ters).abs() < 0.001)

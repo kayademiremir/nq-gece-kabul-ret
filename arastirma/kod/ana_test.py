@@ -21,6 +21,7 @@ def getiriler(d: pd.DataFrame, f: pd.DataFrame, yon: pd.Series, ucret: float = U
     """yon != 0 olan günlerin brüt ve net getirisi: log, ve giriş anındaki sigma'ya bölünmüş."""
     m = (yon != 0) & f["sigma"].notna()
     f, y = f[m], yon[m]
+    ucret = f["ucret"] if "ucret" in f else ucret
     brut = y * np.log(f["cikis"] / f["giris"])
     mal = (f["sp_gir"] / 2 + ucret) * TICK / f["giris"] + f["sp_cik"] / 2 * TICK / f["cikis"]
     return pd.DataFrame({"yon": y, "brut": brut, "maliyet": mal, "net": brut - mal,

@@ -92,7 +92,7 @@ def getiri(fi, d, f, ters=False):
     b = np.log(p.div(f["giris"], axis=0)).mul(y, axis=0)
     gen = f[["sp_gir", "sp_cik"]].max(axis=1)
     sp = er.apply(lambda k: pd.Series(np.where(k, gen, f["sp_cik"]), index=k.index))
-    m = (sp / 2 * A.TICK / p).add((f["sp_gir"] / 2 + A.UCRET_TICK) * A.TICK / f["giris"], axis=0)
+    m = (sp / 2 * A.TICK / p).add((f["sp_gir"] / 2 + (f["ucret"] if "ucret" in f else A.UCRET_TICK)) * A.TICK / f["giris"], axis=0)
     return b, m, er
 
 
