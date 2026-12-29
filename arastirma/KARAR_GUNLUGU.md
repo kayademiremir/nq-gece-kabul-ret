@@ -148,3 +148,13 @@ Bu bölüm birlikte doldurulur.
 - **Alt sınavların gücü:** ret ile kabul farkı ancak yaklaşık 39 bp ise %80 güçle görülür; büyük ile sakin gece farkı 22 bp ise. İkisi de tek başına hüküm veremez.
 - **Kapasite ([Y01], Y = 1):** 2025'te 10:01-10:05 medyan hacim 8.557 kontrat (3,9 milyar $). Sharpe 1,0 düzeyindeki bir etkiden yılda en çok yaklaşık 7 milyon $, 0,5 düzeyinde 0,9 milyon $ çıkar. Bizim büyüklüğümüze yeter. Büyük fon için küçük, küçük nicel fonlar için ilgi çekici: "neden bitirmediler" sorusu açık kalıyor.
 - **Kontrol:** Günlük tablo 150 rastgele günde düz dilimlemeyle yeniden hesaplandı, fark 0 (`kod/on_eleme_kontrol.py`).
+
+### 2026-12-29 · Spread ve maliyet (D003; getiri hesaplanmadı)
+
+- **Veri:** `nq_tbbo_2018_2026` (araç düzeltmesi 950931a). 1.724 günün hepsi var, bozuk kotasyon yok. Dakikanın son işlemi 1 dakikalık kapanışla %99,4 eşit; 1 bp'den uzak 14 dakika. 25 roll gününde TBBO'nun vadesi bizimkinden farklı, spread ölçümüne girmedi.
+- **NYSE takvimi:** Yönetim 2010-06 → 2019 ve 2026'yı ekledi (8a4f658). 2019 listesi veriden çıkan gün durumlarıyla aynı; yukarıdaki eksik kapandı.
+- **Spread (NQ, ilk 10 saniyenin gün medyanı, yıl ortalaması; tick):** 10:01 girişte 2019'da 1,0, 2025'te 2,7; 15:30 çıkışta 1,0 ve 2,0. Saat tam 10:00'da 2025 ortalaması 5,8 tick: 10:01 girişi maliyeti düşürüyor.
+- **Ücret:** MNQ borsa ücreti tek yön 0,35 $ (IBKR'nin CME tablosu; CME'nin kendi belgesi otomatik erişime kapalı). Her şey dahil gerçekçi kötü uç tek yön 0,95 $ (NinjaTrader ücretsiz plan 0,94 $), gidiş dönüş 1,90 $ = 3,8 tick.
+- **Ölçülebilen maliyet, gidiş dönüş:** her işlemin kendi gününde ölçülen %90'lık spread'in girişte ve çıkışta yarısı + 3,8 tick. Ortalama 2019'da 5,1 tick (1,6 bp), 2025'te 7,0 tick (0,8 bp). Gereken net 16,5 bp'nin %5-10'u; gereken brüt yaklaşık 17,5 bp.
+- **Vekil:** MNQ'nun kendi kotasyonu elimizde yok, NQ'nunki kullanıldı. MNQ daha genişse maliyet biraz artar; canlıda ölçülür.
+- **Eksik:** 2010-2015 için TBBO yok. O dönemin spread varsayımı eşiklerle birlikte, OOS açılmadan yazılacak.
