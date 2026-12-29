@@ -1429,6 +1429,200 @@ _Görüşler birleştirilmez: iki Tur 1 önerisi kullanıcıya yan yana, ayrıl�
 
 _Görüşler birleştirilmez: iki Tur 1 önerisi kullanıcıya yan yana, ayrılıklar seçenek olarak gelir. Bulunan hatalar düzeltilir; tercih ve karar kullanıcınındır. İki modelin anlaşması kanıt sayılmaz._
 
+### K004 · Tur 1 · 2026-12-29T16:41:37Z
+
+- **Asıl kayıt:** `KONSEY.jsonl` no 13 (istek) ve 14 (sonuç); bu blok türetilmiş görünümdür
+- **Sorulma:** bu kayıttaki 4. Tur 1; aynı soru (`sha256:655dd81c6c567767`) 1. kez · önceki Tur 1'ler: K001 (2026-12-29, “Girişim: 'Girisimler/ABD_Endeks/01_GeceKabulRet'. …”), K002 (2026-12-29, “NQ'da gün içi bir kuralımız var. Teori: belirgin b…”), K003 (2026-12-29, “Girişim 'Girisimler/ABD_Endeks/01_GeceKabulRet'. 2…”)
+- **Kullanıcı onayı:** kanca · §5.5 (holdout'a bakmak)
+- **Claude'un görüşü mühürlendi:** `Claude Opus 5.6` · `sha256:456730a62f77d1c9b6eab62e7e544ea10ada32207ebe0c356b480ea0dee0c7fc` (Trade dışında; Neon'a gösterilmedi, izin ayarında yasak; metni Tur 2'de yazılır)
+- **Neon:** Gemini `gemini-4-neon-high` (agy'nin bildirdiği model: `gemini-4-neon-high`) · agy 1.6.5 · plan modu, sandbox, izin kipi `request-review` · conversation_id `9ef8f3dc-96fb-4bf9-b584-2b561245a45c` · 445 sn
+- **Token kullanımı:** `{"input_tokens": 290231, "output_tokens": 62647, "thinking_tokens": 50731, "cache_read_tokens": 1247919, "total_tokens": 352878}`
+- **agy durumu:** `SUCCESS`
+- **Reddedilen eylemler:** yok
+- **Web (0):** yok
+- **Okuduğu yollar (29):** `read_file:Metodoloji.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/KARAR_GUNLUGU.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/DENEME_DEFTERI.jsonl`, `read_file:Girisimler/ABD_Endeks/GIRISIM_LISTESI.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/model.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/oos1.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/KARAR_GUNLUGU.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/KARAR_GUNLUGU.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/girisim.json`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/ana_test.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/gunler.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/maliyet.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/stop_platosu.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/versiyon2.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/stop_dusus.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/veri_kalitesi.py`, `read_file:cekirdek/veri.py`, `read_file:cekirdek/roll.py`, `read_file:cekirdek/zaman.py`, `read_file:cekirdek/takvim.py`, `read_file:cekirdek/istatistik.py`, `read_file:cekirdek/takvimler/NYSE.csv`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/KARAR_GUNLUGU.md`, `read_file:cekirdek/defter.py`, `read_file:Metodoloji.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/KARAR_GUNLUGU.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/oos1.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/oos1.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/model.py`
+- **İzin:** okuma kökü `.`; okuma yasağı: `Data's`, `.git`, `/home/kaya/.local/share/trade_konsey/muhur/abd_endeks_01_k004_claude.md`, 13 girişim `veri/` klasörü; her zaman yasak: write_file(*), command(*), mcp(*), execute_url(*); web: read_url(*) izinli, search_web kurala tabi değil; ikisi de kayıtlı
+
+**Soru metni:**
+
+> Girişim `Girisimler/ABD_Endeks/01_GeceKabulRet`. Son modeli 2026-01 → 2026-12-28'de bir kez sınayacağız. Kurallar `KARAR_GUNLUGU.md` "Ön kayıt eki 6, 7 ve 8"de, kod `kod/model.py` ve `kod/oos1.py`'de.
+>
+> 1) `model.py sinav26` ve çağırdığı kod ekte yazanı yapıyor mu? İleriye bakma, dönem sınırı, ısınma, vade ya da maliyet hatası var mı?
+> 2) Ek 8'de sonuç görüldükten sonra yoruma açık kalan bir yer var mı?
+> 3) 2010–2018'e iki kez bakıldı ve gece filtresi arada değişti. Bu, 2026'dan sonraki GO kararını nasıl etkilemeli?
+> 4) 2026 şimdi açılmalı mı, yoksa önce yapılması gereken bir şey var mı?
+>
+> Kural sabittir, yeni varyant önerme. 2026'da benzer bir kuralı sınayan çalışmaları ya da o dönemin sonucunu arama ve yazma.
+
+**Neon'un görüşü (Tur 1, Claude'un görüşünü görmeden; ham):**
+
+> **Özet görüş:** 2026 holdout'u **şimdi açılmamalıdır**; önce kodda Ek 8 ile çelişen 21 Eylül sonrası spread doldurma hatası, `kalite` denetiminin 2025 verisiyle seyreltilmesi ve 14 Ekim 2026 tarihli tanım dosyasının Aralık sonu yeni vade (`NQH8`) riski düzeltilmeli, ayrıca Ek 8'deki GO türü, canlı `0,5 kayması` dönemi ve 2010–2026 karşılaştırma tanımı kilitlenmelidir. 2010–2018 iki kez açıldığı ve arada gece filtresi değiştiği için o dilim artık temiz holdout değildir; 2026 (~1 yıl, `−0,50` vetosu) tek başına yalnızca çöküşü dışlar — bu yüzden 2026 geçerse çıkacak karar tam GO değil **Şartlı GO** olmalı, büyütme kuralı yalnızca girişim sonrası oluşan canlı veriye bakmalıdır.
+>
+> ---
+>
+> ## 1) `model.py sinav26` ve çağırdığı kod ekte yazanı yapıyor mu?
+>
+> ### A. Doğru çalışan ve Ek 6–8 ile uyumlu kısımlar (kanıt)
+>
+> - **İleriye bakma (lookahead):** Ana sinyal, oynaklık, roll ve çıkış hattında ileriye bakma bulunmadı.
+>   - Gün durumu resmî takvimden okunuyor ([gunler.py](kod/gunler.py#L41-L46), [NYSE.csv](file:///home/kaya/Desktop/Trade/cekirdek/takvimler/NYSE.csv#L181-L192)); 2026'nın 10 kapalı tatili ve 2 erken kapanışı (`2026-11-27`, `2026-12-24`) resmî kaynakla mevcut.
+>   - Aktif kontrat yalnızca önceki seansın hacmiyle seçiliyor ([roll.py](file:///home/kaya/Desktop/Trade/cekirdek/roll.py#L139-L174)).
+>   - `esik`, `tipik` ve `sigma` `.shift(1)` ile yalnızca önceki 20 ölçülen günden hesaplanıyor ([gunler.py](kod/gunler.py#L49-L53), [oos1.py](kod/oos1.py#L64-L69)).
+>   - Çıkış (`cikis_tutunma(..., 10, tam=True)`) girişten sonraki 10 kapanış dolmadan bakmıyor (en erken çıkış `10:11` açılışı; [model.py](kod/model.py#L51), [stop_platosu.py](kod/stop_platosu.py#L42-L53)).
+> - **Dönem sınırı ve ısınma:**
+>   - `yukle26`, `2025-08-01` UTC'den itibaren ısınma verisini yüklüyor ([model.py](kod/model.py#L87-L88)); `2025-08-05 → 2025-12-31` arasında ~102 açık gün olduğu için `2026-01-02` (Cuma, 2026'nın ilk işlem günü) itibarıyla 20 günlük `esik`/`tipik`/`sigma` ve 60 günlük spread tamamen ısınmış oluyor; 2026'da hiç gün kaybedilmiyor.
+>   - `2025-12-31` seansı `2026-01-01T00:00:00Z` öncesi bittiği, `2026-01-02` seansı `2026-01-01 23:00 UTC`'de başladığı için `is`/`holdout` sınırında bölünen seans yok.
+>   - İki 2026 OHLCV dosyasının sınırı (`2026-10-16` Cuma / `2026-10-17` Cumartesi; [girisim.json](girisim.json#L110-L120), [girisim.json](girisim.json#L196-L207)) hafta sonuna denk geliyor.
+>   - Holdout bitişi `2026-12-29T00:00:00Z` = `2026-12-28 19:00 EST` ([girisim.json](girisim.json#L9)); `2026-12-28` Pazartesi'nin `09:30–16:00 EST` seansı tam dahil ve `son = ham.index.max().tz_convert(G.NY).date()` = `2026-12-28` ([model.py](kod/model.py#L134)). `2026-12-28 18:00–18:59 EST` barları `2026-12-29` seansına düşse de `gun_durumu` `2026-12-28`'de bittiği için sonucu etkilemiyor.
+> - **Ücret ve temel kural:** MNQ ücreti `3,8` tick ([model.py](kod/model.py#L139), [ana_test.py](kod/ana_test.py#L16)), gece oranı `> 0,60`, uzaklık `≥ 0,70`, `5/3` hariç (`~hep["bes"]`), karar `sharpe_etkin >= -0,50` ([model.py](kod/model.py#L30), [model.py](kod/model.py#L96-L103)).
+>
+> ---
+>
+> ### B. Somut hatalar, Ek 8 ile uyumsuzluklar ve riskler
+>
+> 1. **Maliyet hatası — 21 Eylül sonrası spread doldurmada pencerenin 60 günden 1 tek güne daralması (Kanıt — Ek 8'e doğrudan aykırı):**
+>    - **Ek 8 ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L439)):** *"21 Eylül'den sonra spread son ölçülen 60 günün ortalaması (D039)."*
+>    - **Kod ([oos1.py](kod/oos1.py#L93-L95)):**
+>      ```python
+>      for k in ("sp_gir", "sp_cik"):
+>          son = f[k].dropna().rolling(60, min_periods=1).mean().reindex(f.index).ffill().shift(1)
+>          f[k] = f[k].fillna(f[k].rolling(60, min_periods=1).mean().shift(1)).fillna(son)
+>      ```
+>    - **Ne yapıyor:** 22 Eylül–28 Aralık 2026 arasında yaklaşık 66 açık işlem günü var ve hepsinde `f[k]` `NaN`. İlk `fillna` (`f[k].rolling(60, min_periods=1).mean().shift(1)`) takvim penceresi kaydıkça boş günleri de 60 günün içinde sayıyor:
+>      - 22 Eylül'de son 60 günün ortalamasını alıyor;
+>      - Kasım başında yalnızca ~30 günün ortalamasına düşüyor;
+>      - 17 Aralık civarında (60. boş günde) pencere içinde kalan **yalnızca 1 tek günün (21 Eylül)** spread'ini kullanıyor;
+>      - 18 Aralık'tan itibaren (61. boş gün) pencere tamamen `NaN` olunca `.fillna(son)` devreye girip aniden yeniden 60 günlük ortalamaya sıçrıyor.
+>    - `son` zaten tam olarak *"son ölçülen 60 günün ortalaması"* (ve `.shift(1)` ile ileriye bakmıyor). İlk `fillna` yüzünden 22 Eylül–17 Aralık arasında Ek 8'de yazan hesap yapılmıyor; 21 Eylül'ün olağandışı geniş/dar bir gün (veya roll günü) olması Aralık ortasındaki işlemleri tek bir güne bağlar. *(D039 provasında 2025'te farkın 0,098 bp çıkması bu hatayı gizlemiştir.)*
+>
+> 2. **Veri denetimi (`sinav26 kalite`) hatası — 2025'in 5 ayı 2026 durma ölçütlerini seyreltiyor (Kanıt):**
+>    - **Kod:** [model.py](kod/model.py#L138) `O.kalite_hesap(ham, tan, kot, "2025-08-04", str(son), 2025, 2025)` çağırıyor; [oos1.py](kod/oos1.py#L90-L92) ve [oos1.py](kod/oos1.py#L214-L243) tüm durma oranlarını `2025-08-04 → 2026-12-28` üzerinden hesaplıyor.
+>    - **Etki:**
+>      - `eksik gün ya da bar payı` (%1 sınırı): 2026'da ~246 açık gün varken 2025 Ağustos–Aralık'tan ~103 temiz gün paydaya giriyor (~349 gün). 2026'da tek başına 3 eksik gün (`%1,22 > %1`, **DUR** olmalı) seyreltilerek `%0,86 < %1` ile **devam** verir.
+>      - `kotasyonsuz gün payı` (%5 sınırı): 2026 Ocak–21 Eylül (~178 gün) yerine `2025-08-05 → 2026-09-21` (~281 gün) payda oluyor; 2026'da 12 kotasyonsuz gün (`%6,7 > %5`) `%4,3 < %5` görünür.
+>      - `bozuk kotasyon payı` (%0,1 sınırı) ve `09:30 hacim sıçraması` (`kış` Aralık 2025'i, `yaz` Ağustos 2025'i içine alıyor) aynı biçimde 2025 ile karışıyor.
+>    - Isınma için `girdi` `2025-08`'den çalışmalı, ama durma ölçütleri yalnızca `2026-01-01` sonrasından ölçülmelidir.
+>
+> 3. **Vade / tanım dosyası bitiş riski — `nq_tanim_2020` 14 Ekim 2026'da bitiyor (Kanıt + Bilinmeyen):**
+>    - **Kanıt:** `yukle26` ([model.py](kod/model.py#L85)) tanım olarak yalnızca `nq_tanim_2020.definition`'ı yüklüyor; bunun kaynağı `GLBX-20261014-CAEAN6FA8A.zip` ([girisim.json](girisim.json#L54)) yani **14 Ekim 2026** tarihli.
+>    - **Risk:** `NQZ6` 18 Aralık 2026'da (3. cuma) dolduktan sonra CME yeni 5. çeyrek kontrat olan **`NQH8`**'i (Mart 2028) listeler. `duz_barlar` → `roll.kontrat_ata` ([gunler.py](kod/gunler.py#L29-L30), [roll.py](file:///home/kaya/Desktop/Trade/cekirdek/roll.py#L79-L82)) yalnızca aktif vadedeki barları değil, `ham` içindeki **bütün düz sembolleri** eşler; `nq_1m_2026_ekim_aralik` içinde 18–28 Aralık arasında `NQH8` (veya 14 Ekim sonrası yeni açılmış herhangi bir vade) **tek bir bar bile** gördüyse `kontrat_ata` `ValueError: '...' vade tablosunda yok` hatasıyla çöker.
+>    - *(Önemli teknik uyarı: Bu riski çözmek için `oos1.vade_uret(2026, 2028)` doğrudan çağrılmamalıdır; çünkü `2026-06-19` ve `2027-06-18` Haziran 3. cumaları Juneteenth tatiline denk geliyor — [NYSE.csv](file:///home/kaya/Desktop/Trade/cekirdek/takvimler/NYSE.csv#L186) — ve `vade_uret` tatilde `ValueError` verir. 2026–2027 vadeleri `nq_tanim_2020`'de zaten vardır; yalnız 2028+ eksik olası vadeler için koruma gerekir.)*
+>
+> 4. **Ek 8'deki "2010–2026 karşılaştırma işareti" ve birleşik `0,5 kayması` `sinav26`'da hesaplanmıyor (Kanıt):**
+>    - **Ek 8 ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L442)):** *"Karşılaştırma işareti: ... 2010-2026'nın tamamında okunur: modelin ölçekli ortalaması iki karşılaştırmadan da büyük değilse GO'dan önce konsey."*
+>    - **Kod ([model.py](kod/model.py#L113-L116)):** `rapor` yalnızca 2026'nın kendi `konsey işareti`'ni basıyor, 2010–2026 birleşik karşılaştırmasını hesaplamıyor. Üstelik `DENEME_DEFTERI.jsonl` ve `KARAR_GUNLUGU.md`'de 2019–2025 (`D035`/`D036`) ve 2010–2018 (`D038`) için `oran > 0,60` ile `sınır geçilmedi, ilk yarım saat` (`mom`) işlem sayıları (`n`) kayıtlı değil ([DENEME_DEFTERI.jsonl](DENEME_DEFTERI.jsonl#L70-L76)); yani `sinav26` çıktısından el ile bile ağırlıklı 2010–2026 ortalaması kurulamaz.
+>    - Benzer biçimde [Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md#L142)'nin canlı durdurma eşiği için istediği birleşik `0,5 kayması` da `sinav26`'da hesaplanmıyor (yalnızca 2026'nınki basılıyor).
+>
+> 5. **İki küçük kenar-durum mantık hatası (`model.py`):**
+>    - **Yönün tersine çevrilmesi ([model.py](kod/model.py#L37-L43)):** `cog`, `np.select([ust_dk >= 15, alt_dk >= 15], [1, -1], 0)` ile hesaplanıyor ve satır 43'te `d[m].assign(yon=cog[m])` ile `d["yon"]`'un üzerine yazılıyor. Bir günde tam `ust_dk == 15` ve `alt_dk == 15` olup `p1000 < dip` ise `gunler.py` `d["yon"] = -1` üretir, `ana` `-1` ile seçilir ama satır 43 yönü `+1`'e çevirir (alışa girip `tepe`'yi çıkış sınırı yapar). Nadir uç durumdur; `d["yon"].where(ana, cog)` ile kolayca kapanır.
+>    - **Sıfır gece hareketinin sakin geceden düşmesi ([model.py](kod/model.py#L96)):** `islemler(b, tam, f, 0.0)` içinde `d["oran"] > 0.0` kullanıldığı için `p0930 == p1601` (`oran == 0`) olan olası bir gün `atılan en küçük geceler` karşılaştırmasından düşer (`gece = -1.0` olmalı).
+>    - *(Küçük not: [ana_test.py](kod/ana_test.py#L38-L41)'deki `ek_kayma` `etkin_n` yerine `len(t)` kullanıyor; rapor satırı olduğundan kararı etkilemiyor ama 2010–2018'de `etkin_n = 286,4 < 305` olduğu için birleşik canlı `0,5 kayması`'nda dikkat edilmeli.)*
+>
+> ---
+>
+> ## 2) Ek 8'de sonuç görüldükten sonra yoruma açık kalan yerler
+>
+> [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L435-L446) (Ön kayıt eki 8) okunduğunda sonuç görüldükten sonra doğrudan yorum boşluğu bırakan **5 somut nokta** var:
+>
+> 1. **GO'nun türü (tam GO mu, Şartlı GO mu?) ve büyütme kuralının kapsamı yazılmamış:**
+>    - Ek 8 yalnızca *"Üstündeyse bağımsız yeniden hesap ve canlı kuralları"* diyor. Sonuç `+0,9` gelirse "tam GO, geçmiş kanıttır", `−0,2` gelirse "şartlı GO" deme alanı açık kalıyor.
+> 2. **Canlıdaki ilk 15 işlem `0,5 kayması` durdurma sınırının hangi dönemden hesaplanacağı ve erken çıkış kayma tanımı belirsiz:**
+>    - [Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md#L142) *"örneklem içi ve holdout birlikte"* diyor, ancak `2019–2025` ağır seçimle şişmiş durumda: tek başına `2019–2025`'te `0,5 kayması = 13,9 bp` (`D035`), `2010–2018`'de `4,5 bp` (`D037`), ikisi birlikte `7,9 bp` ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L418)). Canlı durdurma sınırının `2010–2026` tamamından mı yoksa `2010–2018 + 2026` (seçim dışı dönemlerden) mi hesaplanacağı açılmadan kilitlenmeli.
+>    - Ön kayıt §7'deki *"ilk 15 işlemde dolum, 10:01 ve 15:30'daki kotasyonla karşılaştırılır"* cümlesi ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L101)) stopsuz modele göre yazılmıştı; tutunma çıkışıyla erken kapanan işlemlerde çıkış kaymasının hangi anın kotasyonuyla (tetikleyen dakikanın hemen sonrasındaki açılış anı kotasyonuyla) ölçüleceği ve `2,5σ` felaket stopunun hâlâ canlı kuralda durduğu Ek 8'de teyit edilmemiş.
+> 3. **Yan satırların statüsü ve No-Go etiketi net değil:**
+>    - Ek 8 *"Sonuç ne olursa olsun 2026'ya bakarak ayar değiştirilmez"* diyor, ancak `rapor`'un ekrana bastığı `eski filtre (ortanca)`, `stopsuz Sharpe`, `erken çıkışa 2 tick ek kayma`, `en iyi 5 çıkınca` ve `yeni eklenen geceler` satırlarının **yalnızca rapor** olduğu ve `−0,50` kararını veto edemeyeceği (Ek 5'teki gibi) açıkça yazılmamış. (Örn. son model `−0,45` ile geçip `2 tick ek kayma` ile `−0,53` gelirse veya son model `−0,55` ile kalıp `eski filtre` `−0,20` gelirse tartışma çıkar.)
+>    - `SR_2026 < −0,50` olursa [Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md#L119)'nin zorunlu kıldığı No-Go etiketi (`"etki yok"` / `"güç yetmedi"` ve dışlanan büyüklük) Ek 8'de tanımlı değil. [model.py](kod/model.py#L101-L103) yalnız 2026 için `1 − 1,645/√T ≈ −0,65` sınırını kullanıyor; ama 15+ yıllık önceki pozitif sonuç varken ~1 yılda `−0,70` gelmesine "etki yok" demek mi, yoksa "yakın dönem rejim kırılması / güncellik vetosu" notuyla etiketlemek mi isteniyor, açılmadan yazılmalı.
+> 4. **2010–2026 karşılaştırma işaretinin kesin tanımı ve seçim yanlılığı:**
+>    - Ek 8 *"2010-2026'nın tamamında okunur"* diyor ama dönem ortalaması mı yoksa işlem ağırlıklı tek havuz mu olduğu belirsiz. Daha önemlisi: `2019–2025` modelin seçildiği ve `1,60` Sharpe ile en şişmiş dönemdir; onu karşılaştırma havuzuna katmak konsey işaretinin yanmasını zorlaştırır. Seçimden bağımsız okumak için `2010–2018 + 2026` birleşimi (ya da 2010–2026 tek havuz seçilecekse bunun açık formülü) önceden sabitlenmeli.
+> 5. **Güncel sahte GO olasılığı (`p`) güncellenmemiş:**
+>    - Ön kayıt §7'deki `%0,22` ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L93)) tek denemelik stopsuz ana kurala aitti. Aradaki 4 sonradan seçim ve 2010–2018'e ikinci bakış nedeniyle bu sayı artık geçersizdir; GO raporunda ([Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md#L149)) bu durumun nasıl raporlanacağı belirtilmemiş.
+>
+> ---
+>
+> ## 3) 2010–2018'e iki kez bakılması ve gece filtresinin değişmesi 2026 sonrası GO kararını nasıl etkilemeli?
+>
+> ### Kanıt bilançosu (abartmadan ve yumuşatmadan)
+>
+> - **Temiz olmayan kısım (zayıflatan kanıt):**
+>   1. [Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md#L147) açık: *"Holdout'a ikinci kez bakılırsa bu bir felaket değildir, ama o veri artık bu girişim için holdout değildir. Yeni bir temiz test gerekir; en temizi, henüz oluşmamış veridir."*
+>   2. Son model `2019–2025`'te dört ayrı sonradan seçim adımından geçti: uzaklık `≥ 0,70` (`D014`, tablo sonrası), 16 çıkış içinden düşüş ölçütüyle `sınır 10 dk` (`D023`, `D022` sonrası), 9 kesimli gece platosundan `> 0,60` (`D033`, `D030` sonrası) ve `5/3` reddi (`D034`). Bu yüzden `2019–2025`'teki `1,60` Sharpe ciddi seçim iyimserliği taşır.
+>   3. 2010–2018'in 2. bakışında (`D037`, `D038`) asıl yeni veri yalnızca eklenen **`71` işlemdi (`0,60–1,0`)**: sonucu `+8,1 bp` (`+0,089 ± 0,107σ`), yani sıfırdan ayırt edilemiyor ve `2019–2025`'teki `+0,425σ` performansının beşte biri ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L414)).
+>   4. Gece filtresini `0,60`'a indirmek 2010–2018'de **stopsuz Sharpe'ı `0,539`'dan `0,47`'ye** (tabanın altına) düşürdü ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L413)); model bu dönemde tamamen tutunma çıkışına (`0,47 → 0,95`, medyan işlem `−2,8 bp`) dayanıyor. Oysa aynı çıkışın Sharpe katkısı `2019–2025`'te `−0,022 ± 0,045σ`, `2010–2018`'de `+0,060 ± 0,040σ` ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L359)); yani 2010–2018'deki büyük sıçramanın bir kısmı gürültü olabilir.
+>   5. 2026 tek başına `~0,98` yıl ve `−0,50` vetosu ile edge'siz stratejiyi `%69` geçiriyor ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L440)); yani 2010–2018'in kaybolan temizliğini tek başına telafi edemez.
+> - **Dengeleyen kısım (tamamen çöpe atmamak için kanıt):**
+>   1. 2010–2018'in 2. bakışına bakılarak yeni bir seçim yapılmadı; gece filtresi değişikliği 2010–2018'i şişirmek için yapılmadı (hatta öncesinde `D030`'da 2010–2018 sakin gecelerinin `−0,029` olduğu biliniyordu; [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L384)).
+>   2. İşlemlerin `%77`'si (`234/305`, `oran > 1,0`) ve tutunma çıkışı 1. temiz bakışta (`D029–D030`) `0,955` Sharpe ile geçmişti; atılan en küçük üçte bir (`≤ 0,60`) de iki dönemde birden ekside (`−0,089` ve `−0,053`; [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L415)).
+>
+> ### GO kararına 4 somut etkisi olmalı
+>
+> 1. **Karar tam GO değil, "Şartlı GO" olmalı:** 2026 `≥ −0,50` geçerse strateji en küçük büyüklükte (`1 MNQ`, ucuz prop hesabı) canlıya çıkabilir, **ancak büyütme (scaling) kuralı 2010–2026 geçmişini hiç saymamalı, yalnızca girişim açıldıktan sonra oluşan canlı/ileri veriye dayanmalıdır** ([Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md#L88) ile aynı koruma mekanizması).
+> 2. **Canlıdaki ilk 15 işlem `0,5 kayması` durdurma eşiği muhafazakâr kurulmalı:** `2019–2025`'in seçimle şişmiş `13,9 bp`'si birleşik ortalamayı `7,9 bp`'ye çekiyor; oysa `2010–2018`'in tek başına `0,5 kayması` **`4,5 bp`** ([DENEME_DEFTERI.jsonl](DENEME_DEFTERI.jsonl#L75)). Canlı durdurma sınırı `2010–2018 + 2026` OOS birleşiminden hesaplanmalı (ya da en azından 2010–2026 ile birlikte raporlanıp daha sıkı olan esas alınmalı).
+> 3. **Beklenti ve hesap/prop seçimi `1,60`'a değil `0,60–0,95` bandına göre yapılmalı:** 2010–2018'de medyan işlemin `−2,8 bp` olması ve kârın sağ kuyruktaki büyük günlere yaslanması, art arda kayıp serilerinin sık olacağı anlamına gelir; prop günlük/toplam düşüş limiti buna göre seçilmeli.
+> 4. **GO öncesi tam bağımsız yeniden hesap ve dürüst sahte GO notu:** [Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md#L119) gereği canlıdan önce ikinci ajan **2010–2018, 2019–2025 ve 2026'nın tamamını** ham veriden bağımsız yeniden hesaplamalı; GO raporunda ön kayıttaki `%0,22` yerine çok adımlı seçim ve 2. bakış yüzünden gerçek sahte GO riskinin yükseldiği açıkça yazılmalıdır. *(Ayrıca canlıda `0,60–1,0` geceleri ile `> 1,0` geceleri kural değiştirilmeden ayrı izlenebilir.)*
+>
+> ---
+>
+> ## 4) 2026 şimdi açılmalı mı, yoksa önce yapılması gereken bir şey var mı?
+>
+> **Hayır, şimdi açılmamalı.** Ancak iş büyük değil; kilitli veriye hiç dokunmadan şu iki kısa hazırlık paketi tamamlanıp commit'lendikten sonra tek seferde açılabilir (önce `kalite`, durma ölçütü tetiklenmezse `sinav26`):
+>
+> ### Paket 1 — Kod düzeltmeleri ve 2025 provasının tekrarı
+> 1. **[oos1.py](kod/oos1.py#L94-L95):** 21 Eylül sonrası (veya tüm boşluklarda) spread doldurmada pencereyi 1 güne daraltan ilk `rolling(60)` yerine doğrudan `son` (`f[k].dropna().rolling(60, min_periods=1).mean().reindex(f.index).ffill().shift(1)`) kullanılmalı.
+> 2. **[model.py](kod/model.py#L138) ve [oos1.py](kod/oos1.py#L210-L243):** `sinav26 kalite` durma ölçütlerini (`eksik`, `kotasyonsuz`, `bozuk`, `takvim farkı`, `kış/yaz hacim sıçraması`) 2025 ısınma günleriyle seyreltmeden **yalnızca `2026-01-01` ve sonrası** üzerinden hesaplamalı.
+> 3. **[model.py](kod/model.py#L85):** `nq_tanim_2020.definition` 14 Ekim 2026'da bittiği için, 18 Aralık 2026 sonrası yeni listelenen uzak bir kontratın (`NQH8` gibi) `roll.kontrat_ata`'yı çökertmesini önleyecek biçimde 2028+ vadeleri (Juneteenth tatilli 2026–2027'ye dokunmadan) fallback olarak eklenmeli ya da `kalite` bu eksikliği çökmeden denetlemeli.
+> 4. **[model.py](kod/model.py#L43), [model.py](kod/model.py#L96), [model.py](kod/model.py#L113-L116):**
+>    - `ana` için yön üzerine yazma hatasını düzelt (`d["yon"].where(ana, cog)`).
+>    - `rapor`'da `islemler(b, tam, f, -1.0)` kullan ki `oran == 0` sakin geceden düşmesin.
+>    - Holdout'u ikinci kez okumadan 2010–2026 (ve 2010–2018 + 2026) birleşik karşılaştırma işaretini ve birleşik `0,5 kayması`'nı hesaplayacak satırları ekle.
+> 5. Düzeltilmiş kodu `prova26` ve `prova26 kalite` ile 2025'te yeniden doğrula.
+>
+> ### Paket 2 — Ek 8'e kısa netleştirme maddeleri (açılıştan önce commit'lenir)
+> - `2026 ≥ −0,50` ise sonucun **Şartlı GO** olduğu ve büyütmenin yalnızca girişim sonrası canlı veriye bakacağı.
+> - Canlı ilk 15 işlem `0,5 kayması` sınırının hangi dönemden (`2010–2018 + 2026` önerilir) alınacağı, erken çıkış kaymasının nasıl ölçüleceği ve `2,5σ` felaket stopunun yalnız canlı katmanda olduğu.
+> - `eski filtre`, `stopsuz`, `2 tick ek kayma`, `en iyi 5 çıkınca` ve `yeni eklenen geceler`'in yalnızca rapor olduğu; `SR_2026 < −0,50` hâlinde No-Go etiketinin nasıl yazılacağı.
+> - Karşılaştırma işaretinin kesin havuz ve ağırlıklandırma tanımı (`2010–2018 + 2026` mı, `2010–2026` işlem havuzu mu).
+>
+> ---
+>
+> ### Varsayımlar ve Bilinmeyenler
+>
+> - **Varsayımlar:**
+>   - `2026-01-02 → 2026-12-28` döneminde işlem sıklığının önceki yıllara benzer (~30–40 işlem) ve 21 Eylül 2026 sonrası spread'in son 60 ölçülen gün ortalamasından büyük sapma göstermediği.
+>   - `nq_1m_2026` ve `nq_1m_2026_ekim_aralik` dosyalarının Databento `ohlcv-1m` zaman damgası (UTC bar başlangıcı) sözleşmesinin 2019–2025 ile aynı olduğu (`kalite` ile teyit edilecek).
+> - **Bilinmeyenler (kilitli/kapalı veri nedeniyle görülemeyenler):**
+>   - `nq_1m_2026_ekim_aralik` içinde 18–28 Aralık 2026 arasında `NQH8` (veya `nq_tanim_2020.definition`'da olmayan başka bir düz sembol) barı bulunup bulunmadığı.
+>   - 2026 OHLCV ve 2026-01 → 2026-09-21 TBBO dosyalarında eksik gün/bar, dosya sınırında yinelenen bar, bozuk kotasyon ya da vade uyuşmazlığı olup olmadığı.
+>   - 2019–2025 (`D035`) ve 2010–2018 (`D038`) için `oran > 0,60` ile `mom` karşılaştırmasının defterde yazmayan işlem sayıları (`n`) ve 2026'nın herhangi bir getiri sonucu.
+>
+> ### Kullanılan Web Kaynakları
+>
+> Yok (web araması yapılmadı).
+>
+> ### Okunan Dosyalar
+>
+> - [Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md)
+> - [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md)
+> - [DENEME_DEFTERI.jsonl](DENEME_DEFTERI.jsonl)
+> - [GIRISIM_LISTESI.md](file:///home/kaya/Desktop/Trade/Girisimler/ABD_Endeks/GIRISIM_LISTESI.md)
+> - [girisim.json](girisim.json)
+> - [model.py](kod/model.py)
+> - [oos1.py](kod/oos1.py)
+> - [ana_test.py](kod/ana_test.py)
+> - [gunler.py](kod/gunler.py)
+> - [maliyet.py](kod/maliyet.py)
+> - [stop_platosu.py](kod/stop_platosu.py)
+> - [versiyon2.py](kod/versiyon2.py)
+> - [stop_dusus.py](kod/stop_dusus.py)
+> - [veri_kalitesi.py](kod/veri_kalitesi.py)
+> - [veri.py](file:///home/kaya/Desktop/Trade/cekirdek/veri.py)
+> - [roll.py](file:///home/kaya/Desktop/Trade/cekirdek/roll.py)
+> - [zaman.py](file:///home/kaya/Desktop/Trade/cekirdek/zaman.py)
+> - [takvim.py](file:///home/kaya/Desktop/Trade/cekirdek/takvim.py)
+> - [istatistik.py](file:///home/kaya/Desktop/Trade/cekirdek/istatistik.py)
+> - [defter.py](file:///home/kaya/Desktop/Trade/cekirdek/defter.py)
+> - [NYSE.csv](file:///home/kaya/Desktop/Trade/cekirdek/takvimler/NYSE.csv)
+
+
 
 
 
