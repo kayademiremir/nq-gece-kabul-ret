@@ -477,6 +477,12 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - Denetim denemesi D045 açılmış 'oos_2019_oncesi' dilimi verisini okudu (2026-12-29T17:23:36Z); açılmış dönem kilitli değildir, deneme ve yeni bakış sayılmaz (Metodoloji §2, §4.1).
 - Denetim denemesi D045 açılmış holdout verisini okudu (2026-12-29T17:23:47Z); açılmış dönem kilitli değildir, deneme ve yeni bakış sayılmaz (Metodoloji §2, §4.1).
 
+### 2026-12-29 · Bağımsız yeniden hesap N002 ve bulunan hata (düzeltilmiş sonuçlardan önce)
+
+- **N002 (Neon, kodumuz ve sonuçlarımız verilmeden):** 580 işlemin günü ve yönü birebir aynı (305, 241, 34). 2026'nın bütün işlemleri aynı.
+- **Hata (Claude):** Tutunma çıkışında kapanış tam sınır fiyatındaysa kod, logaritma yuvarlaması yüzünden bazen "içeride" bazen "dışarıda" sayıyordu. Kodun yazdığı ve görev metnindeki tanım "sınırda ya da içeride"; giriş kuralı da yalnızca sınırın kesin dışını dışarıda sayar. 23 işlemin çıkış dakikası farklı (2010-2018'de 21, 2019-2025'te 2).
+- **Yapılacak:** Tek satır düzeltme (`stop_platosu.py`); D035, D037 ve çıkışın seçildiği D022, D023, D030 düzeltilip yeniden çalıştırılır (deneme sayılmaz). Eski ve yeni sonuç birlikte yazılır. Kural ve seçim değişmez; seçim kararını etkilerse kullanıcıyla konuşulur.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
