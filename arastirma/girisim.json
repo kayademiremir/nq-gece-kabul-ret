@@ -11,7 +11,24 @@
     "acilislar": [],
     "ortusme": null
   },
-  "veri": [],
+  "veri": [
+    {
+      "kaynak": "1_Endeks_Vadelileri/NQ/raw/NQ_FUT_ohlcv_1m_2019-01-01_2019-12-31.dbn.zst",
+      "hedef_ad": "nq_1m_2019",
+      "zaman_sutunu": null,
+      "sembol_filtre": null,
+      "bas": null,
+      "naive_utc": false,
+      "is_cikti": {
+        "ohlcv-1m": {
+          "dosya": "nq_1m_2019.ohlcv-1m.parquet",
+          "satir": 462799
+        }
+      },
+      "yalniz_holdout": false,
+      "zaman": "2026-12-29T08:24:25Z"
+    }
+  ],
   "dilimler": {
     "oos_2019_oncesi": {
       "baslangic": "2010-06-06T00:00:00Z",
