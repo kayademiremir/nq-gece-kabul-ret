@@ -40,7 +40,8 @@ def islemler(b, tam, f, gece: float = GECE) -> pd.DataFrame:
     onay = (y5["yon"].reindex(d.index) == cog) & (V.uzaklik(y5).reindex(d.index) >= UZAK5)      # 5/3 sinyali
     bes = ok & ~ana & onay
     m = ana | bes
-    d, f, cog, bes = d[m].assign(yon=cog[m]), f[m], cog[m], bes[m]
+    yon = d["yon"].where(ana, cog)                      # ana işlemde kuralın kendi yönü (15 üstte + 15 altta kalan gün, K004)
+    d, f, cog, bes = d[m].assign(yon=yon[m]), f[m], cog[m], bes[m]
     gr = {k: z.sort_index() for k, z in b[["open", "high", "low", "close"]].groupby(b["kontrat"])}
     fi, ic = [], []
     for g, r in d.iterrows():
@@ -89,18 +90,35 @@ def yukle26(kim, prova: bool):
     return ham, tan, kot, y
 
 
+# 2010-2018'in kayıtlı grupları (D038): işlem sayısı, ölçekli net ortalama, dönemin yılı
+ONCE = {"sakin": (100, -0.089), "momentum": (371, 0.054), "yil": 2109 / A.GUN_YIL}
+
+
+def birlesik(t, sak, mom, yil: float) -> None:
+    """Seçim dışı dönemler: 2010-2018 (D037) ve 2026. Kilitli veri yeniden okunmaz (ön kayıt eki 9)."""
+    e = {k: pd.read_parquet(f"{sys.path[0]}/../seriler/{k}.parquet").assign(sigma=lambda q: q["net"] / q["olcekli"]) for k in ("D037", "D035")}
+    ort = lambda n1, m1, x: (n1 * m1 + x.sum()) / (n1 + len(x))
+    m, s, q = ort(len(e["D037"]), e["D037"]["olcekli"].mean(), t["olcekli"]), ort(*ONCE["sakin"], sak), ort(*ONCE["momentum"], mom)
+    print(f"\n=== 2010-2018 + 2026 (seçim dışı): model {m:+.3f}, atılan en küçük geceler {s:+.3f}, ilk yarım saat yönü {q:+.3f} sigma | "
+          f"KONSEY İŞARETİ: {'yandı' if m <= max(s, q) else 'yanmadı'}")
+    k0 = t[["net", "olcekli", "sigma"]]
+    for ad, x, y in (("2010-2018 + 2026", pd.concat([e["D037"], k0]), ONCE["yil"] + yil), ("2010-2026", pd.concat([e["D037"], e["D035"], k0]), (2109 + 1724) / A.GUN_YIL + yil)):
+        k = A.karar(x["olcekli"], y); et = y * len(x) / min(len(x), k["etkin_n"])          # etkin gözleme göre
+        print(f"{ad}: {len(x)} işlem, {y:.2f} yıl, net Sharpe {k['sharpe_etkin']:.2f}, z {k['z']:.2f}, net {x['net'].mean() * 1e4:.1f} bp, 0,5 kayması {A.ek_kayma(x, et, .5):.1f} bp, başabaş {A.ek_kayma(x, et, 0.):.1f} bp")
+
+
 def rapor(b, tam, f, dosya=None, ilk=None, taban: float = O.TABAN) -> None:
     d = tam[tam["esik"].notna()]
     d = d if ilk is None else d[d.index >= ilk]
     yil = len(d) / A.GUN_YIL
-    hep = islemler(b, tam, f, 0.0); hep = hep[~hep["bes"] & hep.index.isin(d.index)]                       # aynı kural, bütün geceler
+    hep = islemler(b, tam, f, -1.0); hep = hep[~hep["bes"] & hep.index.isin(d.index)]                       # aynı kural, bütün geceler
     t = hep[hep["oran"] > GECE]
     assert t[["net", "olcekli"]].notna().all().all()
     if dosya:
         t.set_index(pd.to_datetime([str(g) for g in t.index]).rename("gun"))[["net", "olcekli", "yon"]].to_parquet(dosya)
     k = A.karar(t["olcekli"], yil); s, sinir = k["sharpe_etkin"], 1 - A.Z / np.sqrt(yil)
     print(f"\n=== HÜKÜM (son model): {yil:.2f} yıl, {len(t)} işlem, etkin n {k['etkin_n']}, z {k['z']:.2f}, net Sharpe {s:.3f}, taban {taban}: "
-          + ("GEÇTİ" if s >= taban else f"KALDI | {'etki yok' if s < sinir else 'güç yetmedi'} (sınır {sinir:.2f})"))
+          + ("GEÇTİ" if s >= taban else f"KALDI | {'etki yok' if s < sinir else 'güç yetmedi'} (sınır {sinir:.2f}; %80 güçle dışlanan net Sharpe {taban + .842 / np.sqrt(yil):.2f})"))
     esk = hep[hep["oran"] > 1]
     print(pd.DataFrame([ozet("son model", t, yil), ozet("eski filtre (ortanca)", esk, yil)]).round(2).to_string(index=False))
     x = t.assign(olcekli=(t["olcekli"] * t["sigma"] - t["erken"] * 2 * A.TICK / f["giris"].reindex(t.index)) / t["sigma"])
@@ -114,6 +132,8 @@ def rapor(b, tam, f, dosya=None, ilk=None, taban: float = O.TABAN) -> None:
     print(f"sınır geçilmedi, ilk yarım saat yönü: {len(mom)} işlem, {mom['net'].mean() * 1e4:+.1f} bp ({mom['olcekli'].mean():+.3f} sigma)")
     sak = hep[hep["oran"] <= GECE]["olcekli"].mean()
     print("konsey işareti (model iki karşılaştırmadan da büyük değil):", bool(max(sak, mom["olcekli"].mean()) >= t["olcekli"].mean()))
+    if ilk is not None:
+        birlesik(t, hep[hep["oran"] <= GECE]["olcekli"], mom["olcekli"], yil)
     print("\n=== 5/3 ONAYI (izleme, kurala girmez)")
     print(grup("5/3 onaylı", t[t["onay"]])); print(grup("5/3 onaysız", t[~t["onay"]]))
     for ad, c in (("model", "olcekli"), ("stopsuz", "olcekli_stopsuz")):
@@ -133,7 +153,7 @@ if __name__ == "__main__":
         if kip == "prova26" and sys.argv[-1] == "kalite":
             kot = kot[kot.index < pd.Timestamp(f"{y}-09-22", tz="UTC")]
         if sys.argv[-1] == "kalite":
-            O.kalite_hesap(ham, tan, kot, f"{y - 1}-08-04", str(son), y - 1, y - 1); sys.exit()
+            O.kalite_hesap(ham, tan, kot, f"{y - 1}-08-04", str(son), y - 1, y - 1, olc=ilk); sys.exit()
         al = lambda k: O.girdi(ham, tan, k, f"{y - 1}-08-02", str(son), lambda q: A.UCRET_TICK)
         if kip == "sinav26":
             rapor(*al(kot), dosya=sys.argv[4], ilk=ilk, taban=-0.50); sys.exit()

@@ -90,13 +90,15 @@ def girdi(ham, tan, kot, bas: str, bit: str, ucret, sabit_once=None):
         olcum = yil >= (sabit_once or 0)
         kapsam = olcum & np.array([g <= kot.index.max().date() for g in f.index])      # kotasyon dosyasının bittiği güne kadar
         yok = {k: int((f[k].isna() & kapsam).sum()) for k in ("sp_gir", "sp_cik")}
+        yok_gun = set(f.index[f[["sp_gir", "sp_cik"]].isna().any(axis=1) & kapsam])
         for k in ("sp_gir", "sp_cik"):
             son = f[k].dropna().rolling(60, min_periods=1).mean().reindex(f.index).ffill().shift(1)
-            f[k] = f[k].fillna(f[k].rolling(60, min_periods=1).mean().shift(1)).fillna(son)   # 60 günden uzun boşlukta son ölçülen 60 gün
+            sonra = np.array([g > kot.index.max().date() for g in f.index])               # kotasyon dosyası bittikten sonra
+            f[k] = f[k].fillna(f[k].rolling(60, min_periods=1).mean().shift(1).mask(sonra)).fillna(son)   # orada son ölçülen 60 gün (K004)
             f.loc[~olcum, k] = 2.0
         kalan = int(f[["sp_gir", "sp_cik"]].isna().any(axis=1).sum())
         f[["sp_gir", "sp_cik"]] = f[["sp_gir", "sp_cik"]].fillna(2.0)     # öncesinde hiç ölçüm yoksa varsayım
-        f.attrs.update(kotasyonsuz=max(yok.values()), olculen=int(kapsam.sum()))
+        f.attrs.update(yok=yok_gun, kotasyonsuz=max(yok.values()), olculen=int(kapsam.sum()))
         print("kotasyonu olmayan ya da başka vadeden gün (giriş, çıkış):", list(yok.values()), "/", int(kapsam.sum()), "| öncesinde ölçüm olmadığı için 2 tick sayılan:", kalan)
         print(f.assign(sigma_bp=f["sigma"] * 1e4).groupby(yil)[["sp_gir", "sp_cik", "sigma_bp"]].mean().round(2).to_string())
     f["ucret"] = yil.map(ucret)
@@ -209,14 +211,25 @@ def kalite(no: str, donem: str) -> None:
     kalite_hesap(*yukle(no, donem), *((BAS, BIT, 2016, 2010) if donem == "oos1" else ("2019-01-02", "2025-12-31", 2019, 2020)))
 
 
-def kalite_hesap(ham, tan, kot, bas: str, bit: str, ilk: int, resmi_yil: int) -> None:
+def kalite_hesap(ham, tan, kot, bas: str, bit: str, ilk: int, resmi_yil: int, olc=None) -> None:
+    """olc: durma ölçütleri yalnızca bu günden sonrasıyla hesaplanır; öncesi ısınmadır (konsey K004)."""
     import veri_kalitesi as K
     print("bar", ham.index.min(), "->", ham.index.max(), "| kotasyon", kot.index.min(), "->", kot.index.max(), len(kot))
     K.denetle(ham, tan, bas, bit, resmi_yil)
     b, d, f = girdi(ham, tan, kot, bas, bit, lambda y: 1.0, sabit_once=ilk)
     akt = G.aktif_kontrat(b, roll.vadeler(tan))
+    if olc is not None:
+        t0 = pd.Timestamp(olc, tz=G.NY)
+        gunler = [g for g in d.index if g >= olc]
+        d = d.loc[gunler]
+        ham, b, kot = ham[ham.index >= t0], b[b.index >= t0], kot[kot.index >= t0]
+        olculen = [g for g in gunler if g <= kot.index.max().tz_convert(G.NY).date()]
+        f.attrs.update(kotasyonsuz=sum(g in f.attrs["yok"] for g in olculen), olculen=len(olculen))
+        bas = str(olc)
     dur, res = K.veriden_gun_durumu(b, akt), G.gun_durumu(bas, bit)
     fark = [(str(g), dur.get(g, "kapali"), res[g]) for g in res.index if dur.get(g, "kapali") != res[g]]
+    bosluk = [x for x in fark if x[2] != "kapali" and x[0] not in set(map(str, b["seans"].unique()))]     # sağlayıcıda hiç veri yok: eksik gün payına girer
+    fark = [x for x in fark if x not in bosluk]
     gr = {k: z.sort_index() for k, z in b[["open"]].groupby(b["kontrat"])}
     an = lambda s: [(d.at[g, "kontrat"] in gr) and zaman.yerel_ani_utc([g], s, G.NY)[0] in gr[d.at[g, "kontrat"]].index for g in d.index]
     e1, e2, ek = ~np.array(an("10:01")), ~np.array(an("15:30")), d["eksik"].astype(bool).to_numpy()
@@ -239,7 +252,7 @@ def kalite_hesap(ham, tan, kot, bas: str, bit: str, ilk: int, resmi_yil: int) ->
          "bozuk kotasyon payı": (round(float(bozuk), 5), .001), "kotasyonsuz gün payı": (round(f.attrs["kotasyonsuz"] / f.attrs["olculen"], 4), .05),
          "09:30 hacim sıçraması 2 kattan az mevsim": (sum(s < 2 for s in sic), 0)}
     print("\n=== DURMA ÖLÇÜTLERİ (değer, en çok)"); print(pd.DataFrame(o, index=["değer", "en çok"]).T.to_string())
-    print("takvim farkları:", fark[:10], "| hacim sıçraması (kış, yaz):", np.round(sic, 1).tolist())
+    print("hiç verisi olmayan gün:", bosluk, "| takvim farkları:", fark[:10], "| hacim sıçraması (kış, yaz):", np.round(sic, 1).tolist())
     print("SONUÇ:", "DUR: " + ", ".join(k for k, v in o.items() if v[0] > v[1]) if any(v[0] > v[1] for v in o.values()) else "devam")
 
 
