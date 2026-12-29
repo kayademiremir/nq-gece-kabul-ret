@@ -14,7 +14,7 @@ from cekirdek import istatistik, veri, zaman
 import ana_test as A
 import gunler as G
 
-SINIR = None          # ön kayıt ekinde sabitlenen oran; `sinir` çıktısından yazılır
+SINIR = 0.70           # bütün 2019-2025 kırılımlarının uzaklık dağılımında alt üçte bir (0,694), D010
 PENCERELER = (10, 15, 20, 30, 45, 60)
 
 
