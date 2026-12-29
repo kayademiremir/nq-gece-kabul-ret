@@ -43,6 +43,22 @@
       },
       "yalniz_holdout": false,
       "zaman": "2026-12-29T08:24:30Z"
+    },
+    {
+      "kaynak": "1_Endeks_Vadelileri/NQ/vadeli_tanim_istatistik_2016_2019/NQ_FUT_definition_2016_2019.dbn.zst",
+      "hedef_ad": "nq_tanim_2016_2019",
+      "zaman_sutunu": null,
+      "sembol_filtre": null,
+      "bas": null,
+      "naive_utc": false,
+      "is_cikti": {
+        "definition": {
+          "dosya": "nq_tanim_2016_2019.definition.parquet",
+          "satir": 33977
+        }
+      },
+      "yalniz_holdout": false,
+      "zaman": "2026-12-29T08:24:31Z"
     }
   ],
   "dilimler": {
