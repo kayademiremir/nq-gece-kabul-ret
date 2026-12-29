@@ -348,3 +348,142 @@ Bu bölüm birlikte doldurulur.
 > - [TARAMA_GUNLUGU.md](file:///home/kaya/Desktop/Trade/Kaynaklar/TARAMA_GUNLUGU.md) (T001 başı ve T015–T016 bölümleri)
 > - [00_DIZIN.md](file:///home/kaya/Desktop/Trade/Kaynaklar/ContextNotları/00_DIZIN.md)
 > - [Y01_Kapasite_Tahmini.md](file:///home/kaya/Desktop/Trade/Kaynaklar/ContextNotları/Y01_Kapasite_Tahmini.md)
+
+### K001 · Tur 2 · 2026-12-29T10:35:02Z
+
+- **Asıl kayıt:** `KONSEY.jsonl` no 3 (istek) ve 4 (sonuç)
+- **Claude:** `Claude Opus 5.6` · mühür `sha256:21d04560ec413583fe73f7775fb05e9afc06297a89f56b4dd6e6613fd5eeb001` Tur 1 kaydıyla eşleşti
+- **Neon:** Gemini `gemini-4-neon-high` (agy'nin bildirdiği model: `gemini-4-neon-high`) · agy 1.6.5 · plan modu, sandbox, izin kipi `request-review` · conversation_id `0ba11742-1f16-454f-81c4-0764875fcc64` · 293 sn
+- **Token kullanımı:** `{"input_tokens": 172636, "output_tokens": 43751, "thinking_tokens": 37414, "cache_read_tokens": 872274, "total_tokens": 216387}`
+- **agy durumu:** `SUCCESS`
+- **Reddedilen eylemler:** yok
+- **Web (0):** yok
+- **Okuduğu yollar (20):** `read_file:Metodoloji.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/KARAR_GUNLUGU.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/DENEME_DEFTERI.jsonl`, `read_file:Girisimler/ABD_Endeks/GIRISIM_LISTESI.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/gunler.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/on_eleme.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/spread.py`, `read_file:cekirdek/istatistik.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/KARAR_GUNLUGU.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/on_eleme_kontrol.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/veri_kalitesi.py`, `read_file:cekirdek/takvim.py`, `read_file:cekirdek/roll.py`, `read_file:cekirdek/takvimler/NYSE.csv`, `read_file:Kaynaklar/TARAMA_GUNLUGU.md`, `read_file:Kaynaklar/TARAMA_GUNLUGU.md`, `read_file:Kaynaklar/TARAMA_GUNLUGU.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/KARAR_GUNLUGU.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/KARAR_GUNLUGU.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/KARAR_GUNLUGU.md`
+- **İzin:** okuma kökü `.`; okuma yasağı: `Data's`, `.git`, `/home/kaya/.local/share/trade_konsey/muhur/abd_endeks_01_k001_claude.md`, `/home/kaya/.local/share/trade_konsey/muhur/abd_endeks_01_k001_denetim.md`, 13 girişim `veri/` klasörü; her zaman yasak: write_file(*), command(*), mcp(*), execute_url(*); web: read_url(*) izinli, search_web kurala tabi değil; ikisi de kayıtlı
+
+**Claude'un mühürlü görüşü (`Claude Opus 5.6`, Tur 1'den önce yazıldı):**
+
+> # Claude'un görüşü (Neon'dan önce yazıldı)
+>
+> **1. En zayıf halka: 10:00'dan sonra devam.** Emir baskısı saatlerce sürse de fiyatı öngörme süresi kısa: NYSE'nin büyük hisselerinde 2002'de 5 dakika (Chordia ve diğ., s. 15). Biz 5,5 saat taşıyoruz. Lehte tek kanıt bilgili büyük emirlerde yavaş fiyatlama (van Kervel ve Menkveld, s. 35-36), o da tek hisselerde ve emrin varlığı bilinerek. İkinci zayıf halka "büyükler kararını ilk yarım saatte verir"; kanıtsız.
+>
+> **2. Tanımlar.** İleriye bakma görmüyorum: eşik önceki gecelerden, karar 10:00'dan önceki son bardan, giriş 10:01'de. Yanlış ölçebilecek üç şey:
+> - Kabul ve ret adı Asya dahil net harekete, sınır yalnızca Avrupa saatlerine bağlı. Asya'da yükselip Avrupa'da düşen gecede dibin altı "ret" sayılır, oysa Avrupa'nın yönünün devamıdır. Kullanıcı bunu bilerek seçti; raporda bu günlerin sayısı yazılmalı.
+> - Avrupa aralığı dar olan günlerde kırılım kolaydır. Kırılım günleri bu yüzden kısmen "sakin Avrupa" günleridir.
+> - 10:01-15:30 oynaklığı yıldan yıla 59 ile 138 baz puan arasında. Ham baz puanla karar verilirse 2020 ve 2022 sonucu belirler. Karar istatistiği, giriş anında bilinen oynaklığa bölünmüş getiri olmalı; ham getiri de raporlanmalı.
+>
+> **3. Karşılaştırmalar.** Sakin gece karşılaştırması gecenin rolünü sınıyor, ama sınırın rolünü sınayan karşılaştırma **eksik**: büyük geceden sonra ilk yarım saatte hareket etmiş, fakat sınırı geçmemiş günler (587 gün). Bu günlerde ilk yarım saatin yönünde girmek aynı kazancı veriyorsa elimizdeki şey gece sınırı değil, sıradan açılış momentumudur. Bu karşılaştırma kurala girmez, yeni deneme değildir, ama testten önce yazılmalı. Fazla olan: ret ile kabul için ayrı ayrı iki uzaklık ölçüsü dört bakış eder, 53 ret günüyle bir şey söylemez. 42 günlük "içeri dönenler" de yalnızca rapordur. Büyük ile sakin farkını görme gücü yaklaşık %57, bu yüzden geçme şartı değil işaret olmalı.
+>
+> **4. Teste girilmeli mi? Evet.** Güç %84, maliyet gerekenin %5-10'u, kural kaynaklardan önce sabit. Beklentim düşük: doğrudan destekleyen kanıt yok, yakın fikir (açılış kırılımı) çok bilinen. Bir deneme bunu net söyler.
+>
+> **5. Karar ölçütleri.**
+> - **Geliştirme:** oynaklığa bölünmüş net getiride tek yönlü %5 (yaklaşık net Sharpe 0,63). Stop ya da uzaklık eşiği denenirse eşik, versiyonların benzerliğini hesaba katan ortak permütasyonla yükselir. En çok 4 versiyon.
+> - **2019 öncesi (asıl sınav):** net Sharpe ≥ 0,5. Etkisiz strateji %7, gerçek 1,0 %93 olasılıkla geçer.
+> - **2026:** 9,5 ay. Taban 0,5 olursa gerçek 1,0'ın %33'ü elenir. Yalnızca veto: net Sharpe −0,85'in altındaysa (1,0'dan %5 düzeyinde kötü) GO yok. Etkisiz strateji %78, gerçek 1,0 %95 geçer.
+> - **Ters sonuç:** 2019 öncesi geçmez, 2026 iyi çıkarsa No-Go. "Etki yeni doğdu" iddiası 9,5 aylık veriyle taşınmaz; ancak henüz oluşmamış veriyle yeniden açılır. 2019 öncesi geçer, 2026 yalnızca zayıfsa GO; canlı izleme karar verir.
+> - **2010-2015 maliyeti:** spread 1 tick (2019'da ölçülen düzey; fiyat daha düşükken daha dar olamaz). Ücret MNQ'nun değil standart NQ'nun ücretiyle hesaplanmalı: MNQ yoktu ve sorduğumuz soru etkinin var olup olmadığı. NQ 2.000'deyken toplam 2,4 baz puan eder, MNQ ücretiyle 6 baz puan olurdu. MNQ'lu hâl de raporlanmalı.
+
+**Claude'un hata denetimi (Neon'un Tur 1'i üzerine; Neon'un Tur 2'sinden önce yazıldı, `sha256:52adfc339af108705f18959de91f97d87f265e63dcb9d8df28624f5ba56985b9`):**
+
+> # Claude'un Neon Tur 1 metnindeki hata denetimi (K001)
+>
+> Veri kontrolleri D004'te (`kod/konsey_kontrol.py`), getiriye bakmadan yapıldı.
+>
+> **Hatalar**
+> 1. **Önerilen baz bizim kuralın kendisi (§3, eksik karşılaştırma 1).** "Aynı 268 büyük gece gününde yalnızca sign(p1000 − p0930) ile girmek" bir karşılaştırma değildir. İşlem günlerinde 09:30 fiyatı aralığın içinde, 10:00 fiyatı dışındadır; ilk yarım saatin yönü bizim yönümüzle 268 günün hepsinde aynıdır (D004: %100). Aynı günlerde iki kural özdeş sonuç verir ve "Avrupa aralığı gereksiz" sonucu kendiliğinden çıkar. Karşılaştırma ancak sınırın geçilmediği günlerle kurulabilir. Aynı hata §5C'nin son maddesinde tekrar ediyor ("saf 09:30-10:00 yönü bizim kuralımızı geçerse").
+> 2. **Devre kesici gün sayısı (§2A-2).** Dört değil üç gün: 9, 12 ve 16 Mart 2020. 18 Mart'taki eksik dakikalar 09:30-10:00 dışında. Üç günde de gerçekten işlem gören 16-17 dakikanın hepsi sınırın dışında; 15 dakika şartı doldurma olmadan da sağlanıyor. Yazılacak kural doğru, ama hiçbir sinyal değişmiyor.
+> 3. **Gün sayısı (§2B-3).** 855 / 1.704 değil 855 / 1.724.
+> 4. **"Tesadüfen 0 fark" (§2A-1).** İleriye bakma tespiti doğru, ama uyum tesadüf değil: gün durumu tanım gereği yarım günü ve tatili ayırıyor. Sorun, plansız bir öğleden sonra kesintisinde ortaya çıkar; 2019-2025'te böyle bir gün yok.
+> 5. **Sodikov bulgusunun yorumu (§3, gece büyüklüğü).** Büyük boşlukta orta noktaya dönüşün daha seyrek olması, orta noktanın daha uzakta olmasından da kaynaklanır; geri dönüşün "kırıldığını" göstermez. Çalışma 2010-2018'i de kapsıyor.
+> 6. **"u = 0 kalır" (§5B).** 2026 hiç açılmasa da sonraki girişim kendisi sayılır, yani u = 1'den başlar (Metodoloji §2: "bu girişim dahil").
+> 7. **Kesin dil (§5C-3).** OOS-1'in başarısızlığı "tam olarak gözlem yanlılığı imzasıdır" denemez; etki 2019'dan sonra doğmuş da olabilir. Hüküm aynı kalabilir, gerekçe kesin değildir (Metodoloji §4.5).
+> 8. **"En büyük ölçüm hatası" (§2B-1).** Asya'yı dışarıda bırakmak kullanıcının gerekçeli tercihi, hata değil. Geometri tespiti doğru: 09:30 fiyatı büyük gecelerde aralığın gece yönündeki %78'inde (medyan), sakin gecelerde %59'unda.
+>
+> **Eksik kalan (iki görüşte de sayısı yoktu):** 53 ret gününün 34'ünde Avrupa zaten gece yönünün tersine gidiyordu (kabulde 215'te 18). Yani "ret" çoğunlukla NY'nin Avrupa'yı reddetmesi değil, onun yönünde devam etmesi.
+>
+> **Kendi metnimdeki hata**
+> - "İleriye bakma görmüyorum" dedim; Neon'un gösterdiği gün durumu sorununu kaçırdım. Kural metni temiz, kod değil. Ana test ve OOS resmî NYSE takvimini kullanacak.
+
+**Neon'un hata denetimi (Tur 2, Claude'un görüşü üzerine; ham):**
+
+> ### 1. Claude'un Görüşündeki Hatalar
+>
+> 1. **Kod ve veri işlemedeki ileriye bakmanın atlanması (`§2` — *"İleriye bakma görmüyorum"*)**
+>    - **Kanıt:** [gunler.py](kod/gunler.py#L41-L52) (`gun_durumu`) ve [on_eleme.py](kod/on_eleme.py#L18) (`dur = G.gun_durumu(b, akt)`), bir günün `acik` (yani 10:01'de işlem yapılabilir) olup olmadığını **15:30–16:00 (`dk >= 930`) ve 13:00–13:15 (`dk >= 780`) bar sayılarına bakarak** belirliyor ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L140): *"Gün durumu: Veriden çıkarıldı"*).
+>    - **Atlanan kural:** [Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md) §4.1 (*"Veri temizliği de bu kurala tabidir: bir işlemi ya da günü karar anından sonraki bilgiyle dışlayan kural ileriye bakmadır"*). Kural metninin kendisinde ileriye bakma olmasa da mevcut kod uygulamasında vardır; 2019–2025'te [NYSE.csv](file:///home/kaya/Desktop/Trade/cekirdek/takvimler/NYSE.csv) ile 0 fark vermesi ileriye bakmayı kaldırmaz (2010–2018 OOS'ta öğleden sonra bir borsa/Globex kesintisi olursa o gün sonradan silinir).
+>
+> 2. **`587 gün` kümesinin yanlış okunması ve tanımlanması (`§3` — *"büyük geceden sonra ilk yarım saatte hareket etmiş, fakat sınırı geçmemiş günler (587 gün)"*)**
+>    - **Kanıt:** [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L141) (*"büyük gece 215 kabul, 53 ret (yılda 3-15), 587 işlemsiz... Büyük gecede 15 dakikayı dışarıda geçirip 10:00'da içeri dönen 42 gün"*) ve [gunler.py](kod/gunler.py#L90-L93): `yon == 0` olan bütün büyük gece günleri `tip == "yok"` (587 gün) içine girer; `geri_donen = (ust | alt) & (yon == 0)` bu kümenin alt kümesidir.
+>    - **Hata:** 587 gün "ilk yarım saatte hareket etmiş, fakat sınırı geçmemiş" günler değil, **işlem açılmayan tüm büyük gece günleridir**. Bu 587 günün içinde (a) sınırı en az 15 dakika dışarıda geçip 10:00'da içeri dönen **42 `geri_donen` günü**, (b) sınırı 1–14 dakika geçen günler ve (c) ilk yarım saatte kayda değer hareket etmeyen günler birlikte bulunur.
+>
+> 3. **2010–2015 spread varsayımında belge yanlış okuması ve sınır-yönü mantık hatası (`§5` — *"spread 1 tick (2019'da ölçülen düzey; fiyat daha düşükken daha dar olamaz)"*)**
+>    - **Belge / kural hatası:** [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L156)'daki `1,0 tick` 2019'un **medyan** spread'idir. Oysa ölçülebilen maliyet tanımı ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L158)) her bacakta **%90'lık spread'in yarısını** alır ve 2019'da ölçülen gidiş-dönüş spread katkısı `5,1 − 3,8 =` **1,3 tick**'tir (1,0 tick değil). [Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md) §4.3 (*"spread ... gerçekçi kötü ucuyla alınır"*) gereği medyan değil gerçekçi kötü uç esas alınır.
+>    - **Mantık hatası:** Minimum fiyat adımı 1 tick olduğundan *"fiyat daha düşükken daha dar olamaz"* ifadesi 1 tick'in **en iyi durum alt sınırı** (`spread ≥ 1 tick`) olduğunu gösterir; 2010–2015 spread'inin 1 tick'te kaldığını değil, en az 1 tick olacağını kanıtlar. 2010–2015 likiditesi 2019'dan düşükken (ve 2019'da bile %90'lık spread 1,3 tick iken) 1 tick varsaymak iyimser alt sınır almaktır.
+>
+> 4. **2010–2015 standart NQ ücretinin belirtilmemesi ve resmî tarifeyle belgelenmemesi (`§5` — *"NQ 2.000'deyken toplam 2,4 baz puan eder, MNQ ücretiyle 6 baz puan olurdu"*)**
+>    - **Hesap kanıtı:** NQ = 2.000'de `1 tick = 0,25 / 2.000 × 10.000 = 1,25 bp` ([on_eleme.py](kod/on_eleme.py#L71)). MNQ hesabı `(1,0 + 3,8) × 1,25 = 6,00 bp` ile tutarlıdır. Standart NQ için `2,4 / 1,25 = 1,92 tick` → 1,0 tick spread düşülünce gidiş-dönüş **`0,92 tick` (`4,60 $`, tek yön `2,30 $`)** ücret kullanıldığı çıkar.
+>    - **Hata:** Bu `0,92 tick` (`4,60 $`) varsayımı metinde açıkça yazılmadığı gibi [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L157)'de de standart NQ tarifesi kayıtlı değildir ([Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md) §4.3: *"ücretler resmî tarifeden alınır"*; [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L52): *"ücretler resmî tarifeden (kaynağıyla)"*).
+>
+> 5. **Okuma kaydının eksik aktarılması (`§1` — *"İkinci zayıf halka 'büyükler kararını ilk yarım saatte verir'; kanıtsız"*)**
+>    - **Kanıt:** [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L123) Lou, Polk ve Skouras (2019, JFE, s. 25) bulgusunun bu halkayı zayıflattığını yazar ve [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L125) halkayı doğrudan **`"Karar ilk yarım saatte görünür [Ç], elimizdeki kanıt aleyhte"`** diye etiketler. Halka yalnızca "kanıtsız" değil, kayıtlı tam metin okumasında aleyhte kanıt bulunan bir halkadır.
+>
+> *(Doğrulama ve bilinmeyen notu: Claude'un `%57` [büyük-sakin güç], `0,63`, `%7/%93`, `9,5 ay`, `%33`, `−0,85`, `%78/%95` ve `6,0 bp` hesapları normal yaklaşımla doğrudur. `§2`'deki yıllık `59 ile 138 baz puan` oynaklık aralığı ise [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md) ve [DENEME_DEFTERI.jsonl](DENEME_DEFTERI.jsonl) dosyalarında kayıtlı değildir — [on_eleme.py](kod/on_eleme.py#L69-L71) yalnızca ekrana basmaktadır; ham veriye erişimim kapalı olduğundan bu iki sayıyı doğrulayamıyorum.)*
+>
+> ---
+>
+> ### 2. Kendi Birinci Tur Görüşümde Fark Ettiğim Hatalar
+>
+> 1. **Yanlış gün sayısı (`§2.B.3` — *"855 / 1.704 gün"*)**
+>    - **Kanıt:** [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L141) (*"1.724 gün, 6,87 yıl"*) ve [on_eleme.py](kod/on_eleme.py#L23-L25): `d` zaten ilk 20 ısınma günü çıkarıldıktan sonra `len(d) / 251 = 1.724 / 251 = 6,87 yıl` verir (ayrıca [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L154)'teki TBBO kontrolü de kayıtlı `gunler_2019_2025` tablosunda `1.724` gün olduğunu doğrular). İlk 20 günü ikinci kez çıkarıp yanlışlıkla `1.704` yazdım; doğrusu `855 / 1.724` (%49,6).
+>
+> 2. **Geçersiz birleşik `mde_sr(15,4)` dışlama hesabı ve kural dışı kesinlik dili (`§5.C.3` ve `§5.C.4`)**
+>    - **İstatistik / iç çelişki hatası:** `§5.C.4`'te ("İkisi de başarısız") `mde_sr(15,4) ≈ 0,63` yazdım. İlk olarak `6,87 + 8,5 = 15,37 ≈ 15,4 yıl` yalnızca `IS + OOS-1`'dir, `OOS-2`'yi içermez (ikisi de açılıp kaldıysa toplam `16,2 yıl`dır; sıralı açılışla `OOS-2` açılmadıysa "ikisi de başarısız" durumu oluşmaz). Daha önemlisi, OOS-1'e zaten `IS ≥ 0,63` şartını geçerek girilir; IS'in geçtiği ama OOS-1'in kaldığı bir senaryoda iki dönemi koşulsuz tek örneklem gibi birleştirip `mde_sr(15,4)` ile "0,63 dışlandı" demek geçersizdir (OOS-1'in kendi dışlama büyüklüğü `mde_sr(8,5) ≈ 0,85`'tir).
+>    - **Kural ihlali:** [Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md) §4.5 *"Kesin, hatasız ya da N/N test geçti gibi dil kullanmaz"* dediği hâlde `"Kesin No-Go"` ve `"1,0 kesinlikle dışlanır"` ifadelerini kullandım.
+>
+> 3. **Aynı verideki ek IS süzgeçlerinin birleşik olasılık hesabından düşülmesi (`§5.A` ve `§5.B` iç çelişkisi)**
+>    - **Kanıt:** `§5.A`'da OOS'a geçiş için aynı IS verisi üzerinde iki ek ön koşul (`en iyi 5 işlem çıkarılmış ortalama > 0` ve `dairesel permütasyon p ≤ 0,10` veya `drift-temizlenmiş net Sharpe > 0`) koydum; ama `§5.B`'deki birleşik şans geçişi (`%0,18`) ve gerçek 1,0 geçişi (`%63,1`) hesaplarında yalnızca `IS ≥ 0,63` (`0,05` ve `0,84`) kullandım. Aynı veriyi paylaşan süzgeçler birlikte simüle edilmeden bu olasılıklar geçerli değildir ([Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md) §4.3; [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L98)).
+>
+> 4. **DSR `sr_varyans = 1/(T−1)` notasyon çarpışması ve tek denemede etkisizliği (`§5.A`)**
+>    - **Kanıt:** [istatistik.py](file:///home/kaya/Desktop/Trade/cekirdek/istatistik.py#L82)'de `beklenen_max_sharpe(n_deneme, sr_varyans)`, `n_deneme < 2` iken doğrudan `0.0` döndürür; dolayısıyla tek denemede `sr_varyans` hiçbir etki yapmaz (`DSR = PSR(0)`). Ayrıca `§5` girişinde `T_IS = 6,87 yıl` tanımlayıp hemen altında `1/(T−1)` yazmam notasyon çarpışması yaratmıştır: [istatistik.py](file:///home/kaya/Desktop/Trade/cekirdek/istatistik.py#L3-L4) gereği Sharpe dönem başınadır, yani `T` yıl (`6,87`) değil işlem/etkin gözlem sayısıdır (`n = 268`).
+>
+> 5. **Standart NQ ücretinin resmî tarifesiz yazılması ve küçük bp hesap hatası (`§5.D`)**
+>    - **Belge eksikliği:** `~5,0 $ = 1,0 tick` standart NQ ücreti [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md)'de resmî tarifeyle belgelenmemiştir ([Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md) §4.3).
+>    - **Hesap hatası:** `NQ ~1.800–4.700` aralığı için `1 tick = 0,56–1,39 bp` yazdım; `0,25 / 4.700 × 10.000 = 0,53 bp`'dir (`0,56 bp` NQ = 4.500 içindir).
+>
+> 6. **Tam metni okunmamış kaynaklara `[M]` kanıtı gibi dayanma ve satır numarası kaymaları (`§1`, `§2`, `§3`)**
+>    - **Kaynak kuralı ([Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md) §4.2):** `§1`'de tam metni okunmamış `Gao vd. (2018)` ([TARAMA_GUNLUGU.md](file:///home/kaya/Desktop/Trade/Kaynaklar/TARAMA_GUNLUGU.md) T015 Bölüm 5.4'te `tam_metin: "gerekli"`) ve tam metin/sayfa doğrulaması yapılmamış `Bouchaud, Farmer & Lillo (2009)` çalışmalarını doğrudan "kanıtladığı / gösteriyor" diye dayanak yaptım.
+>    - **Satır numaraları:** [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md)'ye verdiğim satır numaraları 3–17 satır kaymıştır (ör. `15–24` → `18–26`; `38` → `41`; `109–112` → `120–123`; `124–132` → `141–149`; `139–141` → `156–158`).
+>
+> ---
+>
+> ### 3. Ayrılıklar
+>
+> - **Ana karar getiri birimi:** Claude girişte bilinen oynaklığa bölünmüş getiriyi, Neon ham yüzde/log getiriyi öneriyor.
+> - **Sıradan açılış momentumu karşılaştırması:** Claude işlemsiz büyük gece günlerini, Neon aynı 268 büyük gece gününde (ve tüm günlerde) gece aralığı olmadan `sign(p1000 − p0930)` yönünü öneriyor.
+> - **Geliştirme ek ön koşulları:** Neon OOS geçişi için en iyi 5 işlem çıkarılmış ortalama > 0 ve dairesel permütasyon/drift kontrolünü ön koşul koyuyor; Claude geliştirme kararını tek yönlü %5 testine bağlıyor.
+> - **Çoklu versiyon bütçesi ve düzeltmesi:** Claude en çok 4 versiyon ve ortak permütasyon, Neon 1 ana deneme (gerekirse en çok 3 deneme) ve Bonferroni öneriyor.
+> - **İki OOS döneminin açılış sırası:** Neon önce 2010–2018'in açılıp başarısız olursa 2026'nın hiç açılmamasını öneriyor; Claude sıralı açılış koşulu koymuyor.
+> - **2026 OOS eşiği ve ters sonuç hükmü:** Claude yalnızca −0,85 veto (altı No-Go, üstü GO), Neon ≥ 0,0 taban (0,0 ile −0,50 arası şartlı GO, −0,50 altı No-Go/bekletme) öneriyor.
+> - **2010–2015 maliyet varsayımı:** Claude gidiş-dönüş 1,0 tick spread + 0,92 tick standart NQ ücreti (toplam 1,92 tick), Neon 2,0 tick spread + 1,0 tick standart NQ ücreti (toplam 3,0 tick; ve 2016–2018 için de 1,0 tick NQ ücreti) öneriyor.
+>
+> ---
+>
+> ### Web Araması ve Okunan Dosyalar
+> - **Web araması:** Yapılmadı.
+> - **Okunan dosyalar:**
+>   - [Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md)
+>   - [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md)
+>   - [DENEME_DEFTERI.jsonl](DENEME_DEFTERI.jsonl)
+>   - [GIRISIM_LISTESI.md](file:///home/kaya/Desktop/Trade/Girisimler/ABD_Endeks/GIRISIM_LISTESI.md)
+>   - [gunler.py](kod/gunler.py)
+>   - [on_eleme.py](kod/on_eleme.py)
+>   - [on_eleme_kontrol.py](kod/on_eleme_kontrol.py)
+>   - [spread.py](kod/spread.py)
+>   - [veri_kalitesi.py](kod/veri_kalitesi.py)
+>   - [istatistik.py](file:///home/kaya/Desktop/Trade/cekirdek/istatistik.py)
+>   - [takvim.py](file:///home/kaya/Desktop/Trade/cekirdek/takvim.py)
+>   - [roll.py](file:///home/kaya/Desktop/Trade/cekirdek/roll.py)
+>   - [NYSE.csv](file:///home/kaya/Desktop/Trade/cekirdek/takvimler/NYSE.csv)
+>   - [TARAMA_GUNLUGU.md](file:///home/kaya/Desktop/Trade/Kaynaklar/TARAMA_GUNLUGU.md) (T015 ve T016 bölümleri)
+
+_Görüşler birleştirilmez: iki Tur 1 önerisi kullanıcıya yan yana, ayrılıklar seçenek olarak gelir. Bulunan hatalar düzeltilir; tercih ve karar kullanıcınındır. İki modelin anlaşması kanıt sayılmaz._
