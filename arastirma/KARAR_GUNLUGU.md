@@ -344,6 +344,15 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Ayrılık:** Neon tek bir eksik barda durulmasını önerdi. Eksik barda ne yapılacağı kuralda zaten yazılı olduğu için %1 seçildi.
 - **Dilim bakışı #1 ('oos_2019_oncesi')** (2026-12-29T14:37:30Z). Denemeler: D028, D029, D030. Gerekçe: Kullanici 29.12.2026'da onayladi: on kayit eki 4 ve 5'teki kurallarla 2010-2018 sinavi, bir kez; once veri kalitesi, sonra sinav. O ana kadarki deneme sayısı: 11.
 
+### 2026-12-29 · 2010-2018 veri denetimi (D028): durma ölçütü tetiklendi, sınav çalıştırılmadı
+
+- **Açılış:** Kullanıcı onayladı; `oos_2019_oncesi` bir kez, D028 (kalite), D029 (sınav) ve D030 (raporlar) için açıldı. Şimdiye kadar yalnızca D028 okudu; getiriye bakılmadı.
+- **Tetiklenen ölçüt:** Resmî takvimden farklı 6 gün (en çok 0): 2014-06-12, 06-13, 09-23, 09-24, 09-25, 12-31. O günlerde hiç bar yok.
+- **Neden:** Veri sağlayıcının bilinen eksiği. Databento'nun sorun kaydı ES ve GC için aynı aralıkları yazıyor (2014-06-11/15, 2014-09-22/25, 2014-12-31; eksik üst kaynakta, düzeltilmesi beklenmiyor; iç numara D-6707; issues.databento.com, arama özetinden okundu). Saat, takvim ya da kod hatası değil.
+- **Etkisi:** Kendileri ve önceki günün kapanışı olmadığı için ertesi üç günle birlikte 9 günde işlem yok (günlerin %0,42'si, beklenen yaklaşık 1 işlem). Öteki günler etkilenmiyor.
+- **Öteki ölçütler geçti:** Yinelenen ya da tutarsız bar 0; eksik gün ya da bar %0,42 (en çok %1); 2016-2018'de kotasyonsuz gün 1/748; bozuk kotasyon 0; 09:30 hacim sıçraması kışın 5,5, yazın 6,4 kat; roll günleri düzgün.
+- **Açık karar:** Bu 6 günü istisna sayıp sınavı çalıştırmak. Kullanıcıyla verilecek; sonuç görülmeden.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
