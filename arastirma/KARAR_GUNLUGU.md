@@ -6,30 +6,48 @@ Açılış: 2026-12-29T07:42:47Z · Tür: teori · Evrendeki sıra: 1
 
 ### 1. Girişim
 
-- **Ad ve veri evreni:**
-- **Evrendeki sıra:** Bu evrende kaçıncı girişim.
-- **Tür ve arama genişliği:** Yelpazede nerede (teori ucu, madencilik ucu ya da arası)? Eşik türün adına göre değil buna göre konur.
-- **Önceki girişimlerle benzerlik ve aktarılan deneme ya da aday sayısı:** Birlikte verilen kararı gerekçesiyle yaz. Tek denemede çok aday sınanmışsa birim aday sayısıdır (Metodoloji §4.4).
+- **Ad ve veri evreni:** 01_GeceKabulRet, ABD_Endeks (NQ).
+- **Evrendeki sıra:** 1.
+- **Tür ve arama genişliği:** Teori ucu. Tek ana kural (§2). Eşik deneme sayısına göre konur; birbirine benzeyen versiyonlarda (ör. stoplu ve stopsuz) benzerlik hesaba katılır.
+- **Önceki girişimlerle benzerlik ve aktarılan deneme ya da aday sayısı:** Evrenin ilk girişimi; aktarılan 0.
 
 ### 2. Hipotez
 
-- **Kullanıcının cümlesiyle:** Ajan seçenek sunduysa hangilerini sunduğunu da yaz.
-- **Okunan teori notları:** Evren listesinde "teori notu var" işaretli girişimlerin notları okundu mu? Hipotez bir teori notundan sonra seçildiyse hangisi ve ne kanıtlıyor (Metodoloji §2).
-- **Test edilen tam ifade:** Ajanın geri okuması. Kullanıcı onayladı mı?
+- **Kullanıcının cümlesiyle:** "Gece kayda değer hareket eden NQ'yu, sabah gelen büyük oyuncular ilk yarım saatte gece aralığının belirgin dışına çıkarıp orada tutarsa, fiyat o yönde gitmeye eğilimlidir. Sebep: NY'deki büyük oyuncular, gecenin nispeten hacimsiz hareketini ya kabul ya da reddeder." Fikir kullanıcının; 2023-2025 arasında gözlemlediğini düşünüyor. Kurallar 29.12.2026'da konuşularak netleşti.
+- **Okunan teori notları:** Yok (evrenin ilk girişimi).
+- **Test edilen tam ifade:** Kullanıcı 29.12.2026'da, kaynak taramasından önce onayladı.
+  - **Gece hareketi:** önceki işlem gününün 16:01 fiyatından bugün 09:30'a net değişim (NY saati). Hafta sonunda cuma 16:01'den; önceki gün yarım günse o günün resmî kapanışından.
+  - **Kayda değer gece:** net değişimin mutlak değeri, önceki 20 gecenin mutlak net değişimlerinin ortancasından büyük.
+  - **Sınırlar:** Londra 08:00'den (çoğu gün 03:00 NY) 09:30 NY'ye kadarki en yüksek ve en düşük fiyat. Asya bilerek dışarıda: kullanıcıya göre düşük hacimli hareketi anlamsız.
+  - **Karar:** 09:30-10:00'ın en az 15 dakikası (toplam, 1 dakikalık kapanışlarla) aynı sınırın dışında ve 10:00'daki fiyat da o sınırın dışında. En az uzaklık şartı yok.
+  - **Yön:** tepenin üstünde alış, dibin altında satış. Gece yönüyle aynıysa "kabul", tersse "ret".
+  - **Giriş ve çıkış:** 10:01'de giriş, 15:30'da çıkış, stop yok. Günde en çok bir işlem.
+  - **İşlem yok:** fiyat aralığın içindeyse ya da yarım günse. 08:30 veri günleri dahil.
+  - **Dışarıda bırakılanlar:** hacim, stop ve en az uzaklık. Sonradan eklenen her versiyon deneme sayılır.
 
 ### 3. Mekanizma ya da arama uzayı
 
 - **Teori ucu:**
-  - Kim ödüyor, neden zorunda, ne zaman yapıyor, neden hâlâ ödüyor, neden herkes yapmıyor? İsteğe bağlı: teori etkinin neyle büyüyüp küçüleceğini de söylüyorsa en çok 1–2 değişken ve beklenen yön buraya yazılır; yalnızca teoriyi sınıyorsa (doz-tepki) deftere yazılır ama aday sayılmaz, kurala süzgeç ya da ağırlık olarak girerse aday sayılır.
-  - Mekanizma zincirinin her halkası için kanıt etiketi: [B] resmî belge, [M] makale verisi, [Ç] çıkarım.
-  - Bilinirlik: fikir bilinen ya da yayımlanmış mı, kaynağı ne, yayından sonra ne oldu?
-- **Madencilik ucu:** Neyin arandığı ve arama uzayının sınırları. Başlangıç noktası yalnızca nereye bakılacağını söyler; karar anları resmî belgelerdeki olay saatlerinden alınabilir.
-  - **Hücre sayısı:** Kural, parametre, enstrüman ve karar anı sayısı. Toplam hücre sayısı elle sayılmaz; kod veri olmadan kuru çalıştırılarak üretilir ve buraya o çıktı yazılır.
+  - **Kim ödüyor, neden zorunda:** NY'de tek seferde giremeyecek kadar büyük emri olanlar; emri böldükleri için kalan parçaları daha kötü fiyattan doldururlar. Kimler olduğu taramada adlandırılacak.
+  - **Ne zaman:** ilk parçalar 09:30-10:00'da yönü belli eder, kalanı güne yayılır. Çıkış 15:30, son 30 dakikanın kapanış akışından uzak durmak için.
+  - **Gecenin rolü (kullanıcı):** büyük gece ya ince hacimde sapmış fiyattır (NY düzeltir, ret) ya da gerçek bilgidir (NY katılır, kabul). Sakin gecede yargılanacak bir şey yoktur.
+  - **Neden hâlâ ödüyor, neden herkes yapmıyor:** açık. NQ'da kapasite büyük olasılıkla büyük, yani küçük kapasite savunması yok. Tarama ve ön elemede zorlanacak.
+  - **Doz-tepki (kurala girmez, aday sayılmaz):** (1) gece hareketi (tipik geceye oranla) büyüdükçe etki büyür; (2) fiyatın sınıra uzaklığı (tipik ilk yarım saat hareketine oranla) arttıkça etki büyür. Uzaklık iki ölçüyle: 10:00 fiyatı ve 30 dakikanın ortalaması; ret ve kabul ayrı. Rette ters dönebilir: fiyat dünkü kapanışın altına indiyse düzeltilecek sapma kalmamıştır. Gruplar kendi oynaklıklarına bölünerek karşılaştırılır.
+  - **Diğer beklentiler:** ret kabulden güçlü; 10:00'da dışarıda olan günler, 15 dakikayı dışarıda geçirip içeri dönenlerden iyi.
+  - **Halkalar (hepsi taramadan önce [Ç]):**
+    - Büyük oyuncular gece hareketini açılışta kabul ya da reddeder [Ç].
+    - Bu karar 09:30-10:00'da gece sınırının dışında tutunma olarak görünür [Ç].
+    - Emirler güne yayılır [Ç].
+    - Kalan parçalar fiyatı öngörülebilir biçimde iter; piyasa bunu 10:00'da baştan fiyatlamaz [Ç]. En zayıf halka.
+    - Gece hareketi ince hacimde oluşur [Ç]; hacim ön elemede ölçülür.
+  - **Bilinirlik:** Açılış aralığı kırılımı çok bilinen bir fikir; fark gece hareketi ve gece aralığı. Kaynağı ve sonrası taramadan sonra yazılacak. Bizimkine çok benzeyen bir kuralı ABD endekslerinde 2010-2018 ya da 2026 verisiyle sınayan çalışmaların yalnızca künyesi ve dönemi yazılır, sonucu açılmaz.
+- **Madencilik ucu:** Uygulanmaz (teori girişimi).
+  - **Hücre sayısı:** Uygulanmaz.
 
 ### 4. Veri
 
-- **Enstrüman ve dönem:**
-- **Örneklem içi ve holdout ayrımı:** Hangi dönem hangisi. Örneklem içi bölünecekse (keşif ve doğrulama) aday dilim açılışta kilitlenir (araçta `dilim-tanimla`) ve ön eleme kilitsiz kısımla yapılır; kesin bölme §5'teki güç hesabından sonra yazılır. Bölme gerekmezse dilim kayıtlı olarak açılır; araç daraltmaya izin vermez.
+- **Enstrüman ve dönem:** NQ, 2010-06 → 2026-10-16 (1 dakikalık; spread için TBBO 2016'dan itibaren).
+- **Örneklem içi ve holdout ayrımı:** Kullanıcının seçimi: geliştirme 2019-01 → 2025-12 (gözlem yılları burada kalır); OOS 2010-06 → 2018-12 ve 2026-01 → 2026-10-16. Araçta 2019 öncesi kilitli dilim, 2026 holdout olarak tanımlanır (veri kopyalanmadan önce).
 - **Holdout temiz mi:** Dönem evrende açılmış ya da başka bir girişimin örneklem içinde kalmışsa (`python3 -m cekirdek donem-kullanimi`) u kaç, mekanizma neden farklı? Holdout tabanı u ile değişmez; bu yoldan çıkan GO şartlıdır (Metodoloji §2).
 - **Holdout okuma kuralı:** Ne zaman ve kim tarafından açılacak. Holdout kodu açılıştan önce örneklem içi veriyle kuru çalıştırılır.
 - **Örneklem kenarındaki olaylar:** Penceresi veri başlangıcından önceye, holdout sınırının öbür yanına ya da yayımlanmamış bir girdiye düşen olaylar nasıl ele alınır? Kaç tane olması bekleniyor?
