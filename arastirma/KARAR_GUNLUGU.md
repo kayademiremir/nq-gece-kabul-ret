@@ -482,6 +482,10 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **N002 (Neon, kodumuz ve sonuçlarımız verilmeden):** 580 işlemin günü ve yönü birebir aynı (305, 241, 34). 2026'nın bütün işlemleri aynı.
 - **Hata (Claude):** Tutunma çıkışında kapanış tam sınır fiyatındaysa kod, logaritma yuvarlaması yüzünden bazen "içeride" bazen "dışarıda" sayıyordu. Kodun yazdığı ve görev metnindeki tanım "sınırda ya da içeride"; giriş kuralı da yalnızca sınırın kesin dışını dışarıda sayar. 23 işlemin çıkış dakikası farklı (2010-2018'de 21, 2019-2025'te 2).
 - **Yapılacak:** Tek satır düzeltme (`stop_platosu.py`); D035, D037 ve çıkışın seçildiği D022, D023, D030 düzeltilip yeniden çalıştırılır (deneme sayılmaz). Eski ve yeni sonuç birlikte yazılır. Kural ve seçim değişmez; seçim kararını etkilerse kullanıcıyla konuşulur.
+- Düzeltme denemesi D047 (D037'in düzeltmesi, karar D045) açılmış dilim verisini okudu (2026-12-29T17:35:01Z); deneme sayılmaz (Metodoloji §4.1).
+- Düzeltme denemesi D047 (D037'in düzeltmesi, karar D045) açılmış dilim verisini okudu (2026-12-29T17:35:01Z); deneme sayılmaz (Metodoloji §4.1).
+- Düzeltme denemesi D050 (D030'in düzeltmesi, karar D045) açılmış dilim verisini okudu (2026-12-29T17:35:23Z); deneme sayılmaz (Metodoloji §4.1).
+- Düzeltme denemesi D050 (D030'in düzeltmesi, karar D045) açılmış dilim verisini okudu (2026-12-29T17:35:23Z); deneme sayılmaz (Metodoloji §4.1).
 
 ## Konsey
 
