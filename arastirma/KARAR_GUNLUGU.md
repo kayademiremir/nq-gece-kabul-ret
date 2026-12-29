@@ -593,6 +593,166 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 
 _Görüşler birleştirilmez: iki Tur 1 önerisi kullanıcıya yan yana, ayrılıklar seçenek olarak gelir. Bulunan hatalar düzeltilir; tercih ve karar kullanıcınındır. İki modelin anlaşması kanıt sayılmaz._
 
+### K002 · Tur 1 · 2026-12-29T13:50:57Z
+
+- **Asıl kayıt:** `KONSEY.jsonl` no 5 (istek) ve 6 (sonuç); bu blok türetilmiş görünümdür
+- **Sorulma:** bu kayıttaki 2. Tur 1; aynı soru (`sha256:9ec130cb8871cfc5`) 1. kez · önceki Tur 1'ler: K001 (2026-12-29, “Girişim: 'Girisimler/ABD_Endeks/01_GeceKabulRet'. …”)
+- **Kullanıcı onayı:** kanca · §5.3 (eşikler ve karşılaştırma bazı)
+- **Claude'un görüşü mühürlendi:** `Claude Opus 5.6` · `sha256:6161e5f08427f534174e92721297ded7e24a3ce01fdded1c3075f426669d247f` (Trade dışında; Neon'a gösterilmedi, izin ayarında yasak; metni Tur 2'de yazılır)
+- **Neon:** Gemini `gemini-4-neon-high` (agy'nin bildirdiği model: `gemini-4-neon-high`) · agy 1.6.5 · plan modu, sandbox, izin kipi `request-review` · conversation_id `5324b3db-2319-462d-a62c-5f8ba54d5fde` · 272 sn
+- **Token kullanımı:** `{"input_tokens": 153528, "output_tokens": 37992, "thinking_tokens": 30231, "cache_read_tokens": 315708, "total_tokens": 191520}`
+- **agy durumu:** `SUCCESS`
+- **Reddedilen eylemler:** yok
+- **Web (0):** yok
+- **Okuduğu yollar (15):** `read_file:Metodoloji.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/KARAR_GUNLUGU.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/DENEME_DEFTERI.jsonl`, `read_file:Girisimler/ABD_Endeks/GIRISIM_LISTESI.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/KARAR_GUNLUGU.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/gunler.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/DENETIM.jsonl`, `read_file:Kaynaklar/ContextNotları/00_DIZIN.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/ana_test.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/maliyet.py`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/versiyon2.py`, `read_file:Kaynaklar/ContextNotları/K_CARVER_Systematic_Trading.md`, `read_file:Girisimler/ABD_Endeks/01_GeceKabulRet/kod/stop_yerleri.py`, `read_file:Kaynaklar/ContextNotları/K_NARANG_Inside_the_Black_Box.md`, `read_file:Kaynaklar/ContextNotları/K_CHANAT_Algorithmic_Trading.md`
+- **İzin:** okuma kökü `.`; okuma yasağı: `Data's`, `.git`, `/home/kaya/.local/share/trade_konsey/muhur/abd_endeks_01_k002_claude.md`, 13 girişim `veri/` klasörü; her zaman yasak: write_file(*), command(*), mcp(*), execute_url(*); web: read_url(*) izinli, search_web kurala tabi değil; ikisi de kayıtlı
+
+**Soru metni:**
+
+> NQ'da gün içi bir kuralımız var. Teori: belirgin bir gece hareketinden sonra büyük New York oyuncuları 09:30–10:00'da fiyatı gece aralığının (Londra 08:00 – 09:30 NY) dışına itip orada tutarak geceyi kabul ya da reddeder. Büyük emirler güne yayıldığı için fiyat 15:30'a kadar aynı yönde sürer.
+>
+> Kural: 30 dakikanın en az 15'i aynı sınırın dışında, 10:00 fiyatı da dışarıda ve sınıra yeterince uzak. Giriş 10:01, çıkış 15:30, stop yok. 2019–2025'te 186 işlem var, en kötü gün −%4,5 (−2,2σ; σ son 20 günün 10:01–15:30 oynaklığı).
+>
+> Girişten uzaklık (medyan): geçilen sınır 0,52σ, gecenin öbür ucu 1,48σ (%10–%90 arası 0,85–2,49σ).
+>
+> 1) Bu teorinin gün içinde geçersiz olduğu an ya da seviye nedir? Kullanıcının fikri gecenin öbür ucu; onu da değerlendir, başka fikrin varsa yaz.
+> 2) OOS'tan önce tek bir stop ya da çıkış kuralı ekleme hakkımız var. Hangisini, hangi gerekçeyle seçersin? Stop koymamak da bir seçenek.
+> 3) Önerdiğin kural hangi durumda zarar verir?
+>
+> Yeni ayar sayısını en azda tut. Birkaç stop deneyip en kârlısını seçmek yasak.
+
+**Neon'un görüşü (Tur 1, Claude'un görüşünü görmeden; ham):**
+
+> **Özet görüş:** OOS'tan önce strateji kuralına **stop eklememeyi** (mevcut Versiyon 2 ve 10:01–15:30 zaman çıkışıyla temiz OOS'a gitmeyi) öneriyorum; çünkü teorinin mantıksal geçersizlik ölçütü ("geçilen sınırın içinde yeniden tutunma") ile kullanıcının önerdiği "gecenin öbür ucu"nun ikisi de pratikte ciddi yapısal kusurlar taşıyor ve henüz OOS'ta varlığı doğrulanmamış bir kurala beklenen Sharpe etkisi gürültünün içinde kalan bir çıkış eklemek testi kirletir. Tek trader hesabını olası bir −%6–10 gün içi şoktan koruma ihtiyacı ise bir alfa/strateji kuralı değil **icra/felaket koruması** sorunudur ve OOS geçildikten sonra canlı katmanda (optimize edilmeden, sabit geniş oynaklık veya hesap limiti olarak) ayrıca çözülmelidir.
+>
+> ---
+>
+> ### Önce çerçeve eleştirisi: iki ayrı soru tek karara sıkıştırılıyor
+>
+> Sorudaki çerçeve iki farklı amacı aynı "OOS öncesi stop" kutusuna koyuyor:
+>
+> 1. **Alfa / teori geçersizliği çıkışı:** "Fiyat şu seviyeye/duruma gelince 15:30'a kadar kalan beklenen getiri sıfıra ya da negatife döner; çıkmak Sharpe'ı artırır."
+> 2. **Hesap / felaket koruması:** "NQ 22.800'deyken 1 MNQ (~45.600 $ nominal) üzerinde −%4,5'lik bir gün ~2.050 $ zarar demektir; [tutar] $'lık şahsi hesapta veya prop günlük limitinde beklenmedik bir −%6–10 gün içi şoktan sağ çıkmak gerekir."
+>
+> **Kanıt:** [Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md#L33-L37) (*"Strateji prop kurallarına göre şekillendirilmez. Önce strateji bulunur, sonra ona uygun kuralları olan bir prop firması seçilir"*), [Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md#L94) (*"Risk yönetimi edge yaratmaz, var olan edge'i korur"*), [Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md#L124) (*"Prop hesabının düşüş limiti hesap riskidir, stratejiyi bırakma kararı değildir"*), [K_CHANAT_Algorithmic_Trading.md](file:///home/kaya/Desktop/Trade/Kaynaklar/ContextNotları/K_CHANAT_Algorithmic_Trading.md#L144) (kara kuğu sigortası ile strateji kuralı ayrımı).
+>
+> Bu iki amaç karıştırıldığında, ya **hesabı korumayan bir teori stopu** (ör. 4,3σ uzaktaki gece ucu) ya da **alfayı bozan bir hesap stopu** (ör. 0,85σ'daki dar gece ucu) ortaya çıkar.
+>
+> ---
+>
+> ### 1) Teorinin gün içinde geçersiz olduğu an ya da seviye nedir?
+>
+> Giriş kuralı ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L14-L39), [gunler.py](kod/gunler.py#L85-L87), [versiyon2.py](kod/versiyon2.py#L21-L25)) iki şey iddia ediyor:
+> - **İddia A (karar):** Büyük NY oyuncuları 09:30–10:00'da fiyatı Londra 08:00–09:30 sınırının belirgin dışına itip orada tutmuştur (≥15 dk dışarıda + 10:00 dışarıda + uzaklık ≥ 0,70 × tipik 30 dk hareketi).
+> - **İddia B (devam):** Bölünmüş büyük emirlerin kalan parçaları 15:30'a kadar aynı yönde baskı kurar.
+>
+> #### A. Teoriye mantıksal olarak en sadık geçersizlik anı
+> Teorinin birebir mantıksal değili, tek bir fiyat dokunuşu değil, **fiyatın geçilen sınırın içine geri dönüp orada tutunmasıdır** (girişin ayna görüntüsü: ör. kayan 30 dakikanın en az 15'i sınırın içinde ve sonunda içeride). Büyük oyuncular fiyatı artık dışarıda tutamıyorsa, kırılım reddedilmiş ve piyasa gece aralığına geri kabul edilmiştir.
+> - **Sorunu:** Kavramsal olarak en temiz tanım olmasına karşın pratikte kötü bir stop kuralıdır. Geçilen sınır girişten medyan yalnızca **0,52σ** uzaktadır ([DENEME_DEFTERI.jsonl](DENEME_DEFTERI.jsonl#L38), D019). Etki gerçekken bile normal gün içi salınımlarla sık tetiklenir (D019 Dünya A'da Sharpe **1,25 → 1,05** düşüyor); ayrıca ani şoklarda en az 15–30 dk geç tepki verir ve borsada bekleyen doğal bir stop emri olarak girilemez.
+>
+> #### B. Kullanıcının fikri: "Gecenin öbür ucu" değerlendirmesi
+> Kullanıcının fikri (long için Londra 08:00–09:30 `dip`, short için `tepe`):
+> - **Güçlü yanları:**
+>   - **Sıfır yeni sayısal parametre** ([stop_yerleri.py](kod/stop_yerleri.py#L29-L30)).
+>   - Fiyat tüm Avrupa aralığını tersine aştığında, ilk 30 dakikalık kırılımın bir boğa/ayı tuzağına döndüğü ve karşı yönde yeni bir karar verildiği kesindir.
+>   - 10:01'de borsaya doğrudan stop emri olarak bırakılabilir.
+>   - D019'da Dünya A'da görece az zarar veriyor (**1,25 → 1,20**), Dünya B'de iyileştiriyor (**1,16 → 1,23**) ([DENEME_DEFTERI.jsonl](DENEME_DEFTERI.jsonl#L38)).
+> - **Dört ciddi zayıflığı:**
+>   1. **Çok geniş ölçek dağınıklığı (`0,85σ – 4,30σ`, D019):** Bu mesafe NY seansının oynaklığını değil, **Londra 08:00–09:30 kutusunun genişliğini** yansıtır. Londra sakin geçtiyse (%10 dilimi **≤ 0,85σ**) stop normal gün içi gürültünün içinde kalıp erken keser; Londra geniş geçtiyse (08:30 veri sürprizi vb.; %90 dilimi **≥ 2,49σ**, maksimum **4,30σ**) teori çoktan çöktüğü hâlde stop çalışmaz ve tam da en riskli günde korumaz.
+>   2. **Gece–Avrupa ve Kabul–Ret asimetrisi:** Gece hareketi `16:01–09:30`, sınırlar `Londra 08:00–09:30` olarak tanımlı ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L16-L18)). Hareket Asya'da olup Avrupa yatay geçtiyse "gecenin öbür ucu" gecenin başlangıcı bile değildir, dar bir Avrupa kutusunun dibidir. Ayrıca ret günlerinin çoğunda (53'te 34; kabulde 215'te 18; [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L157), D004) Avrupa zaten gece yönünün tersine dönmüş oluyor; aynı stop kuralı kabul (150 işlem) ve ret (36 işlem; [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L230)) için yapısal olarak farklı davranır.
+>   3. **Likidite mıknatısı / stop yığılması (varsayım):** Londra yüksek/düşük seviyesi NQ'da yaygın izlenen bir teknik çizgidir; bu seviyeye piyasa stopu koymak, birkaç ticklik stop taramalarına ("stop hunting"; [K_CHANAT_Algorithmic_Trading.md](file:///home/kaya/Desktop/Trade/Kaynaklar/ContextNotları/K_CHANAT_Algorithmic_Trading.md#L126)) ve seviye kırılırken yüksek kaymaya açık bırakır.
+>   4. **Özel bir kenar durum (bilinmeyen):** Karar `09:59` kapanışıyla, giriş `10:01` açılışıyla veriliyor ([gunler.py](kod/gunler.py#L72), [maliyet.py](kod/maliyet.py#L24)). 10:00 makro verisinin vurduğu günlerde `10:01` giriş anında fiyatın bazı yakın seviyelere göre zaten ters tarafta kalıp kalmadığı ([stop_yerleri.py](kod/stop_yerleri.py#L34)) `DENEME_DEFTERI.jsonl` özetinde kayıtlı değil.
+>
+> #### C. Diğer geçersizlik adayları
+> - **Geçilen sınıra tek dokunuş (medyan 0,52σ):** Giriş kuralının kendisi 09:30–10:00 arasında 14 dakikaya kadar içeri dönmeye izin verirken 10:01'den sonra tek dokunuşu geçersizlik saymak iç tutarsız; D019 Dünya A'da en büyük hasarı veriyor (**1,25 → 0,96**).
+> - **İlk yarım saatin öbür ucu (`09:30–09:59` dip/tepe, medyan 0,84σ) ve `09:30` açılışı (medyan 0,72σ):** Avrupa kutusunun keyfî genişliğinden kurtulur ve "NY'nin ilk 30 dakikalık itişi tamamen geri alındı" anlamını taşır. Kavramsal olarak `gecenin_obur_ucu`'ndan daha tutarlı, ancak 0,72–0,84σ kalın kuyruklu NQ gün içi salınımları ([DENETIM.jsonl](DENETIM.jsonl#L2), N001: gerçek işlem günleri `t-fit df = 4,90`) için fazla dardır.
+> - **Sabit volatilite seviyesi (ör. `−1,5σ` veya `−2,0σ`):** Teorideki bir grafik seviyesine değil dağılım ölçeğine dayanır; her gün tutarlı risk verir ([K_CARVER_Systematic_Trading.md](file:///home/kaya/Desktop/Trade/Kaynaklar/ContextNotları/K_CARVER_Systematic_Trading.md#L180)) ve kalabalık grafik seviyelerinden uzak durur. Bedeli: yeni bir sayısal parametre (`k`) ekler ve 20 günlük geriye dönük `sigma` ani bir şokun ilk gününde güncel kalmaz.
+> - **Zaman bazlı geçersizlik (ör. 12:00'de hâlâ zararda/içeride olmak):** Emir bölmenin ilk birkaç saatte fiyata yansıması beklentisiyle uyumlu ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L109), van Kervel & Menkveld 2019: bilginin yarısı ~3 saat), ama yeni bir saat parametresi yaratır ve 10:01–12:00 arası ani şoklarda korumaz.
+>
+> ---
+>
+> ### 2) OOS'tan önce hangi stop/çıkış kuralı seçilmeli?
+>
+> **Tek seçimim: OOS'tan önce stop KOYMAMAK** (mevcut Versiyon 2 ve 10:01–15:30 zaman çıkışıyla doğrudan `oos_2019_oncesi` testine gitmek).
+>
+> **Gerekçeler (kanıt ve varsayımları ayırarak):**
+>
+> 1. **Şu anki asıl belirsizlik çıkış değil, girişin kendisidir (kanıt):**
+>    - Ana kural (D012) eşiği kıl payı geçti (`z = 1,659`, eşik `1,645`, net Sharpe `0,63`; [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L207)).
+>    - Versiyon 2 (`0,70` uzaklık, `z = 2,970`, net Sharpe `1,13`, 186 işlem) D008/D013 uzaklık tablosu görüldükten sonra eklendi ve pencere platosunda 30 dakika komşularına göre keskin bir tepe (20 dk `0,50`, 45 dk `0,37`; D017'de orta üçte bir yalnızca 30 dk'da artıda; [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L228-L261)).
+>    - OOS'tan önce bir de stop eklemek, `2010–2018` testine **karıştırıcı değişken** sokar: OOS zayıf çıkarsa ana teorinin mi öldüğünü yoksa stopun mu kârı bozduğunu ayırt edemeyiz.
+>
+> 2. **Beklenen Sharpe kazancı gürültünün içinde; D019 gerçek piyasa sürtünmelerini dışarıda bırakıyor (kanıt + varsayım):**
+>    - **Kanıt:** [DENEME_DEFTERI.jsonl](DENEME_DEFTERI.jsonl#L38) (D019) ve [stop_yerleri.py](kod/stop_yerleri.py#L39-L57):
+>      - Dünya A'da (etki homojen) her stop Sharpe'ı düşürüyor (`1,25 → 1,23 / 1,20 / 1,05 / 0,96`).
+>      - Dünya B'de (işlemlerin %30'unda `−0,567σ` gibi sert bir ters trend varsayıldığında bile) en iyi stop Sharpe'ı yalnızca **+0,07 ile +0,09** artırıyor (`1,16 → 1,23 / 1,25`).
+>    - **Varsayım (D019'un eksik bıraktığı üç gerçekçi etki):** [stop_yerleri.py](kod/stop_yerleri.py#L39-L45) 329 dakikanın tamamında sabit varyanslı IID `t(4)` adımlar ve sıfır ek kayma varsayıyor. Gerçek NQ'da (i) 10:01–10:30 oynaklığı öğleden sonradan yüksektir (erken stop vuruşunu artırır), (ii) kısa vadeli geri çekilme/retest vardır (stopta dipte satıp dönüşü kaçırma riski), (iii) hızlı ters harekette stop-market emri ek kayma öder (N001'de kriz günlerinde TBBO spread'i `49,0` tick'e kadar çıkmıştır; [DENETIM.jsonl](DENETIM.jsonl#L2)). Bu üç etki D019'daki küçük +0,07 kazancı kolayca sıfırlayabilir veya negatife çevirebilir.
+>
+> 3. **Gün içi stop maliyeti mevcut veriyle ölçülemiyor (kanıt):**
+>    - [DENEME_DEFTERI.jsonl](DENEME_DEFTERI.jsonl#L5) (D003) ve [maliyet.py](kod/maliyet.py#L30-L38): TBBO kotasyonu yalnızca `09:59–10:05` ve `15:28–15:34` pencerelerinde ölçüldü; 10:05–15:28 arası gerçek kotasyon spread'i ve 2010–2015 TBBO'su elimizde yok ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L76)). 1 dakikalık OHLCV barlarıyla test edilecek bir stop, dolum fiyatını ve kaymasını iyimser varsaymak zorunda kalır.
+>
+> 4. **İstatistiksel güç yok, bütçe ve seçim yanlılığı maliyeti var (kanıt + varsayım):**
+>    - ~1,5σ civarında bir stop 186 işlemde kabaca ~15–25 işlemde (2,0σ'da ~5–8 işlemde) tetiklenir (varsayım: difüzyon yansıma hesabı). Bu örneklemle stopun gerçekten faydalı olup olmadığını ayırt etmek mümkün değildir ([K_CARVER_Systematic_Trading.md](file:///home/kaya/Desktop/Trade/Kaynaklar/ContextNotları/K_CARVER_Systematic_Trading.md#L126-L133)).
+>    - 3. ve son versiyon hakkını ([KARAR_GUNLUGU.md](KARAR_GUNLUGU.md#L89)) burada harcamak ortak permütasyon eşiğini yükseltir; ayrıca geliştirme verisinde stop biraz daha düşük çıkarsa "stopsuz kalsın" deme eğilimi fiilî bir seçim yanlılığı doğurur.
+>
+> 5. **Stratejinin kuyruk yapısı acil bir alfa stopunu dayatmıyor (kanıt):**
+>    - Gece boşluğu yok (15:30'da kapanıyor).
+>    - Kırılım yönünde işlem yaptığı için yapısal olarak negatif çarpık değil (D007 ölçekli çarpıklık **`+0,18`**; [DENETIM.jsonl](DENETIM.jsonl#L2)).
+>    - COVID Mart 2020, 2022 ayı piyasası ve 2025 oynaklığını içeren 7 yıllık 186 işlemde en kötü gün **−%4,5 (−2,2σ)**.
+>
+> 6. **Canlıdaki felaket koruması nereye gider?**
+>    - OOS (`2010–2018` ve `2026`) geçilirse, canlıya çıkarken borsada duran bir **felaket stopu** (ör. `−2,5σ` / `−3,0σ` veya hesap günlük kayıp tavanı) geliştirme/OOS optimizasyonu yapılmadan, yalnızca dışsal şok ve bağlantı kesintisine karşı operasyonel kilit olarak eklenir.
+>    - *(Koşullu not: Kullanıcı kişisel risk tercihi gereği OOS testine de mutlaka tek bir sert kayıp sınırı koymak istiyorsa, `0,85σ–4,30σ` arasında savrulan `gecenin_obur_ucu` yerine her gün aynı risk ölçeğini koruyan ve kalabalık grafik çizgisi olmayan geniş sabit oynaklık sınırı — ör. `−2,0σ` — daha tutarlıdır; ancak birincil önerim **stop koymamak**tır.)*
+>
+> ---
+>
+> ### 3) Önerdiğim kural ("stop koymamak") hangi durumda zarar verir?
+>
+> 1. **Düşük oynaklık rejiminde ani gün içi dışsal şok / V-dönüşü:**
+>    - Son 20 günün oynaklığı (`sigma`) düşükken (ör. 2010–2018 OOS'taki 2011, 24 Ağustos 2015, 5 Şubat 2018 benzeri sakin ortamdan ani çöküşe geçiş günleri ya da canlıda sürpriz Fed/tarife haberi), 09:30–10:00 kırılımı sonrası 10:01–15:30 arasında sert bir ters dönüş gelirse tek bir işlem **−5σ ile −8σ** arası (veya %6–10) zarar yazabilir.
+>    - Böyle 1–2 aşırı gün, `2010–2018` OOS'unda ortalamayı aşağı çekip varyansı şişirerek gerçek edge'i olan bir stratejiyi `0,50` Sharpe tabanının altına itebilir.
+> 2. **Gerçek piyasa güçlü bir "Dünya B" ise (tuzak kırılımlarda tersine zorunlu tasfiye trendi):**
+>    - Sahte kırılımlardan sonra tuzağa düşen oyuncuların kapatmaları öğleden sonraya kadar güçlü bir ters sürüklenme üretiyorsa, 15:30'a kadar beklemek kaçınılabilir kaybı büyütür (D019 Dünya B'de ~0,07–0,09 Sharpe maliyeti; gerçek ters sürüklenme daha sertse daha fazla).
+> 3. **10:00 makro verisinin 10:00–10:01 arasında teoriyi girişten önce çürütmesi:**
+>    - Karar `09:59` kapanışıyla alındığı için, 10:00'da açıklanan bir ABD verisi fiyatı tek dakikada tekrar aralığın içine (hatta öbür tarafa) savurduysa stopsuz kural yine de `10:01`'de geçersizleşmiş bir işleme girip 15:30'a kadar taşır.
+> 4. **Canlıda felaket/hesap sınırı olmadan uygulanması:**
+>    - 1 MNQ'da (NQ ≈ 22.800) −%4,5 bile ~2.050 $'dır; −%7'lik bir şok ~3.200 $ eder. [tutar] $'lık şahsi hesapta ya da dar günlük limitli prop hesabında canlıda felaket koruması konmazsa tek gün hesabı bitirebilir.
+> 5. **İcra / bağlantı kesintisi riski:**
+>    - Borsada duran bir koruma emri yoksa, 15:30 çıkış emrinin teknik arıza yüzünden iletilememesi pozisyonu kapanış sonrasına ve gece boşluğuna taşıyabilir.
+>
+> ---
+>
+> ### Bilinmeyenler (bu değerlendirmede görülemeyenler)
+>
+> - `2019–2025` Versiyon 2 işlemlerinin **gün içi en kötü sapması (MAE)** — sorudaki −%4,5 (−2,2σ) değeri `10:01 → 15:30` kapanış getirisi midir, yoksa gün içi en kötü nokta mıdır; gün içi ne kadarının −1,5σ / −2,0σ'yu geçip 15:30'da toparladığı bilinmiyor (D019 bilerek çıkış yoluna bakmadı; [stop_yerleri.py](kod/stop_yerleri.py#L18)).
+> - [stop_yerleri.py](kod/stop_yerleri.py#L34)'te hesaplanan `girişte zaten aşılmış` (`u <= 0`) sayıları ve `gecenin_obur_ucu` mesafesinin kabul vs ret kırılımı (`DENEME_DEFTERI.jsonl` D019 özetinde yer almıyor).
+> - `10:05–15:28` saatleri arasındaki gerçek NQ/MNQ kotasyon spread'i ve hızlı düşüşlerdeki stop-market kayması.
+> - Kilitli `2010–2018` ve `2026` verilerindeki gün içi şok günlerinin Versiyon 2 sinyal günlerine denk gelip gelmediği.
+>
+> ---
+>
+> ### Kullanılan web kaynakları
+>
+> Yok (web araması yapılmadı).
+>
+> ### Okunan dosyalar
+>
+> - [Metodoloji.md](file:///home/kaya/Desktop/Trade/Metodoloji.md)
+> - [KARAR_GUNLUGU.md](KARAR_GUNLUGU.md)
+> - [DENEME_DEFTERI.jsonl](DENEME_DEFTERI.jsonl)
+> - [GIRISIM_LISTESI.md](file:///home/kaya/Desktop/Trade/Girisimler/ABD_Endeks/GIRISIM_LISTESI.md)
+> - [DENETIM.jsonl](DENETIM.jsonl)
+> - [gunler.py](kod/gunler.py)
+> - [maliyet.py](kod/maliyet.py)
+> - [ana_test.py](kod/ana_test.py)
+> - [versiyon2.py](kod/versiyon2.py)
+> - [stop_yerleri.py](kod/stop_yerleri.py)
+> - [00_DIZIN.md](file:///home/kaya/Desktop/Trade/Kaynaklar/ContextNotları/00_DIZIN.md)
+> - [K_CARVER_Systematic_Trading.md](file:///home/kaya/Desktop/Trade/Kaynaklar/ContextNotları/K_CARVER_Systematic_Trading.md)
+> - [K_NARANG_Inside_the_Black_Box.md](file:///home/kaya/Desktop/Trade/Kaynaklar/ContextNotları/K_NARANG_Inside_the_Black_Box.md)
+> - [K_CHANAT_Algorithmic_Trading.md](file:///home/kaya/Desktop/Trade/Kaynaklar/ContextNotları/K_CHANAT_Algorithmic_Trading.md)
+
+
 ## Denetim
 
 ### N001 · kod-denetimi · 2026-12-29T11:03:30Z
