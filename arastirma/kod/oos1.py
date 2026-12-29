@@ -3,7 +3,8 @@
 oos1.py sema <deneme>                 kilitli dosyalar okunabiliyor mu? Araç kilitli satırları keser, boş tablo döner
 oos1.py kuru <deneme>                 2019-2025'te aynı kod: eski sonuçlarla birebir aynı mı?
 oos1.py vade <deneme>                 2010-2015 yolu (üretilen vade, sabit maliyet) 2019-2025'te
-oos1.py kalite <deneme>               2010-2018 veri kalitesi; getiriye bakmaz
+oos1.py bozuk <deneme>                2019-2025'ten gün, bar ve kotasyon silinir: kod çöküyor mu, öteki günler değişiyor mu?
+oos1.py kalite <deneme> [kuru]        2010-2018 (ya da prova için 2019-2025) veri kalitesi ve durma ölçütleri; getiriye bakmaz
 oos1.py sinav <test> <mek> <parquet>  hüküm ve raporlar
 """
 from __future__ import annotations
@@ -13,7 +14,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from cekirdek import takvim, veri, zaman
+from cekirdek import roll, takvim, veri, zaman
 import ana_test as A
 import gunler as G
 import maliyet as M
@@ -64,10 +65,10 @@ def girdi(ham, tan, kot, bas: str, bit: str, ucret, sabit_once=None):
     sabit_once: bu yıldan önce kotasyon yok, spread 2 tick sayılır (ölçülmedi, varsayım)."""
     b, vt = G.duz_barlar(ham, tan)
     d = G.tablo(b, G.aktif_kontrat(b, vt), G.gun_durumu(bas, bit))
-    d["tipik"] = np.log(d["p1000"] / d["p0930"]).abs().rolling(M.SIGMA_N).median().shift(1)
+    d["tipik"] = G.onceki_gunler(np.log(d["p1000"] / d["p0930"]).abs(), "median")
     f = M.giris_cikis(b, d)
     r = np.log(f["cikis"] / f["giris"])
-    f["sigma"] = np.sqrt((r ** 2).rolling(M.SIGMA_N).mean()).shift(1)
+    f["sigma"] = np.sqrt(G.onceki_gunler(r ** 2, "mean"))
     yil = pd.Series([g.year for g in f.index], index=f.index)
     if kot is None:
         f["sp_gir"] = f["sp_cik"] = 2.0
@@ -77,16 +78,23 @@ def girdi(ham, tan, kot, bas: str, bit: str, ucret, sabit_once=None):
         y = kot.index.tz_convert(G.NY).tz_localize(None).normalize()
         w = ham[~ham["symbol"].str.contains("-", regex=False)][["instrument_id", "symbol"]]
         w = w[w.index >= kot.index.min() - pd.Timedelta(days=1)]
-        ad = w.drop_duplicates("instrument_id").set_index("instrument_id")["symbol"]
-        vd = ad.reindex(kot["instrument_id"].groupby(y).agg("first")).values
-        vd = pd.Series(vd, index=[t.date() for t in sorted(set(y))]).reindex(f.index)
+        # Numara yıllar arasında yeniden kullanılabilir: eşleme aynı günün barlarından (konsey K003)
+        n = w.index.tz_convert(G.NY); m = (n.hour >= 9) & (n.hour < 16)
+        ad = w[m].groupby([n[m].tz_localize(None).normalize(), "instrument_id"])["symbol"].first()
+        ilk = kot["instrument_id"].groupby(y).agg("first")
+        vd = ad.reindex(pd.MultiIndex.from_arrays([ilk.index, ilk.values])).values
+        vd = pd.Series(vd, index=[t.date() for t in ilk.index]).reindex(f.index)
         f = f.join(s)
         f.loc[vd.values != d["kontrat"].str.split("_").str[0].values, ["sp_gir", "sp_cik"]] = np.nan
         olcum = yil >= (sabit_once or 0)
-        print("kotasyonu olmayan ya da başka vadeden gün:", int((f["sp_gir"].isna() & olcum).sum()), "/", int(olcum.sum()))
+        yok = {k: int((f[k].isna() & olcum).sum()) for k in ("sp_gir", "sp_cik")}
         for k in ("sp_gir", "sp_cik"):
             f[k] = f[k].fillna(f[k].rolling(60, min_periods=1).mean().shift(1))
             f.loc[~olcum, k] = 2.0
+        kalan = int(f[["sp_gir", "sp_cik"]].isna().any(axis=1).sum())
+        f[["sp_gir", "sp_cik"]] = f[["sp_gir", "sp_cik"]].fillna(2.0)     # öncesinde hiç ölçüm yoksa varsayım
+        f.attrs.update(kotasyonsuz=max(yok.values()), olculen=int(olcum.sum()))
+        print("kotasyonu olmayan ya da başka vadeden gün (giriş, çıkış):", list(yok.values()), "/", int(olcum.sum()), "| öncesinde ölçüm olmadığı için 2 tick sayılan:", kalan)
         print(f.assign(sigma_bp=f["sigma"] * 1e4).groupby(yil)[["sp_gir", "sp_cik", "sigma_bp"]].mean().round(2).to_string())
     f["ucret"] = yil.map(ucret)
     return b, d, f
@@ -105,7 +113,7 @@ def cikis_ekle(b, d, f):
         sat = [kt[-1]]
         for k, sev in ((CIKIS, sin[g]), (IZLE, ob[g])):
             a, i = S.cikis_tutunma(c, son, gi, y, np.log(gi / sev) * y, 10)
-            fi[k].append(a); sat.append(kt[-1] if i < 0 else kt[i])
+            fi[k].append(a); sat.append(kt[-1] if np.isnan(a) else kt[i])
         ic.append(sat)
     br, ma, er = S.getiri(pd.DataFrame(fi, index=d.index), d, f)
     ad = [S.YOK, CIKIS, IZLE]
@@ -130,8 +138,13 @@ def rapor(b, tam, f, dosya=None) -> dict:
     bir = A.getiriler(d, f, d["yon"].where(d["buyuk"], 0))
     iki = A.getiriler(d, f, d["yon"].where(d["buyuk"] & (u >= V.SINIR), 0))
     k = A.karar(iki["olcekli"], yil)
+    assert iki[["net", "olcekli"]].notna().all().all()
+    if dosya:                                            # rapordan önce: rapor çökerse seri kaybolmasın
+        iki.set_index(pd.to_datetime([str(g) for g in iki.index]).rename("gun"))[["net", "olcekli", "yon"]].to_parquet(dosya)
+    gecti, etki_yok = k["sharpe_etkin"] >= TABAN, 1 - A.Z / np.sqrt(yil)
     print(f"\n=== HÜKÜM (stopsuz versiyon 2): {len(d)} gün, {yil:.2f} yıl, {k['n']} işlem, etkin n {k['etkin_n']}, z {k['z']:.3f}, "
-          f"net Sharpe {k['sharpe_yil']:.3f}, taban {TABAN}: {'GEÇTİ' if k['sharpe_yil'] >= TABAN else 'KALDI'}")
+          f"net Sharpe {k['sharpe_etkin']:.3f} (satır sayısıyla {k['sharpe_yil']:.3f}), taban {TABAN}: {'GEÇTİ' if gecti else 'KALDI'}"
+          + ("" if gecti else f" | etiket: {'etki yok' if k['sharpe_etkin'] < etki_yok else 'güç yetmedi'} (sınır {etki_yok:.2f}; %80 güçle dışlanan net Sharpe {TABAN + .842 / np.sqrt(yil):.2f})"))
     print("ham yüzde Sharpe", round(A.karar(iki["net"], yil)["sharpe_yil"], 2), "| ana kural (uzaklıksız) Sharpe", round(A.karar(bir["olcekli"], yil)["sharpe_yil"], 2),
           "| başabaş kayma bp", round(A.ek_kayma(iki, yil, 0.0), 1), "| 0,5 kayması bp", round(A.ek_kayma(iki, yil, 0.5), 1),
           "| en iyi 5 çıkınca net bp", round(iki["net"].sort_values().iloc[:-5].mean() * 1e4, 1))
@@ -147,20 +160,25 @@ def rapor(b, tam, f, dosya=None) -> dict:
                       A.ozet("alış", iki[iki["yon"] == 1]), A.ozet("satış", iki[iki["yon"] == -1])])
     print("\n=== KARŞILAŞTIRMA"); print(t.round(3).to_string(index=False))
     o = t["olcekli_ort"]
-    print("konsey işareti (sakin ya da momentum versiyon 2'den kötü değil):", bool(max(o[1], o[2]) >= o[0]))
+    print("konsey işareti (versiyon 2 ikisinden de büyük değil; 2026'dan önce konsey):", bool(max(o[1], o[2]) >= o[0]))
     print("\n=== YILLAR"); print(pd.DataFrame([A.ozet(str(a), z) for a, z in iki.groupby(yg(iki))]).round(3).to_string(index=False))
 
+    if not gecti:
+        print("\nTaban geçilmedi: risk çıkışı ve 5/3 yazdırılmaz.")
+        return {"iki": iki, "yil": yil, "k": k}
     e = d.index.isin(iki.index)
     net, x, ic, er = cikis_ekle(b, d[e], f[e])
     assert np.allclose(net[S.YOK], iki["net"])
-    dd, sr = tipik_dusus(net, ic), pd.Series({a: A.karar(x[a], yil)["sharpe_yil"] for a in x})
+    dd, sr = tipik_dusus(net, ic), pd.Series({a: A.karar(x[a], yil)["sharpe_etkin"] for a in x})
     gercek = pd.Series(D.dusus(net.to_numpy(), ic.to_numpy())[0], index=net.columns)
     print("\n=== RİSK ÇIKIŞI (düşüşler %, 1x)")
     print(pd.DataFrame({"erken çıkan": er.sum(), "net bp": net.mean() * 1e4, "Sharpe": sr, "tipik düşüş": dd * 100, "gerçekleşen düşüş": gercek * 100,
                         "en kötü gün, gün içi": ic.min() * 100}).round(3).to_string())
     kucul, kayip = 1 - dd[CIKIS] / dd[S.YOK], sr[S.YOK] - sr[CIKIS]
-    alindi = kucul >= DUSUS_PAY and kayip <= SHARPE_PAY
-    print(f"{CIKIS}: tipik düşüş %{100 * kucul:.0f} küçüldü (en az %10), Sharpe kaybı {kayip:+.2f} (en çok 0,10): {'EKLENİR' if alindi else 'EKLENMEZ'}")
+    alindi = kucul >= DUSUS_PAY and kayip <= SHARPE_PAY and sr[CIKIS] >= TABAN
+    print(f"{CIKIS}: tipik düşüş %{100 * kucul:.0f} küçüldü (en az %10), Sharpe kaybı {kayip:+.2f} (en çok 0,10), kendisi {sr[CIKIS]:.2f} (en az {TABAN}): {'EKLENİR' if alindi else 'EKLENMEZ'}")
+    kay = (net[CIKIS] - er[CIKIS] * 2 * A.TICK / f["giris"][e]) / f["sigma"][e]
+    print("erken çıkışa 2 tick ek kayma ile Sharpe", round(A.karar(kay, yil)["sharpe_etkin"], 2))
 
     y5, _ = V.pencere_tablosu(b, tam, 5)
     ek = d["buyuk"] & (d["yon"] != 0) & (u < V.SINIR) & (y5["yon"] == d["yon"]) & (V.uzaklik(y5) >= SINIR_53) & f["sigma"].notna()
@@ -171,9 +189,6 @@ def rapor(b, tam, f, dosya=None) -> dict:
             hep = pd.concat([x[a], x3[a]]).sort_index()
             print(f"{a}: net {n3[a].mean() * 1e4:.1f} bp, ölçekli {x3[a].mean():.3f} ± {x3[a].std(ddof=1) / np.sqrt(len(x3)):.3f}; "
                   f"Sharpe eklenmeden {sr[a]:.2f}, eklenince {A.karar(hep, yil)['sharpe_yil']:.2f}")
-    if dosya:
-        ix = pd.to_datetime([str(g) for g in iki.index]).rename("gun")
-        iki.set_index(ix)[["net", "olcekli", "yon"]].to_parquet(dosya)
     return {"iki": iki, "yil": yil, "k": k, "sr": sr, "dd": dd, "ek": int(ek.sum())}
 
 
@@ -184,6 +199,69 @@ def birlesik(iki, yil: float) -> None:
     top = 1724 / A.GUN_YIL + yil
     print(f"\n=== GELİŞTİRMEYLE BİRLİKTE: {len(t)} işlem, Sharpe {A.karar(t['olcekli'], top)['sharpe_yil']:.2f}, "
           f"0,5 kayması {A.ek_kayma(t, top, 0.5):.1f} bp, başabaş {A.ek_kayma(t, top, 0.0):.1f} bp")
+
+
+def kalite(no: str, donem: str) -> None:
+    """Getiri hesaplamaz. Durma ölçütleri ön kayıt eki 5'te; biri tutmazsa sınav çalıştırılmaz."""
+    import veri_kalitesi as K
+    ham, tan, kot = yukle(no, donem)
+    bas, bit, ilk = (BAS, BIT, 2016) if donem == "oos1" else ("2019-01-02", "2025-12-31", 2019)
+    print("bar", ham.index.min(), "->", ham.index.max(), "| kotasyon", kot.index.min(), "->", kot.index.max(), len(kot))
+    K.denetle(ham, tan, bas, bit, 2010 if donem == "oos1" else 2020)
+    b, d, f = girdi(ham, tan, kot, bas, bit, lambda y: 1.0, sabit_once=ilk)
+    akt = G.aktif_kontrat(b, roll.vadeler(tan))
+    dur, res = K.veriden_gun_durumu(b, akt), G.gun_durumu(bas, bit)
+    fark = [(str(g), dur.get(g, "kapali"), res[g]) for g in res.index if dur.get(g, "kapali") != res[g]]
+    gr = {k: z.sort_index() for k, z in b[["open"]].groupby(b["kontrat"])}
+    an = lambda s: [(d.at[g, "kontrat"] in gr) and zaman.yerel_ani_utc([g], s, G.NY)[0] in gr[d.at[g, "kontrat"]].index for g in d.index]
+    e1, e2, ek = ~np.array(an("10:01")), ~np.array(an("15:30")), d["eksik"].astype(bool).to_numpy()
+    sorun = e1 | e2 | ek
+    print("eksik gün", int(ek.sum()), "| 10:01 barı yok", int(e1.sum()), "| 15:30 barı yok", int(e2.sum()), "|", [str(g) for g in d.index[sorun]][:15],
+          "| eşiği olan gün", int(d["esik"].notna().sum()))
+    x = b[b["kontrat"].values == akt.reindex(b["seans"]).values]
+    y = x.index.tz_convert(G.NY); dk = np.asarray(y.hour * 60 + y.minute); ay = np.asarray(y.month)
+    sic = [float(np.median(x["volume"][(dk == 570) & np.isin(ay, m)]) / max(np.median(x["volume"][(dk == 569) & np.isin(ay, m)]), 1)) for m in ((12, 1, 2), (6, 7, 8))]
+    bozuk = ((kot["bid_px_00"] <= 0) | ~(kot["ask_px_00"] > kot["bid_px_00"])).mean()
+    gun = kot.index.tz_convert(G.NY).tz_localize(None).normalize()
+    w = ham[~ham["symbol"].str.contains("-", regex=False)]; w = w[w.index >= kot.index.min() - pd.Timedelta(days=1)]
+    cok = w.groupby("instrument_id")["symbol"].nunique()
+    sp = (kot["ask_px_00"] - kot["bid_px_00"]) / A.TICK
+    print(f"kotasyon: bozuk pay {bozuk:.5f}, spread medyan {sp.median():.1f}, %99 {sp.quantile(.99):.1f}, en çok {sp.max():.0f} tick | gün içinde birden çok vade {int((kot['instrument_id'].groupby(gun).nunique() > 1).sum())} gün"
+          f" | birden çok sembolde kullanılan instrument_id {int((cok > 1).sum())}")
+    o = {"yinelenen bar": (int(b.reset_index().duplicated([b.index.name or "index", "kontrat"]).sum()), 0),
+         "tutarsız ya da sıfır fiyat": (int(((b["high"] < b[["open", "close"]].max(axis=1)) | (b["low"] > b[["open", "close"]].min(axis=1)) | (b["low"] <= 0)).sum()), 0),
+         "resmî takvimden farklı gün": (len(fark), 0), "eksik gün ya da bar payı": (round(sorun.mean(), 4), .01),
+         "bozuk kotasyon payı": (round(float(bozuk), 5), .001), "kotasyonsuz gün payı": (round(f.attrs["kotasyonsuz"] / f.attrs["olculen"], 4), .05),
+         "09:30 hacim sıçraması 2 kattan az mevsim": (sum(s < 2 for s in sic), 0)}
+    print("\n=== DURMA ÖLÇÜTLERİ (değer, en çok)"); print(pd.DataFrame(o, index=["değer", "en çok"]).T.to_string())
+    print("takvim farkları:", fark[:10], "| hacim sıçraması (kış, yaz):", np.round(sic, 1).tolist())
+    print("SONUÇ:", "DUR: " + ", ".join(k for k, v in o.items() if v[0] > v[1]) if any(v[0] > v[1] for v in o.values()) else "devam")
+
+
+def bozuk(no: str) -> None:
+    """2019-2025 verisinden bilerek gün, bar ve kotasyon siler. Yalnızca farkları yazar."""
+    import datetime as dt
+    ham, tan, kot = yukle(no, "kuru")
+    a = girdi(ham, tan, kot, "2019-01-02", "2025-12-31", lambda y: A.UCRET_TICK)
+    def sil(x, g, s1, s2):
+        t = [zaman.yerel_ani_utc([dt.date.fromisoformat(g)], s, G.NY)[0] for s in (s1, s2)]
+        return x[~((x.index >= t[0]) & (x.index < t[1]))]
+    h = sil(ham, "2023-05-09", "00:00", "23:59")                                     # bütün gün (seansın çoğu) yok
+    h = sil(h, "2022-03-23", "15:50", "16:30"); h = sil(h, "2021-04-14", "10:01", "15:31")   # 16:00 barı; bütün işlem süresi
+    h = sil(h, "2024-02-07", "15:30", "17:05"); h = sil(h, "2020-08-05", "10:01", "10:04")   # 15:30 sonrası; giriş barı
+    q = sil(kot, "2019-01-02", "00:00", "23:59"); q = sil(q, "2019-01-03", "00:00", "23:59")
+    z = girdi(h, tan, q, "2019-01-02", "2025-12-31", lambda y: A.UCRET_TICK)
+    d0, d1 = a[1], z[1]
+    ayni = lambda k: np.isclose(d0[k].astype(float), d1[k].astype(float), equal_nan=True)
+    print("silinen veriyle eksik günler:", [str(g) for g in d1.index[d1["eksik"].astype(bool)]])
+    for k in ("esik", "tipik", "yon"):
+        print(k, "değişen gün:", [str(g) for g in d0.index[~ayni(k)]][:25])
+    print("işlemi olmayan gün:", [str(g) for g in z[2].index[z[2]["giris"].isna()]], "| 2020-08-05 girişi 10:04 barından:", bool(z[2].at[dt.date(2020, 8, 5), "giris"] != a[2].at[dt.date(2020, 8, 5), "giris"]))
+    print("eşiksiz gün (ısınma dışında):", int(d1["esik"].isna().sum() - d0["esik"].isna().sum()), "| boş spread:", int(z[2][["sp_gir", "sp_cik"]].isna().sum().sum()))
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        r = rapor(*z)
+    print("rapor çökmeden bitti; işlem sayısı", r["k"]["n"])
 
 
 def kuru(no: str) -> None:
@@ -201,7 +279,6 @@ def kuru(no: str) -> None:
 
 def vade_provasi(no: str) -> None:
     """2010-2015 yolu: tanım dosyası yerine üretilen vadeler (2019-2025), kotasyon yok."""
-    from cekirdek import roll
     ham, tan, _ = yukle(no, "kuru")
     tam, f0 = A.girdiler(no)[2], veri.turet_oku(GIR, no, "islem_girdisi_tam_2019_2025")
     u = vade_uret(2019, 2025)
@@ -227,13 +304,10 @@ if __name__ == "__main__":
         kuru(no)
     elif kip == "vade":
         vade_provasi(no)
+    elif kip == "bozuk":
+        bozuk(no)
     elif kip == "kalite":
-        import veri_kalitesi as K
-        ham, tan, kot = yukle(no, "oos1")
-        print("ilk ve son bar", ham.index.min(), ham.index.max(), "| kotasyon", kot.index.min(), kot.index.max(), len(kot))
-        K.denetle(ham, tan, BAS, BIT, 2010)
-        b, d, f = girdi(ham, tan, kot, BAS, BIT, lambda y: 1.0, sabit_once=2016)
-        print("eksik gün", int(d["eksik"].sum()), "| eşiği olan gün", int(d["esik"].notna().sum()), "| 09:30-10:00 barı 30'dan az gün", int((d["bar_pencere"] < 30).sum()))
+        kalite(no, sys.argv[3] if len(sys.argv) > 3 else "oos1")
     else:
         ham, tan, kot = yukle([no, sys.argv[3]], "oos1")
         r = rapor(*girdi(ham, tan, kot, BAS, BIT, lambda y: 1.0, sabit_once=2016), dosya=sys.argv[4])

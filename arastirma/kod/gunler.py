@@ -47,6 +47,13 @@ def gun_durumu(bas, bit) -> pd.Series:
     return pd.Series([ad[res[x]] if x in res.index else "acik" for x in g], index=g)
 
 
+def onceki_gunler(x: pd.Series, olcu: str) -> pd.Series:
+    """Önceki 20 ÖLÇÜLEN günün ortancası ya da ortalaması. Eksik gün atlanır ve kendi değeri boş
+    kalır (o gün işlem yok); sonraki 20 günü boşaltmaz (konsey K003, Neon)."""
+    r = x.dropna().rolling(GECE_N)
+    return getattr(r, olcu)().shift(1).reindex(x.index)
+
+
 def tablo(b: pd.DataFrame, aktif: pd.Series, durum: pd.Series) -> pd.DataFrame:
     """Her açık gün için bir satır. `durum`: seans -> acik | yarim | kapali."""
     gunler = [g for g in durum.index if durum[g] in ("acik", "yarim")]
@@ -59,12 +66,16 @@ def tablo(b: pd.DataFrame, aktif: pd.Series, durum: pd.Series) -> pd.DataFrame:
     for onceki, g in zip(gunler[:-1], gunler[1:]):
         if durum[g] != "acik":
             continue
-        k = gr[aktif[g]]
+        kon = aktif.get(g)
+        if kon is None:                         # o seansta hiç bar yok
+            sat.append({"gun": g, "onceki": onceki, "kontrat": None, "eksik": True})
+            continue
+        k = gr[kon]
         ix = k.index
         t_kap = an(onceki, "16:00" if durum[onceki] == "acik" else "13:00")
         t0, t930, t10 = an(g, "08:00", "Europe/London"), an(g, "09:30"), an(g, "10:00")
         i_kap, i0, i930, i10 = ix.searchsorted([t_kap, t0, t930, t10])
-        r = {"gun": g, "onceki": onceki, "kontrat": aktif[g]}
+        r = {"gun": g, "onceki": onceki, "kontrat": kon}
         # 16:00 barı tam yerinde olmalı; yoksa ondan önceki 5 dakika içindeki son bar
         j = i_kap if i_kap < len(ix) and ix[i_kap] == t_kap else i_kap - 1
         if j < 0 or (t_kap - ix[j]) > pd.Timedelta(minutes=5) or i930 <= i0 or i10 <= i930:
@@ -81,7 +92,7 @@ def tablo(b: pd.DataFrame, aktif: pd.Series, durum: pd.Series) -> pd.DataFrame:
         sat.append(r)
     d = pd.DataFrame(sat).set_index("gun")
     d["gece"] = np.log(d["p0930"] / d["p1601"])
-    d["esik"] = d["gece"].abs().rolling(GECE_N).median().shift(1)   # yalnızca önceki geceler
+    d["esik"] = onceki_gunler(d["gece"].abs(), "median")   # yalnızca önceki geceler
     d["oran"] = d["gece"].abs() / d["esik"]
     d["buyuk"] = d["oran"] > 1
     ust = (d["ust_dk"] >= TUTUNMA_DK)

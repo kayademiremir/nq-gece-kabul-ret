@@ -13,6 +13,7 @@ import pandas as pd
 from cekirdek import istatistik, veri, zaman
 import ana_test as A
 import gunler as G
+import maliyet as M
 
 SINIR = 0.70           # bütün 2019-2025 kırılımlarının uzaklık dağılımında alt üçte bir (0,694), D010
 PENCERELER = (10, 15, 20, 30, 45, 60)
@@ -45,18 +46,21 @@ def pencere_tablosu(b, d, w: int) -> tuple[pd.DataFrame, pd.DataFrame]:
     gr = {k: z.sort_index() for k, z in b[["open", "close"]].groupby(b["kontrat"])}
     sat, fi = [], []
     for g, r in d.iterrows():
+        if r["eksik"]:
+            sat.append((np.nan, 0)); fi.append((np.nan, np.nan))
+            continue
         z = gr[r["kontrat"]]
-        t0, t2 = (zaman.yerel_ani_utc([g], s, G.NY)[0] for s in ("09:30", "15:30"))
-        i0, i1, ig, ic = z.index.searchsorted([t0, t0 + pd.Timedelta(minutes=w), t0 + pd.Timedelta(minutes=w + 1), t2])
+        t0 = zaman.yerel_ani_utc([g], "09:30", G.NY)[0]
+        i0, i1 = z.index.searchsorted([t0, t0 + pd.Timedelta(minutes=w)])
         p = z["close"].iloc[i0:i1].reindex(pd.date_range(t0, periods=w, freq="1min")).ffill().fillna(r["p0930"]).to_numpy()
         us, al = (p > r["tepe"]).sum() * 2 >= w, (p < r["dip"]).sum() * 2 >= w
         sat.append((p[-1], 1 if us and p[-1] > r["tepe"] else -1 if al and p[-1] < r["dip"] else 0))
-        fi.append((z["open"].iat[ig], z["open"].iat[ic]))
+        fi.append(M.gir_cik(z, g, (pd.Timestamp("09:31") + pd.Timedelta(minutes=w)).strftime("%H:%M")))
     y = d[["p0930", "tepe", "dip", "buyuk", "esik"]].join(pd.DataFrame(sat, index=d.index, columns=["p1000", "yon"]))
     f = pd.DataFrame(fi, index=d.index, columns=["giris", "cikis"])
     r = np.log(f["cikis"] / f["giris"])
-    f["sigma"] = np.sqrt((r ** 2).rolling(20).mean()).shift(1)
-    y["tipik"] = np.log(y["p1000"] / y["p0930"]).abs().rolling(20).median().shift(1)
+    f["sigma"] = np.sqrt(G.onceki_gunler(r ** 2, "mean"))
+    y["tipik"] = G.onceki_gunler(np.log(y["p1000"] / y["p0930"]).abs(), "median")
     m = y["esik"].notna()
     return y[m], f[m]
 

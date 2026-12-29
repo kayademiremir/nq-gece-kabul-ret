@@ -19,7 +19,7 @@ TICK, UCRET_TICK, GUN_YIL, Z = 0.25, 3.8, 251.0, 1.645
 
 def getiriler(d: pd.DataFrame, f: pd.DataFrame, yon: pd.Series, ucret: float = UCRET_TICK) -> pd.DataFrame:
     """yon != 0 olan günlerin brüt ve net getirisi: log, ve giriş anındaki sigma'ya bölünmüş."""
-    m = (yon != 0) & f["sigma"].notna()
+    m = (yon != 0) & f["sigma"].notna() & f["giris"].notna()
     f, y = f[m], yon[m]
     ucret = f["ucret"] if "ucret" in f else ucret
     brut = y * np.log(f["cikis"] / f["giris"])
@@ -34,6 +34,7 @@ def karar(x, yil: float) -> dict:
     n = min(len(x), istatistik.etkin_n(x))
     s = istatistik.sharpe(x)
     return {"n": len(x), "etkin_n": round(n, 1), "z": s * np.sqrt(n), "sharpe_yil": s * np.sqrt(len(x) / yil),
+            "sharpe_etkin": s * np.sqrt(n / yil),   # etkin gözlemle (Metodoloji §4.3); OOS kararı bununla
             "gecti": bool(s * np.sqrt(n) >= Z)}
 
 
