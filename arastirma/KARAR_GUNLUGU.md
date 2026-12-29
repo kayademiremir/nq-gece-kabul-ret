@@ -223,6 +223,17 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 
 "Sağlam": gidecek kuralın net Sharpe'ı 20 ve 45 dakikada da sıfırın üstünde. İkisinden yalnızca biri sıfırın altındaysa hüküm verilmez, konuşulur. 5/3 fikri (son versiyon hakkı) bu sonuçtan sonra, OOS'tan önce konuşulur.
 
+### 2026-12-29 · Versiyon 2 ve pencere platosu (D014, D015)
+
+- **Hüküm: ortak eşik geçildi.** z = 2,970 (eşik 1,870), net Sharpe 1,13, 186 işlem (yılda 27), net ortalama 20,0 bp, medyan 19,5 bp. En iyi 5 işlem çıkınca 10,5 bp. 0,5 kayması 10,4 bp, başabaş 18,6 bp. Ham yüzdeyle z 2,53.
+- **Zayıflıklar:**
+  - Şart, uzaklık tablosu görüldükten sonra seçildi; ortak eşik bu seçimi tam karşılamaz. Geliştirme Sharpe'ı iyimserdir.
+  - Pencere platosunda 30 dakika belirgin bir tepe: versiyon 2 net Sharpe'ı 10, 15, 20, 30, 45, 60 dakikada 0,45, 0,41, 0,50, **1,13**, 0,37, 0,30. Komşular pozitif ama yarısından düşük. Ana kuralda 0,34, 0,23, 0,42, 0,63, 0,35, 0,51. Gerçek etki 1,13'ten çok komşulara yakın olabilir. (0,70 sınırı 30 dakikaya göre seçildi; öteki pencereler için ayrıca seçilmedi.)
+  - Sakin gecede aynı şart 0,083 ± 0,077, versiyon 2 0,252 ± 0,085: gecenin payı beklenen yönde, fark kesin değil.
+  - Ret yalnızca 36 işlem.
+- **Lehte:** Atılan yakın 82 işlem zararda (−17,3 bp). Yedi yılın yedisinde net ortalama pozitif (2019 yalnızca 0,7 bp). Alış ve satış ikisi de pozitif. Kesim komşuları geniş bir düzlük: atılan pay %25-%67 arasında net Sharpe 0,97-1,13.
+- **Ek 2'ye göre sonuç:** Plato "sağlam" (20 ve 45 dakika sıfırın üstünde), 1. madde geçerli: OOS'a versiyon 2 gider. 5/3 fikri OOS'tan önce konuşulacak. OOS açılmadı.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
