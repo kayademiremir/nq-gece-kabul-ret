@@ -131,3 +131,4 @@ Bu bölüm birlikte doldurulur.
 - **Grant, Wolf ve Yu (2005, JBF):** ABD endeks vadelisi, 1987-11 → 2002-09. Büyük açılış hareketinden sonra gün içi anlamlı **geri dönüş**, yukarı açılışlarda daha belirgin; alış-satış farkından sonra anlamlılık keskin azalıyor. Ret bacağıyla uyumlu, kabul bacağının aleyhine.
 - **Chen (2012, IREF):** Tayvan endeks vadelisi, 2001-2006. Açılışın ilk 10 dakikasının yönü kapanışa kadar **sürüyor**, maliyetten sonra da kârlı deniyor. Açılış penceresinin yön taşıdığı fikriyle uyumlu.
 - Makale rakamı üst sınır olarak kullanılamıyor: ön eleme "makale yoksa" yoluyla yapılacak (gereken brüt hareket hesaplanır).
+- Örneklem içi dilim 'oos_2019_oncesi' kilitlendi (2026-12-29T08:24:06Z): 2010-06-06T00:00:00Z → 2019-01-01T00:00:00Z.

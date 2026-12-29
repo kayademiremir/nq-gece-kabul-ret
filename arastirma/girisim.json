@@ -11,5 +11,13 @@
     "acilislar": [],
     "ortusme": null
   },
-  "veri": []
+  "veri": [],
+  "dilimler": {
+    "oos_2019_oncesi": {
+      "baslangic": "2010-06-06T00:00:00Z",
+      "bitis": "2019-01-01T00:00:00Z",
+      "tanim": "2026-12-29T08:24:06Z",
+      "acilislar": []
+    }
+  }
 }
