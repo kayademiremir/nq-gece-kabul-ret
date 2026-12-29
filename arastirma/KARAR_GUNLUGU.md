@@ -292,6 +292,15 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Sonuçtan bağımsız:** Seçim çıkmazsa kural stopsuz kalır ve canlıya 2,5σ felaket stopu yazılır. Teori çıkışı seçilirse canlıda yanında aynı 2,5σ felaket stopu durur.
 - **Kod:** `kod/stop_platosu.py`; ayrı yazılmış düz döngüyle 4.000 uydurma günde uyuşmayan 0.
 
+### 2026-12-29 · Stop platosu sonucu (D022)
+
+- **Hüküm: stop seçilmedi.** Komşularla en iyi nokta 1,10 (orta, 10 dakika); stopsuz 1,13, seçilmek için 1,23 gerekiyordu. OOS'a giden kural stopsuz Versiyon 2 olarak kalır. Stopsuz z 2,970, 18 adayı sayan ortak eşik 2,309: geçiyor.
+- **Oynaklık stopları:** 1-2σ arası 0,81-0,99, 2,5σ 1,06, 3σ 1,03. Yedisi de stopsuzun altında.
+- **Teori çıkışları:** 0,95-1,16. Geçilen sınır 10 dakika (1,16) ve öbür uç 10 dakika (1,16) stopsuzla başa baş; fark hatanın içinde.
+- **Neden kazandırmıyor:** Orta 10 dakika çıkışı 37 işlemi erken kapattı. Kapatılmasa ortalama −87 bp, kapatılınca −105 bp; 8'i sonunda kazanıyordu. Fiyat ortanın ötesine geçince işlem genelde zararda bitiyor, ama oradan sonra ters yönde devam etmiyor.
+- **Felaket stopunun sınırı:** Yazıldığı gibi canlıya 2,5σ konur. Geliştirmede 7 işlemde vurdu ve Sharpe'ı 1,06'ya indirdi. En kötü yüzde günü küçültmedi (18 Mart 2020: stopsuz −%4,5, stoplu −%5,1), çünkü oynak günde 2,5σ zaten %5 uzakta. Hesap riski ayrıca pozisyon ve hesap büyüklüğüyle çözülmeli.
+- **Kâğıt üzerinde izlenecek:** 5/3 ve öbür uç 10 dakika çıkışı (en kötü günü −%2,8'e, en derin düşüşü −%6,4'ten −%5,1'e indirdi; bu, sonuç görüldükten sonra fark edildi). OOS hükmüne girmez.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
