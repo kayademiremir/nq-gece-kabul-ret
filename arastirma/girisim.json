@@ -8,7 +8,20 @@
     "baslangic": "2026-01-01T00:00:00Z",
     "bitis": "2026-12-29T00:00:00Z",
     "tanim": "2026-12-29T16:31:19Z",
-    "acilislar": [],
+    "acilislar": [
+      {
+        "zaman": "2026-12-29T17:13:27Z",
+        "gerekce": "Kullanici 29.12.2026'da onayladi: son modelin 2026 sinavi, on kayit eki 8 ve 9'daki kurallarla, bir kez; once veri denetimi",
+        "denemeler": [
+          "D042",
+          "D043",
+          "D044"
+        ],
+        "git": "fb577b4",
+        "u": 1,
+        "dokunan": []
+      }
+    ],
     "ortusme": null
   },
   "veri": [

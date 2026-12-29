@@ -457,6 +457,7 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Canlı kayma sınırı (0,5 kayması):** 2010-2018 + 2026 ile 2010-2026'dan küçük olanı. Giriş ve 15:30 çıkışı o anki kotasyonla, erken çıkış tetikleyen dakikadan sonraki açılış anının kotasyonuyla karşılaştırılır. 2,5σ felaket stopu yalnızca canlıdadır.
 - **Büyütme (kullanıcı):** Canlı sonuçlar her durumda sayılır, olasılık dışı bir sonuçta model durdurulur; büyütme yalnızca canlı sonuçlara dayanır (Neon'un "şartlı GO" önerisiyle aynı).
 - **GO raporunda:** Ön kayıttaki %0,22'lik sahte GO olasılığı geçersizdir (üç sonradan seçim ve 2010-2018'e ikinci bakış); yeniden hesaplanıp yazılır.
+- **Holdout bakışı #1** (2026-12-29T17:13:27Z). Denemeler: D042, D043, D044. Gerekçe: Kullanici 29.12.2026'da onayladi: son modelin 2026 sinavi, on kayit eki 8 ve 9'daki kurallarla, bir kez; once veri denetimi. O ana kadarki deneme sayısı: 20. Döneme dokunan başka girişim yok (u = 1).
 
 ## Konsey
 
