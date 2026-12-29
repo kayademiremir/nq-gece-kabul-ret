@@ -493,3 +493,17 @@ _Görüşler birleştirilmez: iki Tur 1 önerisi kullanıcıya yan yana, ayrıl�
 - **Sıradan açılış momentumu karşılaştırması (yeni, kurala girmez):** İşlem günlerinde ilk yarım saatin yönü bizim yönümüzle tanım gereği aynı (%100); aynı günlerde kıyas bilgi vermez. Kıyas, büyük geceden sonra sınırın geçilmediği günlerde ilk yarım saatin yönünde girişle yapılır.
 - **10:01-15:30 oynaklığı (bp, 2019 → 2025):** 59, 124, 77, 138, 85, 77, 104.
 - **Ek süzgeç denemesi (sentetik):** "En iyi 5 işlem çıkarılınca ortalama pozitif" şartı ne gücü ne sahte geçişi değiştiriyor; yalnızca rapor.
+
+### 2026-12-29 · Ana test ve karşılaştırmalar (D007, D008)
+
+- **Hüküm: eşik geçilmedi.** z = 1,573 (eşik 1,645; tek yönlü p yaklaşık 0,058), yıllık net Sharpe 0,60, 266 işlem, 6,87 yıl. Ön kayıttaki etiket: **"güç yetmedi"** (0,37-0,63 arası). Kod ve güç denetimi yapılmadan No-Go yazılmaz (Metodoloji §4.1). OOS dönemlerinin ikisi de açılmadı.
+- **Zayıflıklar:** Kazanç az sayıda işleme yığılı: ortalama net 8,2 bp, en iyi 5 işlem çıkınca 1,4 bp (medyan 11,9). Ham yüzdeyle z 1,27. Yedi yılın üçünde (2019, 2022, 2025) ölçekli ortalama sıfır civarında. 0,5 kayması yalnızca 1,4 bp.
+- **Karşılaştırmalar (ölçekli ortalama ± standart hata):** ana 0,113 ± 0,072; sakin gece 0,040 ± 0,068; sınır geçilmeyen günlerde ilk yarım saat yönü −0,008 ± 0,073. İkisi de ana gruptan düşük, ama farklar gürültü içinde.
+- **Teorinin sınavları:**
+  - Gece büyüklüğü (küçük, orta, büyük): −0,092, 0,171, 0,155. Büyük grup küçükten iyi; düzgün artış yok.
+  - Uzaklık, kabul: 10:00 fiyatıyla −0,258, 0,079, 0,342; 30 dakika ortalamasıyla −0,093, −0,055, 0,311. İki ölçüde de düzgün artıyor. Ret (grup başına 17-18 işlem): iki ölçüde de düzgün değil.
+  - Ret 0,349 ± 0,167 (53 işlem), kabul 0,054 ± 0,079. Beklenen yönde, farkın gücü zayıf.
+  - 10:00'da içeri dönenler −0,107 ± 0,199 (41 gün). Hüküm çıkmaz.
+  - Alış 0,028 ± 0,086, satış 0,231 ± 0,123: sonuç yükselen piyasadan gelmiyor.
+- **Plato:** 16 hücrenin hepsi pozitif (net Sharpe 0,33-1,09). 20 gece ve ortanca bir tepe değil. En yüksek hücrelere geçmek yeni versiyondur.
+- **Dairesel permütasyon (brüt, rapor):** p = 0,036. Karar testi değildir, hükmü değiştirmez.
