@@ -407,6 +407,17 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **5/3 onayı (kullanıcının teorisi, izleme):** Ana işlemlerden, ilk 5 dakikası da aynı yönde sinyal verenler (en az 3 dakika ve 09:35 dışarıda, kendi uzaklığı ≥ 0,58) ötekilerden iyi olmalı. İki dönemde ölçekli ortalama ve fark raporlanır. Kurala girmez, sonucu ne olursa olsun model değişmez.
 - **Dilim bakışı #2 ('oos_2019_oncesi')** (2026-12-29T15:46:34Z). Denemeler: D037, D038. Gerekçe: Ikinci bakis; kullanici 29.12.2026'da onayladi: son model (5/3'suz) on kayit eki 7'deki kurallarla, secim yapmadan. O ana kadarki deneme sayısı: 18. **Bu dilim artık temiz değil.**
 
+### 2026-12-29 · Son modelin 2010-2018 sınavı, ikinci bakış (D037, D038) ve 5/3 onayı (D036, D038)
+
+- **Hüküm: taban geçildi.** Net Sharpe 0,95 (etkin n 286, 305 işlem, 8,40 yıl), z 2,77; net 11,5 bp, medyan −2,8, en iyi 5 çıkınca 8,0; 2 tick ek kaymayla 0,89. Zayıf kanıt: işlemlerin 234'ü ilk bakışta görülmüştü.
+- **Çıkışa bağımlı:** Aynı model çıkışsız 0,47, yani tabanın altında. Kazanç bu dönemde tutunma çıkışına dayanıyor.
+- **Eklenen geceler (71 işlem):** +8,1 bp, 0,089 ± 0,107σ. Artıda ama sıfırdan ayırt edilemez; 2019-2025'teki 0,425'in çok altında. Net Sharpe eski filtreyle aynı (0,95), işlem yılda 28'den 36'ya çıkıyor.
+- **Atılan en küçük geceler:** −5,4 bp (−0,089 ± 0,092); 2019-2025'te −0,053. İki dönemde de ekside: alt üçte biri atmak destekleniyor.
+- **Karşılaştırma:** Sınır geçilmeyen gecelerde ilk yarım saat yönü 0,054; model 0,166. Konsey işareti yanmadı. 9 yılın 8'i artıda, 2013 sıfır.
+- **5/3 onayı (izleme):** 2010-2018'de onaylı 91 işlem +19,0 bp (0,321), onaysız 214 işlem +8,3 bp (0,100); fark +0,221 ± 0,130. 2019-2025'te onaylı 87 işlem +14,5 bp (0,258), onaysız 154 işlem +24,5 bp (0,282); fark −0,024 ± 0,138. Birlikte +0,106 ± 0,095: kullanıcının teorisinin yönünde, kanıt yetersiz. 2026'da ve canlıda izlenir.
+- **İki dönem birlikte:** 546 işlem, 15,27 yıl, net Sharpe 1,26 (2019-2025 payı iyimser), net 15,6 bp, 0,5 kayması 7,9 bp, başabaş 13,1 bp.
+- **Sırada:** 2026 için hazırlık, konsey ve kullanıcı onayı (veto: net Sharpe < −0,50).
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
