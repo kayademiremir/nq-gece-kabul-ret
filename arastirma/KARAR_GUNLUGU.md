@@ -405,6 +405,7 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Bu bakışın sınırı:** İşlemlerin çoğu D029-D030'da görüldü; geçmesi zayıf kanıttır. Yeni bilgi, filtreyle eklenen geceler (oran 0,60-1). Onlar kötü çıksa da filtre değiştirilmez: 2010-2018'e göre seçim yapılmaz.
 - **Karşılaştırma:** Atılan en küçük gecelerde aynı kural; sınırın hiç geçilmediği gecelerde ilk yarım saat yönü. Model ikisinden de büyük değilse 2026'dan önceki konseyde ele alınır.
 - **5/3 onayı (kullanıcının teorisi, izleme):** Ana işlemlerden, ilk 5 dakikası da aynı yönde sinyal verenler (en az 3 dakika ve 09:35 dışarıda, kendi uzaklığı ≥ 0,58) ötekilerden iyi olmalı. İki dönemde ölçekli ortalama ve fark raporlanır. Kurala girmez, sonucu ne olursa olsun model değişmez.
+- **Dilim bakışı #2 ('oos_2019_oncesi')** (2026-12-29T15:46:34Z). Denemeler: D037, D038. Gerekçe: Ikinci bakis; kullanici 29.12.2026'da onayladi: son model (5/3'suz) on kayit eki 7'deki kurallarla, secim yapmadan. O ana kadarki deneme sayısı: 18. **Bu dilim artık temiz değil.**
 
 ## Konsey
 

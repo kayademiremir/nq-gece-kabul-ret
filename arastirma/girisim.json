@@ -221,6 +221,15 @@
             "D030"
           ],
           "git": "3da349b"
+        },
+        {
+          "zaman": "2026-12-29T15:46:34Z",
+          "gerekce": "Ikinci bakis; kullanici 29.12.2026'da onayladi: son model (5/3'suz) on kayit eki 7'deki kurallarla, secim yapmadan",
+          "denemeler": [
+            "D037",
+            "D038"
+          ],
+          "git": "259dc5d"
         }
       ]
     }
