@@ -174,7 +174,16 @@ def rapor(b, tam, f, dosya=None) -> dict:
     if dosya:
         ix = pd.to_datetime([str(g) for g in iki.index]).rename("gun")
         iki.set_index(ix)[["net", "olcekli", "yon"]].to_parquet(dosya)
-    return {"iki": iki, "k": k, "sr": sr, "dd": dd, "ek": int(ek.sum())}
+    return {"iki": iki, "yil": yil, "k": k, "sr": sr, "dd": dd, "ek": int(ek.sum())}
+
+
+def birlesik(iki, yil: float) -> None:
+    """Geliştirme ve bu dönem birlikte (Metodoloji §4.3: 0,5 kayması ikisinden hesaplanır)."""
+    e = pd.read_parquet(f"{sys.path[0]}/../seriler/D014.parquet")
+    t = pd.concat([e.assign(sigma=e["net"] / e["olcekli"]), iki[["net", "olcekli", "sigma"]]])
+    top = 1724 / A.GUN_YIL + yil
+    print(f"\n=== GELİŞTİRMEYLE BİRLİKTE: {len(t)} işlem, Sharpe {A.karar(t['olcekli'], top)['sharpe_yil']:.2f}, "
+          f"0,5 kayması {A.ek_kayma(t, top, 0.5):.1f} bp, başabaş {A.ek_kayma(t, top, 0.0):.1f} bp")
 
 
 def kuru(no: str) -> None:
@@ -227,4 +236,5 @@ if __name__ == "__main__":
         print("eksik gün", int(d["eksik"].sum()), "| eşiği olan gün", int(d["esik"].notna().sum()), "| 09:30-10:00 barı 30'dan az gün", int((d["bar_pencere"] < 30).sum()))
     else:
         ham, tan, kot = yukle([no, sys.argv[3]], "oos1")
-        rapor(*girdi(ham, tan, kot, BAS, BIT, lambda y: 1.0, sabit_once=2016), dosya=sys.argv[4])
+        r = rapor(*girdi(ham, tan, kot, BAS, BIT, lambda y: 1.0, sabit_once=2016), dosya=sys.argv[4])
+        birlesik(r["iki"], r["yil"])
