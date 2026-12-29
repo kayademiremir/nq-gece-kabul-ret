@@ -2,6 +2,7 @@
 
 oos1.py sema <deneme>                 kilitli dosyalar okunabiliyor mu? Araç kilitli satırları keser, boş tablo döner
 oos1.py kuru <deneme>                 2019-2025'te aynı kod: eski sonuçlarla birebir aynı mı?
+oos1.py vade <deneme>                 2010-2015 yolu (üretilen vade, sabit maliyet) 2019-2025'te
 oos1.py kalite <deneme>               2010-2018 veri kalitesi; getiriye bakmaz
 oos1.py sinav <test> <mek> <parquet>  hüküm ve raporlar
 """
@@ -187,15 +188,25 @@ def kuru(no: str) -> None:
     e = pd.read_parquet(f"{sys.path[0]}/../seriler/D014.parquet")
     print("\nD014 ile en büyük fark:", float(np.abs(e["net"].to_numpy() - r["iki"]["net"].to_numpy()).max()),
           "| beklenen: Sharpe 1,133, çıkış 1,160 ve 1,159, 5/3 işlemi 14")
-    # 2010-2015 yolu: tanım dosyası yerine üretilen vadeler, kotasyon yok
+
+
+def vade_provasi(no: str) -> None:
+    """2010-2015 yolu: tanım dosyası yerine üretilen vadeler (2019-2025), kotasyon yok."""
     from cekirdek import roll
-    a, z = roll.vadeler(vade_uret(2019, 2026)), roll.vadeler(tan)
-    j = a.merge(z, on="kontrat", suffixes=("_uret", "_gercek"), how="inner")
-    print("üretilen vade resmî tanımla eşleşen:", len(j), "| farklı:", int((j["vade_uret"] != j["vade_gercek"]).sum()), "| yalnız üretilende:", sorted(set(a["kontrat"]) - set(z["kontrat"])))
-    _, d2, f2 = girdi(ham, pd.concat([vade_uret(2019, 2026), z.rename(columns={"sembol": "raw_symbol", "vade": "expiration"}).assign(instrument_class="F").query("expiration > '2026-12-31'")]),
-                      None, "2019-01-02", "2025-12-31", lambda y: 1.0)
-    print("üretilen vadeyle sinyaller aynı:", bool((d2["yon"] == tam["yon"]).all() and (d2["buyuk"] == tam["buyuk"]).all() and np.allclose(f2["giris"], f["giris"])),
-          "| 3 tick'lik maliyetle Sharpe", round(A.karar(A.getiriler(d2[m], f2[m], d2["yon"].where(d2["buyuk"] & (V.uzaklik(d2) >= V.SINIR), 0)[m])["olcekli"], m.sum() / A.GUN_YIL)["sharpe_yil"], 2))
+    ham, tan, _ = yukle(no, "kuru")
+    tam, f0 = A.girdiler(no)[2], veri.turet_oku(GIR, no, "islem_girdisi_tam_2019_2025")
+    u = vade_uret(2019, 2025)
+    a, z = roll.vadeler(u), roll.vadeler(tan)
+    j = a.merge(z, on="sembol", suffixes=("_uret", "_gercek"))
+    j = j[(j["vade_uret"] - j["vade_gercek"]).abs() < pd.Timedelta(days=365)]
+    print("üretilen vade", len(a), "| resmî tanımda bulunan", len(j), "| farklı olan", int((j["vade_uret"] != j["vade_gercek"]).sum()))
+    son = tan[pd.to_datetime(tan["expiration"], utc=True) >= pd.Timestamp("2026-01-01", tz="UTC")]
+    _, d, f = girdi(ham, pd.concat([u, son]), None, "2019-01-02", "2025-12-31", lambda y: 1.0)
+    m = d["esik"].notna()
+    print("sinyaller aynı:", all(bool((d[k] == tam[k]).all()) for k in ("yon", "buyuk")), "| fiyatlar aynı:", bool(np.allclose(f[["giris", "cikis"]], f0[["giris", "cikis"]])))
+    x = A.getiriler(d[m], f[m], d["yon"].where(d["buyuk"] & (V.uzaklik(d) >= V.SINIR), 0)[m])
+    print("toplam 3 tick ile maliyet (tick, en az ve en çok):", (x["maliyet"] * f["giris"].reindex(x.index) / A.TICK).agg(["min", "max"]).round(2).tolist(),
+          "| Sharpe", round(A.karar(x["olcekli"], m.sum() / A.GUN_YIL)["sharpe_yil"], 2))
 
 
 if __name__ == "__main__":
@@ -205,6 +216,8 @@ if __name__ == "__main__":
             print(ad, len(x), "satır |", dict(x.dtypes.astype(str)), "| indeks", x.index.dtype)
     elif kip == "kuru":
         kuru(no)
+    elif kip == "vade":
+        vade_provasi(no)
     elif kip == "kalite":
         import veri_kalitesi as K
         ham, tan, kot = yukle(no, "oos1")
