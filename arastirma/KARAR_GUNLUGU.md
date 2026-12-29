@@ -443,6 +443,7 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **5/3 onayı:** Ek 7'deki tanımla izlenir; hükme ve modele girmez.
 - **Sonuç ne olursa olsun** 2026'ya bakarak ayar değiştirilmez.
 - **Kod ve prova:** `model.py sinav26`; 2025'te D035'i birebir verdi, veri denetimi provası temiz (D039, D040).
+- **Sonradan — holdout sınırı değişti** (2026-12-29T16:31:19Z): 2026-01-01T00:00:00Z → 2026-10-17T00:00:00Z iken 2026-01-01T00:00:00Z → 2026-12-29T00:00:00Z. Gerekçe: Kullanici karari (29.12.2026), 2026'ya bakilmadan: daha cok islem icin donem 28 Aralik seansina kadar uzatildi (on kayit eki 8)
 
 ## Konsey
 
