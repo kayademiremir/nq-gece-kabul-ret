@@ -363,6 +363,12 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **İki dönem birlikte, çıkışlı kural (canlı eşik için):** 420 işlem, 15,27 yıl, Sharpe 1,05, 0,5 kayması 6,7 bp, başabaş 12,9 bp. 2019-2025 kısmı seçimle iyimser; en temiz tahmin 2010-2018'in kendisi.
 - **Sırada:** 5/3 kararı; sonra 2026 için konsey ve kullanıcı onayı (veto: net Sharpe < −0,50, çıkışlı kuralla).
 
+### 2026-12-29 · 5/3'ün yanlış kodlanan hâli ve sayımı (D031)
+
+- **Yanlışlık (Claude):** D018, D024 ve D030'daki 5/3, 10:00 fiyatının sınırın dışında olmasını şart koştu. Kullanıcının fikrinde bu şart yok: 30 dakikanın çoğunluğu dışarıda, 30 dakikanın kendi uzaklık şartı sağlanmıyor, ilk 5 dakika kendi çoğunluğu ve uzaklığıyla aynı yönde sinyal vermiş. Geri çekilme şartı kodda da fikirde de yok. O üç kayıttaki 5/3 sonuçları fikrin yalnızca bir parçasıdır; "eklemeyelim" önerisi de ona dayanıyordu ve geri alındı.
+- **Sayım (kazanca bakılmadı, 2019-2025):** Doğru hâli 14 yerine 32 işlem ekler (yılda yaklaşık 5): 14'ü 10:00'da dışarıda ama yakın, 18'i içeride (sınırdan medyan 0,1σ içeride; 16'sı 10:01 girişinde de içeride).
+- **Açık nokta:** İçeride başlayan işlemi "geçilen sınır, 10 dakika" çıkışı, fiyat içeride kalırsa 10:06'da kapatır. Sınanıp sınanmayacağı ve nasıl sınanacağı kullanıcıyla konuşuluyor.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
