@@ -351,7 +351,7 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Neden:** Veri sağlayıcının bilinen eksiği. Databento'nun sorun kaydı ES ve GC için aynı aralıkları yazıyor (2014-06-11/15, 2014-09-22/25, 2014-12-31; eksik üst kaynakta, düzeltilmesi beklenmiyor; iç numara D-6707; issues.databento.com, arama özetinden okundu). Saat, takvim ya da kod hatası değil.
 - **Etkisi:** Kendileri ve önceki günün kapanışı olmadığı için ertesi üç günle birlikte 9 günde işlem yok (günlerin %0,42'si, beklenen yaklaşık 1 işlem). Öteki günler etkilenmiyor.
 - **Öteki ölçütler geçti:** Yinelenen ya da tutarsız bar 0; eksik gün ya da bar %0,42 (en çok %1); 2016-2018'de kotasyonsuz gün 1/748; bozuk kotasyon 0; 09:30 hacim sıçraması kışın 5,5, yazın 6,4 kat; roll günleri düzgün.
-- **Açık karar:** Bu 6 günü istisna sayıp sınavı çalıştırmak. Kullanıcıyla verilecek; sonuç görülmeden.
+- **Karar (kullanıcı, sonuç görülmeden):** Küçük bir teknik veri eksiği; sınav çalıştırılır, başka hiçbir şey değişmez.
 
 ## Konsey
 
