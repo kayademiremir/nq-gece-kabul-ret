@@ -398,6 +398,14 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **2019-2025:** 241 işlem (yılda 35), net Sharpe 1,60, z 4,20 (100 aday bağımsız sayılsa eşik 3,29), net 20,9 bp, medyan 9,0, en iyi 5 çıkınca 14,1, tipik düşüş %5,9. Yedi yılın yedisi artıda. Ayarlar bu dönemde seçildiği için iyimser.
 - **Sırada:** 2010-2018'e ikinci bakış, yalnızca bu modelle ve seçim yapmadan. Kullanıcı onayı bekliyor.
 
+### 2026-12-29 · Ön kayıt eki 7: son modelin 2010-2018 sınavı, ikinci bakış (açılmadan önce)
+
+- **Onay (kullanıcı):** Son model 5/3'süz 2010-2018'de çalıştırılır. Konsey bu bakış için toplanmaz, 2026'dan önce toplanır.
+- **Taban:** Net Sharpe (etkin n) ≥ 0,50; altındaysa ek 5'teki etiketler. Maliyet, vade, veri ve eksik günler ek 4-5'teki gibi.
+- **Bu bakışın sınırı:** İşlemlerin çoğu D029-D030'da görüldü; geçmesi zayıf kanıttır. Yeni bilgi, filtreyle eklenen geceler (oran 0,60-1). Onlar kötü çıksa da filtre değiştirilmez: 2010-2018'e göre seçim yapılmaz.
+- **Karşılaştırma:** Atılan en küçük gecelerde aynı kural; sınırın hiç geçilmediği gecelerde ilk yarım saat yönü. Model ikisinden de büyük değilse 2026'dan önceki konseyde ele alınır.
+- **5/3 onayı (kullanıcının teorisi, izleme):** Ana işlemlerden, ilk 5 dakikası da aynı yönde sinyal verenler (en az 3 dakika ve 09:35 dışarıda, kendi uzaklığı ≥ 0,58) ötekilerden iyi olmalı. İki dönemde ölçekli ortalama ve fark raporlanır. Kurala girmez, sonucu ne olursa olsun model değişmez.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
