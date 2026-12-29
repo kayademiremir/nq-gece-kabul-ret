@@ -60,6 +60,14 @@ python model.py --bar veri/*.dbn.zst
 
 Kod işlemleri baştan hesaplar ve [`islemler.csv`](islemler.csv) ile karşılaştırır. Beklenen: **580/580 işlem, yön farkı 0**.
 
+Spread verisi olmadan beklenen çıktı (medyan yukarıdaki tablodan biraz farklıdır, çünkü spread yıllık ortalamadır):
+
+| Dönem | İşlem | Net Sharpe | Net bp | Medyan bp | Erken çıkış |
+|---|---|---|---|---|---|
+| 2010–2018 | 305 | 0,98 | 11,7 | −2,8 | 118 |
+| 2019–2025 | 241 | 1,61 | 20,9 | 11,3 | 86 |
+| 2026 | 34 | 2,49 | 28,9 | 31,7 | 10 |
+
 - Spread verisi olmadan yıllık ortalama spread kullanılır; net getiri işlem başına en çok birkaç baz puan oynar, işlemler aynı kalır.
 - Birebir net getiri için `NQ.v.0` (continuous) `tbbo` verisi de gerekir: 2016-01 → 2026-09-21. `--tbbo` ile verilir.
 - Bizim dosyalarda bar sayısı (vadeler arası farklar dahil): 2010–2015 2.075.313, 2016–2018 1.321.325, 2019 462.799, 2020–2025 3.065.330, 2026 541.276.
