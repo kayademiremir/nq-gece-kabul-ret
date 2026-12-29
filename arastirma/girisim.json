@@ -107,6 +107,17 @@
       },
       "yalniz_holdout": false,
       "zaman": "2026-12-29T08:25:27Z"
+    },
+    {
+      "kaynak": "1_Endeks_Vadelileri/NQ/raw/glbx-mdp3-20260101-20261016.ohlcv-1m.dbn.zst",
+      "hedef_ad": "nq_1m_2026",
+      "zaman_sutunu": null,
+      "sembol_filtre": null,
+      "bas": null,
+      "naive_utc": false,
+      "is_cikti": {},
+      "yalniz_holdout": true,
+      "zaman": "2026-12-29T08:25:28Z"
     }
   ],
   "dilimler": {
