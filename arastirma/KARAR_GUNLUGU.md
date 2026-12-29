@@ -318,6 +318,18 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Belirsizlik:** Düşüş farkının %90 aralığı sıfırı içeriyor: geçilen sınır 10 dakika −3.212 ile +783 $, öbür uç 10 dakika −1.784 ile +369 $. İkisi de 16 aday içinden sonradan öne çıktı.
 - **Karar (kullanıcı, 2026-12-29):** Karar kuralı stopsuz kalır. 2010-2018'de tek bir risk çıkışı, geçilen sınır 10 dakika, düşüş ölçüsüyle sınanır. Tipik düşüşü en az %10 küçültür ve net Sharpe'ı en çok 0,10 düşürürse canlı kurala eklenir. Komşularıyla ortalandığında da düşüşü en çok küçülten nokta budur. 5/3 işlemleri stopsuz ve bu çıkışla ayrı satırda izlenir, hükme girmez.
 
+### 2026-12-29 · Ön kayıt eki 4: 2010-2018 sınavı (dilim açılmadan önce; açılış kullanıcı onayı bekliyor)
+
+- **Sınanan kural:** Stopsuz Versiyon 2, sabitleriyle (20 gece, ortanca, 15/30 dakika, 0,70, 10:01 → 15:30). Taban: yıllık net ölçekli Sharpe ≥ 0,50. Altındaysa kod ve güç denetiminden sonra No-Go, 2026 açılmaz.
+- **Sıra:** Dilim bir kez açılır, üç deneme okur: önce veri kalitesi (getiriye bakmaz), sonra sınav ve raporları. Kalite denetimi sinyali ya da fiyatı bozan bir sorun gösterirse sınav çalıştırılmadan durulur ve konuşulur.
+- **Vade:** 2010-2015'te tanım dosyası yok. CME Kural 359: işlem, vade ayının üçüncü cuması hisse açılışında (09:30 NY) biter (cmegroup.com/rulebook/CME/IV/350/359/359.pdf ve sözleşme sayfası, arama özetinden okundu). Aynı kuralla üretilen 2019-2025 vadelerinin 28'i de tanım dosyasıyla birebir aynı; 2010-2018'de tatile düşen üçüncü cuma yok.
+- **Maliyet:** §6'daki gibi: 2010-2015 toplam 3 tick (varsayım), 2016-2018 ölçülen spread + 1 tick. Toplam 5,1 tick satırı da yazılır.
+- **Konsey işareti:** Versiyon 2'nin ölçekli ortalaması, aynı kuralın (uzaklık şartı dahil) sakin gece sonucundan ya da sınırın hiç geçilmediği büyük gecelerde ilk yarım saat yönünden kötü değil olmalı; ikisinden biri versiyon 2 kadar iyiyse GO'dan önce konsey.
+- **Risk çıkışı:** Taban geçilirse bakılır. "Geçilen sınır, 10 dakika" tipik düşüşü (gün içi dahil, 4.000 yeniden çekilişin medyanı) en az %10 küçültür ve Sharpe'ı en çok 0,10 düşürürse canlı kurala eklenir. Ayırt ediciliği (D025, uydurma): etki her gün aynıysa %23, geri çekilme sıksa %4, işlemlerin %30-40'ı ters gidiyorsa %80-99 olasılıkla geçer.
+- **Kâğıt üzerinde, hükme girmez:** 5/3 işlemleri (5 dakikanın kendi sınırı 0,58) ve öbür uç 10 dakika çıkışı.
+- **Prova (D024):** `kod/oos1.py` 2019-2025'te D014'ü ve D022'nin iki çıkışını birebir verdi. Üretilen vadelerle sinyal ve fiyatlar aynı. Kilitli dosyalardan satır okunmadı.
+- **Bildirim (5/3):** Prova sırasında rapor kodu 5/3 işlemlerinin 2019-2025 sonucunu da yazdı; önceden kaydedilmemişti, D026 olarak sonradan sayıldı. 14 işlem, net −44,5 bp, ölçekli −0,42 ± 0,36; eklenseydi Sharpe 1,13'ten 0,94'e inerdi. 14 işlem bir hükme yetmez.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
