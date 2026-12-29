@@ -257,6 +257,13 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Versiyon 2 için anlamı:** Versiyon 2 uzak ve orta grubu birlikte alıyor. 30 dakikadaki tepe, orta grubun yalnızca orada belirgin artıda olmasından geliyor; bu kısım şans olabilir.
 - **Açık karar:** OOS'a versiyon 2 mi, yoksa son versiyon hakkıyla yalnızca uzak üçte bir mi (30 dakikada 94 işlem, net Sharpe 1,01; D015 kesim tablosu) gidecek? Birlikte verilecek; OOS açılmadı.
 
+### 2026-12-29 · OOS'a gidecek kural ve 5/3 fikri (D018, yalnızca sayım)
+
+- **Karar (kullanıcı):** Versiyon 2 (yakın üçte biri at, 0,70) kalır; yalnızca uzak üçte bire geçilmedi.
+- **5/3 fikri (kullanıcı):** 30 dakikalık pencerede çoğunluk ve 10:00 şartı tamam ama uzaklık yetmiyorsa, ilk 5 dakika (en az 3 dakika dışarıda + kendi uzaklık şartı) aynı yönde sinyal vermişse işlem yine 10:01'de alınır. Gerekçe: karar erken verilmiş, fiyat pencerenin sonunda bir tepkiyle geri çekilmiştir.
+- **Sayım (kazanca bakılmadı):** Atılan 82 yakın işlemden 14'ü geri gelir (5 dakikanın kendi sınırı 0,58), yılda 2. 14'ün 11'inde fiyat 09:35'ten 10:00'a gerçekten geri çekilmiş. 0,70 sınırıyla 10 işlem.
+- **Ölçülebilirlik:** 14 işlemin ölçekli ortalamasının hatası yaklaşık ±0,31; versiyon 2'nin ortalaması 0,25. İyi de kötü de olsa ayırt edilemez.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
