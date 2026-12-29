@@ -330,6 +330,19 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Prova (D024):** `kod/oos1.py` 2019-2025'te D014'ü ve D022'nin iki çıkışını birebir verdi. Üretilen vadelerle sinyal ve fiyatlar aynı. Kilitli dosyalardan satır okunmadı.
 - **Bildirim (5/3):** Prova sırasında rapor kodu 5/3 işlemlerinin 2019-2025 sonucunu da yazdı; önceden kaydedilmemişti, D026 olarak sonradan sayıldı. 14 işlem, net −44,5 bp, ölçekli −0,42 ± 0,36; eklenseydi Sharpe 1,13'ten 0,94'e inerdi. 14 işlem bir hükme yetmez.
 
+### 2026-12-29 · Ön kayıt eki 5: konsey K003 sonrası düzeltmeler (dilim açılmadan önce; ek 4'ü tamamlar)
+
+- **Düzeltilen kod hataları (Neon buldu; 2019-2025'te böyle gün olmadığı için provada görünmemişti):** (1) Tek eksik gün sonraki 20 günü eşiksiz bırakıyor ve kodu çökertiyordu; artık önceki 20 *ölçülen* gün kullanılır, eksik günde işlem yoktur. (2) İlk ölçüm gününde ya da kontrat numarası yeniden kullanılınca spread boş kalabiliyordu; eşleme güne göre yapılır, öncesinde ölçüm yoksa 2 tick sayılır ve kaç gün olduğu yazılır. (3) 10:01-15:30 arasında hiç bar yoksa başka günün fiyatı okunuyordu; artık işlem yok. (4) Taban geçilmese de risk çıkışı yazdırılıyordu.
+- **Doğrulama (D027):** 2019-2025 sonuçları birebir aynı. Bilerek silinen gün, bar ve kotasyonla kod çökmüyor, öteki günler düşmüyor.
+- **Karar sayısı:** Etkin gözlem sayısıyla hesaplanan yıllık net ölçekli Sharpe (Metodoloji §4.3), yuvarlanmadan ≥ 0,50. 2019-2025'te iki hesap aynıydı.
+- **Kalırsa etiket:** Sharpe < 1 − 1,645/√yıl (8,5 yılda 0,44) ise "etki yok"; arası "güç yetmedi" (%80 güçle dışlanan net Sharpe 0,50 + 0,842/√yıl, yaklaşık 0,79; ek 4 maliyetiyle, güne yayılmış ve oynaklıkla orantılı etki). Bu durumda risk çıkışı ve 5/3 hesaplanmaz, hiçbiri hükmü değiştiremez.
+- **Risk çıkışına üçüncü şart:** Kendi Sharpe'ı da ≥ 0,50. Eklenirse 2026 vetosu (−0,50) ve canlıdaki 0,5 kayması çıkışlı kuralla ölçülür; stopsuz hâli yanında raporlanır. 2,5σ felaket stopu yalnızca canlıdadır.
+- **Konsey işareti (ek 4'teki cümle ters yazılmıştı):** Versiyon 2'nin ölçekli ortalaması iki karşılaştırmadan da büyük değilse, **2026 açılmadan önce** konsey toplanır.
+- **Yalnızca rapor:** 5,1 tick satırı, ham yüzde, en iyi 5 çıkınca, yıllar ve 2010-2015 ile 2016-2018 ayrımı. Hüküm bütün dönemden verilir.
+- **Veri denetiminde durma ölçütleri:** yinelenen bar, tutarsız ya da sıfır fiyat, resmî takvimden farklı gün: 0'dan çok; eksik gün ya da eksik 10:01 / 15:30 barı: günlerin %1'inden çok; bozuk kotasyon: %0,1'den çok; kotasyonsuz gün (2016-2018): %5'ten çok; 09:30 hacim sıçraması kışın ya da yazın 2 kattan az. Biri aşılırsa sınav çalıştırılmaz.
+- **Varsayım etiketi:** 2010-2015 spread'i (2 tick) ve 2010-2018 ücreti (gidiş dönüş 5 $, 1 tick) resmî tarifeyle belgelenmedi.
+- **Ayrılık:** Neon tek bir eksik barda durulmasını önerdi. Eksik barda ne yapılacağı kuralda zaten yazılı olduğu için %1 seçildi.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
