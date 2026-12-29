@@ -83,7 +83,10 @@ def yukle26(kim, prova: bool):
     if not prova:
         ek = [v["hedef_ad"] for v in __import__("json").load(open(f"{sys.path[0]}/../girisim.json"))["veri"] if v["hedef_ad"].startswith("nq_1m_2026")]
         ham = pd.concat([ham] + [al(f"{x}.ohlcv-1m", s, "holdout") for x in ek])
-        tan, kot = pd.concat([tan, al("nq_tanim_2020.definition", c, "holdout")]), pd.concat([kot, al("nq_tbbo_2018_2026", q, "holdout")])
+        # Tanım dosyası 2025-12-31'de bitiyor; 2026'da işlem gören düz vadelerden yalnızca NQU7 eksik (8 bar, hiç aktif olmaz).
+        # CME Kural 359: üçüncü cuma, 09:30 NY.
+        u7 = pd.DataFrame([("NQU7", 0, pd.Timestamp("2027-09-17 09:30", tz=G.NY).tz_convert("UTC"), "F")], columns=c)
+        tan, kot = pd.concat([tan, u7]), pd.concat([kot, al("nq_tbbo_2018_2026", q, "holdout")])
     y = 2025 if prova else 2026
     bas = pd.Timestamp(f"{y - 1}-08-01", tz="UTC")
     ham, kot = ham[ham.index >= bas], kot[kot.index >= bas]
