@@ -459,6 +459,12 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **GO raporunda:** Ön kayıttaki %0,22'lik sahte GO olasılığı geçersizdir (üç sonradan seçim ve 2010-2018'e ikinci bakış); yeniden hesaplanıp yazılır.
 - **Holdout bakışı #1** (2026-12-29T17:13:27Z). Denemeler: D042, D043, D044. Gerekçe: Kullanici 29.12.2026'da onayladi: son modelin 2026 sinavi, on kayit eki 8 ve 9'daki kurallarla, bir kez; once veri denetimi. O ana kadarki deneme sayısı: 20. Döneme dokunan başka girişim yok (u = 1).
 
+### 2026-12-29 · 2026 açılışı ve veri denetimi (D042; sınavdan önce)
+
+- **Onay (kullanıcı):** 2026 dönemi ek 8 ve 9'daki kurallarla açıldı (bakış 1; D042, D043, D044).
+- **Kod düzeltmesi, getiri görülmeden:** Kontrat tanım dosyası 14 Ekim 2026'da değil 31 Aralık 2025'te bitiyormuş (Claude'un ek 9'daki ve K004 denetimindeki yanlışı). 2026'nın aktif vadeleri (NQH6-NQH7) içinde; yalnızca NQU7 eksikti (8 bar, hiç aktif değil). CME'nin üçüncü cuma kuralıyla eklendi (2027-09-17). Neon'un vade uyarısı biçim olarak haklı çıktı.
+- **Veri denetimi: devam.** 246 gün; eksik gün ya da bar 0, takvim farkı 0, tutarsız fiyat 0, bozuk kotasyon 0, kotasyonsuz gün %1,7, 09:30 hacim sıçraması kışın 6,2, yazın 5,0 kat.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
