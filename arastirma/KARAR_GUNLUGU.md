@@ -418,6 +418,14 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **İki dönem birlikte:** 546 işlem, 15,27 yıl, net Sharpe 1,26 (2019-2025 payı iyimser), net 15,6 bp, 0,5 kayması 7,9 bp, başabaş 13,1 bp.
 - **Sırada:** 2026 için hazırlık, konsey ve kullanıcı onayı (veto: net Sharpe < −0,50).
 
+### 2026-12-29 · 2026 sınavının dönemi ve 5/3 onayı fikri (2026'ya bakılmadan önce)
+
+- **Dönem (kullanıcı):** 2026 sınavı 16 Ekim yerine 31 Aralık 2026'ya kadar uzatılır; neden daha çok işlem (yaklaşık 28 yerine 36). Eksik veriyi kullanıcı indirir: NQ 1 dakikalık 17 Ekim-31 Aralık, NQ TBBO 22 Eylül-31 Aralık. Veto aynı: net Sharpe < −0,50 ise No-Go. Yaklaşık 1 yılda edge'i olmayan strateji vetoyu %69, gerçek Sharpe'ı 1,0 olan %93 olasılıkla geçer.
+- **Araç engeli:** Holdout bitişi, kopyalar varken değiştirilemiyor (`defter.holdout_tanimla`); ileri test dönemi de girişimin açılışından önce başlayamıyor. Atlatılmadı; kullanıcı Yönetim'e taşıyacak.
+- **5/3 onaylı işlemlere 1,5 kat giriş (kullanıcının fikri):** Şimdilik uygulanmaz (kullanıcı kabul etti). Kaba hesapla net Sharpe 2010-2018'de 0,98 → 1,06, 2019-2025'te 1,59 → 1,53.
+- **Önceden yazılan beklenti:** 5/3 onaylı ana işlemlerin ölçekli net ortalaması onaysızlardan yüksektir (tanım ek 7'deki gibi, sabit). Teori ve tanım 2026 görülmeden yazıldı; 2026 ve canlı işlemler bu fikir için temiz kanıttır, "sonuca bakıp yazıldı" sayılmaz. Büyüklük kararı kontrat sayısı buna izin verince, bu kanıtla birlikte konuşulur.
+- **Risk oranı, hesap ve bakiye:** 2026'dan sonra, canlıdan önce konuşulacak.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
