@@ -432,6 +432,18 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Prova:** `model.py prova26`, 2025'i holdout sayarak D035'in 2025 işlemlerini birebir verdi (31 işlem).
 - **2026 için not:** Tek yılda karşılaştırma işareti gürültülü; 2025'te tek başına yanıyor, yedi yılda yanmıyor. 2026'da işaretin nasıl okunacağı konseyden önce yazılacak.
 
+### 2026-12-29 · Ön kayıt eki 8: 2026 sınavı (dönem açılmadan önce; konsey ve açılış onayı bekliyor)
+
+- **Dönem:** 2026-01-02 → 2026-12-28. Holdout bitişi 2026-12-29 00:00 UTC olacak (araç değişikliği Yönetim'de). Yıl sonuna kalan üç gün beklenmez, en çok 1 işlem eder.
+- **Yeni veri:** `glbx-mdp3-20261017-20261229.nq-fut.ohlcv-1m.dbn.zst` (kullanıcı indirdi; sha256 0573c793…). Fiyata bakılmadan denetlendi: GLBX.MDP3, NQ.FUT, ohlcv-1m; 18 Ekim-28 Aralık bütün günler tam, tekrar yok.
+- **Kural:** Son model (D035, D037), hiçbir ayarı değişmeden. Maliyet 2019-2025'teki gibi (ölçülen spread + 3,8 tick); 21 Eylül'den sonra spread son ölçülen 60 günün ortalaması (D039).
+- **Hüküm:** Net Sharpe (etkin n) < −0,50 ise No-Go. Üstündeyse bağımsız yeniden hesap ve canlı kuralları. Yaklaşık 1 yılda edge'i olmayan strateji vetoyu %69, gerçek Sharpe'ı 0,6 olan %86, 1,0 olan %93 olasılıkla geçer: geçmesi modeli kanıtlamaz, yalnızca çöküşü dışlar. −0,50 ile 0 arası da geçiştir; sonuç görüldükten sonra taban değiştirilmez.
+- **Veri denetimi:** Önce, getiriye bakmadan; durma ölçütleri ek 5'teki gibi. Kotasyonsuz gün payı 21 Eylül'e kadarki günlerde ölçülür.
+- **Karşılaştırma işareti:** Tek yılda gürültüdür (2025'te tek başına yanıyor). 2010-2026'nın tamamında okunur: modelin ölçekli ortalaması iki karşılaştırmadan da büyük değilse GO'dan önce konsey. 2026'nın kendisi yalnızca rapor.
+- **5/3 onayı:** Ek 7'deki tanımla izlenir; hükme ve modele girmez.
+- **Sonuç ne olursa olsun** 2026'ya bakarak ayar değiştirilmez.
+- **Kod ve prova:** `model.py sinav26`; 2025'te D035'i birebir verdi, veri denetimi provası temiz (D039, D040).
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
