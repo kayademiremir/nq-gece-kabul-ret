@@ -465,6 +465,16 @@ Kullanıcı onayladı. Ana kural eşiği geçtiği hâlde OOS açılmadan versiy
 - **Kod düzeltmesi, getiri görülmeden:** Kontrat tanım dosyası 14 Ekim 2026'da değil 31 Aralık 2025'te bitiyormuş (Claude'un ek 9'daki ve K004 denetimindeki yanlışı). 2026'nın aktif vadeleri (NQH6-NQH7) içinde; yalnızca NQU7 eksikti (8 bar, hiç aktif değil). CME'nin üçüncü cuma kuralıyla eklendi (2027-09-17). Neon'un vade uyarısı biçim olarak haklı çıktı.
 - **Veri denetimi: devam.** 246 gün; eksik gün ya da bar 0, takvim farkı 0, tutarsız fiyat 0, bozuk kotasyon 0, kotasyonsuz gün %1,7, 09:30 hacim sıçraması kışın 6,2, yazın 5,0 kat.
 
+### 2026-12-29 · 2026 sınavı (D043, D044)
+
+- **Hüküm: geçti.** Net Sharpe 2,49 (veto −0,50); 34 işlem, 0,98 yıl, z 2,46. Net ortalama 28,9 bp, medyan 31,7, yıl toplamı %9,8, tipik düşüş %2,6, en kötü gün −%1,7. Çıkışsız 2,33.
+- **Ne kadar kanıt:** Edge'i olmayan strateji bu kadar iyi sonucu yaklaşık %0,7, gerçek Sharpe'ı 0,8 olan yaklaşık %5 olasılıkla verir. Yani edge'e işaret ediyor, ama yıl şanslı da: 2,49 beklenti değildir.
+- **Zayıflıklar:** 34 işlem. En iyi 5 çıkınca ortalama 3,4 bp'ye iner; yıl birkaç güne dayanıyor. Ret işlemleri (11) sıfır civarında, önceki iki dönemin tersine. Atılan en küçük geceler bu yıl artıda (11,4 bp).
+- **Karşılaştırma işareti yanmadı (2010-2018 + 2026):** model 0,200, en küçük geceler −0,040, sınır geçilmeyen gecelerde yarım saat yönü 0,008.
+- **Seçim dışı dönemler birlikte (2010-2018 + 2026):** 339 işlem, 9,38 yıl, net Sharpe 1,13, z 3,45, 0,5 kayması 6,2 bp. 2010-2026: 580 işlem, Sharpe 1,34, 0,5 kayması 9,0 bp. Canlı kayma sınırı küçüğü: 6,2 bp.
+- **5/3 onayı (kullanıcının teorisi):** Onaylı 13 işlem +66,9 bp, onaysız 21 işlem +5,5 bp; fark +0,909 ± 0,401σ. Beklenti hem 2010-2018 ayrımı hem 2026 görülmeden yazılmıştı (ek 7); iki seçim dışı dönemde fark +0,286 ± 0,124, 2019-2025 dahil +0,148 ± 0,092. Teori lehine gerçek bir işaret. Onaylıya 1,5 kat girmenin etkisi üç dönemde Sharpe 1,33 → 1,37 (kaba hesap). Kullanılıp kullanılmayacağı risk ve büyüklük konusunda konuşulur; model değişmez.
+- **Sırada:** GO'dan önce üç dönemin ham veriden bağımsız yeniden hesabı (Metodoloji §4.1), sonra risk, hesap, büyütme ve bırakma kuralları, GO konseyi.
+
 ## Konsey
 
 ### K001 · Tur 1 · 2026-12-29T10:28:38Z
